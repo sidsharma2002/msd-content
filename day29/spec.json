@@ -1,0 +1,577 @@
+{
+ "day": 29,
+ "topic": "Experiment exposure logging",
+ "tag": "ANALYTICS",
+ "series": "Analytics",
+ "part": 9,
+ "total": 10,
+ "style": "Calm, clear, confident, like a senior engineer explaining to a colleague. Steady pace.",
+ "script": {
+  "hook": "Your A B test says the new button won, and half the users never saw it.",
+  "question": "Design experiment exposure logging for a mobile app.",
+  "trap": "The trap: log the variant when it is assigned. Users who never reach the screen get counted, and repeat on every launch.",
+  "steps": [
+   "Assign once. Hash the user id with the experiment name, so the variant is stable.",
+   "Log at exposure. Fire the event only when the user actually sees the changed screen.",
+   "Send full context. Experiment name, variant id, and config version, so analysis can join.",
+   "Log once per user. Keep a local flag, and let the server drop repeats by event id."
+  ],
+  "takeaway": "Assign once, log on sight, count each user once.",
+  "teaser": "Tomorrow: analytics SDK performance cost.",
+  "cta": "Comment M S D for the free cheatsheet."
+ },
+ "nodes": [
+  {
+   "title": [
+    "Winner nobody",
+    "saw."
+   ],
+   "titleSize": 104,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "A B RESULTS",
+     "tag": {
+      "text": "NOT SEEN",
+      "tone": "red",
+      "cue": "half the users",
+      "sfx": "bell"
+     },
+     "items": [
+      {
+       "type": "cells",
+       "items": [
+        {
+         "text": "variant B: +9%",
+         "cue": "new button won"
+        },
+        {
+         "text": "seen: half",
+         "cue": "half the users",
+         "dt": 0.2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "items": [
+      {
+       "text": "Design exposure logs",
+       "tone": "blue",
+       "size": 38,
+       "cue": "exposure logging"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "The trap:",
+    "log on assign"
+   ],
+   "titleSize": 104,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "ASSIGN LOG",
+     "items": [
+      {
+       "type": "code",
+       "parts": [
+        [
+         "log(",
+         ""
+        ],
+        [
+         "variant",
+         "hl"
+        ],
+        [
+         ")",
+         ""
+        ]
+       ],
+       "cue": "when it is assigned"
+      },
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "x",
+         "text": "never saw it counted",
+         "tone": "red",
+         "cue": "never reach the screen"
+        },
+        {
+         "icon": "x",
+         "text": "logged each launch",
+         "tone": "red",
+         "cue": "every launch"
+        },
+        {
+         "icon": "x",
+         "text": "results diluted",
+         "tone": "red",
+         "cue": "repeat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "width": 0.55,
+     "items": [
+      {
+       "text": "4 steps",
+       "tone": "blue",
+       "size": 42,
+       "cue": "four steps"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Assign once"
+   ],
+   "titleSize": 110,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "VARIANT",
+     "items": [
+      {
+       "type": "tokens",
+       "lead": "=",
+       "items": [
+        {
+         "text": "user id",
+         "cue": "user id"
+        },
+        {
+         "text": "exp",
+         "cue": "experiment name"
+        },
+        {
+         "text": "B",
+         "cue": "stable"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "width": 0.9,
+     "items": [
+      {
+       "text": "same user, same variant",
+       "tone": "green",
+       "size": 36,
+       "cue": "variant is stable",
+       "sfx": "ding"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Log at",
+    "exposure"
+   ],
+   "titleSize": 110,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "SCREEN SEEN",
+     "items": [
+      {
+       "type": "tokens",
+       "lead": "fire =",
+       "items": [
+        {
+         "text": "screen shown",
+         "cue": "actually sees"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "rows",
+     "items": [
+      {
+       "icon": "ok",
+       "text": "only when seen",
+       "sub": "not on assign",
+       "cue": "changed screen"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Send full",
+    "context"
+   ],
+   "titleSize": 104,
+   "blocks": [
+    {
+     "type": "tiers",
+     "items": [
+      {
+       "name": "EVENT",
+       "main": "experiment + variant",
+       "cue": "experiment name",
+       "tag": {
+        "text": "ids",
+        "tone": "blue",
+        "cue": "variant id"
+       }
+      },
+      {
+       "name": "CONFIG VERSION",
+       "main": "which rules applied",
+       "dashed": true,
+       "cue": "config version",
+       "tag": {
+        "text": "joinable",
+        "tone": "green",
+        "cue": "analysis can join",
+        "sfx": "ding"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Once per",
+    "user"
+   ],
+   "titleSize": 104,
+   "blocks": [
+    {
+     "type": "rows",
+     "items": [
+      {
+       "icon": "ok",
+       "text": "local flag",
+       "sub": "skip repeats",
+       "cue": "local flag"
+      },
+      {
+       "icon": "ok",
+       "text": "event id",
+       "sub": "server drops repeats",
+       "cue": "event id"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Assign once.",
+    "Log on sight."
+   ],
+   "titleSize": 96,
+   "blocks": [
+    {
+     "type": "rows",
+     "h": 112,
+     "items": [
+      {
+       "icon": "ok",
+       "text": "Assign",
+       "sub": "once",
+       "cue": "assign once"
+      },
+      {
+       "icon": "ok",
+       "text": "Log",
+       "sub": "on sight",
+       "cue": "log on sight"
+      },
+      {
+       "icon": "ok",
+       "text": "Count",
+       "sub": "each user once",
+       "cue": "count each user once"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Next: SDK",
+    "performance cost"
+   ],
+   "titleSize": 84,
+   "blocks": [
+    {
+     "type": "rows",
+     "items": [
+      {
+       "text": "CPU and battery",
+       "cue": "analytics"
+      },
+      {
+       "text": "Startup time",
+       "cue": "sdk",
+       "dt": 0.3
+      },
+      {
+       "text": "Network use",
+       "cue": "performance cost",
+       "dt": 0.7
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "text": "Comment MSD",
+     "icon": "bubble",
+     "cue": "comment",
+     "sfx": "sparkle"
+    },
+    {
+     "type": "pills",
+     "h": 56,
+     "items": [
+      {
+       "text": "free cheatsheet",
+       "tone": "outline",
+       "size": 30,
+       "cue": "free cheatsheet"
+      },
+      {
+       "text": "Day 30: tomorrow",
+       "tone": "white",
+       "size": 30,
+       "cue": "free cheatsheet",
+       "dt": 0.4
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "flow": {
+  "title": "Exposure path, end to end",
+  "tag": "#29 EXPOSURE",
+  "boxes": [
+   {
+    "id": "app",
+    "x": 80,
+    "y": 300,
+    "w": 300,
+    "h": 260,
+    "title": "APP",
+    "rows": [
+     {
+      "text": "assign",
+      "at": 0.4,
+      "grad": 0
+     },
+     {
+      "text": "screen seen",
+      "at": 0.6,
+      "grad": 3
+     }
+    ]
+   },
+   {
+    "id": "ctx",
+    "x": 510,
+    "y": 320,
+    "w": 340,
+    "h": 160,
+    "title": "Event",
+    "titleSize": 44,
+    "sub": "variant + config",
+    "chip": {
+     "text": "event id",
+     "at": 1.6
+    }
+   },
+   {
+    "id": "srv",
+    "x": 1000,
+    "y": 300,
+    "w": 340,
+    "h": 150,
+    "title": "Server",
+    "titleSize": 44,
+    "sub": "drop repeats"
+   },
+   {
+    "id": "fun",
+    "x": 1000,
+    "y": 610,
+    "w": 340,
+    "h": 150,
+    "title": "Results",
+    "titleSize": 44,
+    "sub": "seen users only",
+    "dashed": true,
+    "tone": "blue"
+   }
+  ],
+  "arrows": [
+   {
+    "from": "app",
+    "fromSide": "r",
+    "to": "ctx",
+    "toSide": "l",
+    "at": 0.9,
+    "label": {
+     "text": "seen",
+     "x": 388,
+     "y": 364,
+     "w": 100
+    }
+   },
+   {
+    "from": "ctx",
+    "fromSide": "r",
+    "to": "srv",
+    "toSide": "l",
+    "at": 3.4,
+    "mid": 925,
+    "label": {
+     "text": "send",
+     "x": 860,
+     "y": 330,
+     "w": 130
+    }
+   },
+   {
+    "from": "srv",
+    "fromSide": "b",
+    "to": "fun",
+    "toSide": "t",
+    "at": 6.1,
+    "tone": "green",
+    "label": {
+     "text": "count",
+     "x": 1180,
+     "y": 500,
+     "w": 100
+    }
+   },
+   {
+    "pts": [
+     [
+      700,
+      545
+     ],
+     [
+      700,
+      606
+     ]
+    ],
+    "dir": "d",
+    "at": 8.6,
+    "dur": 0.9,
+    "tone": "red",
+    "dashed": true,
+    "label": {
+     "text": "log on assign: unseen",
+     "x": 715,
+     "y": 556,
+     "w": 300
+    }
+   }
+  ],
+  "chips": [
+   {
+    "text": "hash: stable variant",
+    "x": 530,
+    "y": 496,
+    "w": 300,
+    "tone": "green",
+    "at": 2.3
+   },
+   {
+    "text": "never saw it",
+    "x": 560,
+    "y": 776,
+    "w": 300,
+    "tone": "redsoft",
+    "at": 7.0
+   },
+   {
+    "text": "log on exposure",
+    "x": 1000,
+    "y": 776,
+    "w": 300,
+    "tone": "amber",
+    "at": 7.6
+   }
+  ],
+  "steps": [
+   {
+    "text": "Assign once",
+    "at": 0.7
+   },
+   {
+    "text": "Log at exposure",
+    "at": 3.2
+   },
+   {
+    "text": "Send full context",
+    "at": 5.9
+   },
+   {
+    "text": "Once per user",
+    "at": 8.2
+   }
+  ]
+ },
+ "cover": {
+  "lines": [
+   "Exposure,",
+   "variants,",
+   "logs."
+  ],
+  "card": {
+   "type": "panel",
+   "label": "A B RESULTS",
+   "tag": {
+    "text": "NOT SEEN",
+    "tone": "red"
+   },
+   "items": [
+    {
+     "type": "grid",
+     "cols": 4,
+     "rows": 1,
+     "tileH": 96,
+     "at0": 0,
+     "step": 0
+    },
+    {
+     "type": "meter",
+     "from": 0,
+     "to": 0.01
+    }
+   ]
+  }
+ },
+ "social": {
+  "insta_cta": "Comment MSD for the free cheatsheet.",
+  "linkedin_cta": "Question for you: what is the sneakiest bug you have found in an A B test setup?",
+  "hashtags_insta": "#mobilesystemdesign #systemdesign #androiddev #iosdev #mobiledev #techinterview #abtesting #experimentation #mobileanalytics #interviewprep",
+  "hashtags_linkedin": "#MobileSystemDesign #SystemDesign #AndroidDev #iOSDev #SoftwareEngineering #TechInterviews #ABTesting #MobileAnalytics #MobileDev"
+ }
+}
