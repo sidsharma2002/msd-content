@@ -1,0 +1,146 @@
+{
+ "day": 30,
+ "topic": "Analytics SDK performance cost",
+ "tag": "ANALYTICS",
+ "series": "Analytics",
+ "part": 10,
+ "total": 10,
+ "style": "Calm, clear, confident, like a senior engineer explaining to a colleague. Steady pace.",
+ "script": {
+  "hook": "Your analytics SDK is why the app starts slow and the battery drains.",
+  "question": "Design an analytics SDK that costs almost nothing.",
+  "trap": "The trap: start it at launch and send every event the moment it happens. Startup slows, and the radio never sleeps.",
+  "steps": [
+   "Init lazily. Start the SDK off the main thread, after the first frame.",
+   "Buffer in memory. Queue events in a ring buffer, and write to disk in batches.",
+   "Batch the network. Send on size or timer, so the radio wakes rarely.",
+   "Measure the SDK. Track its own C P U, memory, and bytes, with a budget in the release gate."
+  ],
+  "takeaway": "Start late, write in batches, and measure the SDK like any feature.",
+  "teaser": "Tomorrow: resumable downloads.",
+  "cta": "Comment M S D for the free cheatsheet."
+ },
+ "nodes": [
+  {
+   "title": ["Slow start,", "dead battery."],
+   "titleSize": 104,
+   "blocks": [
+    {"type": "panel", "label": "APP COST", "tag": {"text": "THE SDK", "tone": "red", "cue": "battery drains", "sfx": "bell"},
+     "items": [{"type": "cells", "items": [{"text": "startup: slow", "cue": "starts slow"}, {"text": "battery: low", "cue": "battery drains", "dt": 0.2}]}]},
+    {"type": "pills", "items": [{"text": "Design a cheap SDK", "tone": "blue", "size": 38, "cue": "costs almost nothing"}]}
+   ]
+  },
+  {
+   "title": ["The trap:", "eager and chatty"],
+   "titleSize": 96,
+   "blocks": [
+    {"type": "panel", "label": "NAIVE SDK",
+     "items": [
+      {"type": "code", "parts": [["init(", ""], ["launch", "hl"], [")", ""]], "cue": "start it at launch"},
+      {"type": "rows", "items": [
+       {"icon": "x", "text": "slow startup", "tone": "red", "cue": "Startup slows"},
+       {"icon": "x", "text": "one call per event", "tone": "red", "cue": "the moment it happens"},
+       {"icon": "x", "text": "radio always awake", "tone": "red", "cue": "never sleeps"}
+      ]}
+     ]},
+    {"type": "pills", "width": 0.55, "items": [{"text": "4 steps", "tone": "blue", "size": 42, "cue": "four steps"}]}
+   ]
+  },
+  {
+   "title": ["Init lazily"],
+   "titleSize": 110,
+   "blocks": [
+    {"type": "panel", "label": "STARTUP",
+     "items": [{"type": "tokens", "lead": "order:", "items": [{"text": "first frame", "cue": "first frame"}, {"text": "then SDK", "cue": "main thread"}]}]},
+    {"type": "pills", "width": 0.9, "items": [{"text": "off the main thread", "tone": "green", "size": 36, "cue": "off the main thread", "sfx": "ding"}]}
+   ]
+  },
+  {
+   "title": ["Buffer in", "memory"],
+   "titleSize": 110,
+   "blocks": [
+    {"type": "panel", "label": "EVENT PATH",
+     "items": [{"type": "tokens", "lead": "event:", "items": [{"text": "ring", "cue": "ring buffer"}, {"text": "disk", "cue": "write to disk"}]}]},
+    {"type": "rows", "items": [{"icon": "ok", "text": "no write per event", "sub": "batched", "cue": "in batches"}]}
+   ]
+  },
+  {
+   "title": ["Batch the", "network"],
+   "titleSize": 104,
+   "blocks": [
+    {"type": "tiers", "items": [
+     {"name": "TRIGGER", "main": "size or timer", "cue": "size or timer", "tag": {"text": "one request", "tone": "blue", "cue": "Send"}},
+     {"name": "RADIO", "main": "wakes rarely", "dashed": true, "cue": "radio wakes rarely", "tag": {"text": "saves battery", "tone": "green", "cue": "wakes rarely", "sfx": "ding"}}
+    ]}
+   ]
+  },
+  {
+   "title": ["Measure", "the SDK"],
+   "titleSize": 104,
+   "blocks": [
+    {"type": "rows", "items": [
+     {"icon": "ok", "text": "CPU and memory", "sub": "its own cost", "cue": "C P U"},
+     {"icon": "ok", "text": "bytes sent", "sub": "release gate budget", "cue": "bytes"}
+    ]}
+   ]
+  },
+  {
+   "title": ["Start late.", "Batch writes."],
+   "titleSize": 96,
+   "blocks": [
+    {"type": "rows", "h": 112, "items": [
+     {"icon": "ok", "text": "Start", "sub": "late", "cue": "start late"},
+     {"icon": "ok", "text": "Write", "sub": "in batches", "cue": "write in batches"},
+     {"icon": "ok", "text": "Measure", "sub": "like any feature", "cue": "measure the SDK"}
+    ]}
+   ]
+  },
+  {
+   "title": ["Next: resumable", "downloads"],
+   "titleSize": 80,
+   "blocks": [
+    {"type": "rows", "items": [
+     {"text": "Range requests", "cue": "resumable"},
+     {"text": "Saved offsets", "cue": "downloads", "dt": 0.3},
+     {"text": "Validators", "cue": "downloads", "dt": 0.8}
+    ]},
+    {"type": "cta", "text": "Comment MSD", "icon": "bubble", "cue": "comment", "sfx": "sparkle"},
+    {"type": "pills", "h": 56, "items": [{"text": "free cheatsheet", "tone": "outline", "size": 30, "cue": "free cheatsheet"}, {"text": "Day 31: tomorrow", "tone": "white", "size": 30, "cue": "free cheatsheet", "dt": 0.4}]}
+   ]
+  }
+ ],
+ "flow": {
+  "title": "SDK path, end to end",
+  "tag": "#30 SDK COST",
+  "boxes": [
+   {"id": "app", "x": 80, "y": 300, "w": 300, "h": 260, "title": "APP",
+    "rows": [{"text": "first frame", "at": 0.4, "grad": 0}, {"text": "SDK init", "at": 0.6, "grad": 3}]},
+   {"id": "buf", "x": 510, "y": 320, "w": 340, "h": 160, "title": "Buffer", "titleSize": 44, "sub": "ring + disk batch", "chip": {"text": "in memory", "at": 1.6}},
+   {"id": "srv", "x": 1000, "y": 300, "w": 340, "h": 150, "title": "Server", "titleSize": 44, "sub": "one batch"},
+   {"id": "mon", "x": 1000, "y": 610, "w": 340, "h": 150, "title": "Budget", "titleSize": 44, "sub": "CPU, memory, bytes", "dashed": true, "tone": "blue"}
+  ],
+  "arrows": [
+   {"from": "app", "fromSide": "r", "to": "buf", "toSide": "l", "at": 0.9, "label": {"text": "events", "x": 388, "y": 364, "w": 100}},
+   {"from": "buf", "fromSide": "r", "to": "srv", "toSide": "l", "at": 3.4, "mid": 925, "label": {"text": "batch", "x": 860, "y": 330, "w": 130}},
+   {"from": "srv", "fromSide": "b", "to": "mon", "toSide": "t", "at": 6.1, "tone": "green", "label": {"text": "measure", "x": 1180, "y": 500, "w": 120}},
+   {"pts": [[700, 545], [700, 606]], "dir": "d", "at": 8.6, "dur": 0.9, "tone": "red", "dashed": true, "label": {"text": "send per event: radio awake", "x": 715, "y": 556, "w": 300}}
+  ],
+  "chips": [
+   {"text": "after first frame", "x": 530, "y": 496, "w": 300, "tone": "green", "at": 2.3},
+   {"text": "radio never sleeps", "x": 560, "y": 776, "w": 300, "tone": "redsoft", "at": 7.0},
+   {"text": "send on size or timer", "x": 1000, "y": 776, "w": 300, "tone": "amber", "at": 7.6}
+  ],
+  "steps": [{"text": "Init lazily", "at": 0.7}, {"text": "Buffer in memory", "at": 3.2}, {"text": "Batch the network", "at": 5.9}, {"text": "Measure the SDK", "at": 8.2}]
+ },
+ "cover": {
+  "lines": ["SDK cost,", "startup,", "battery."],
+  "card": {"type": "panel", "label": "APP COST", "tag": {"text": "THE SDK", "tone": "red"},
+   "items": [{"type": "grid", "cols": 4, "rows": 1, "tileH": 96, "at0": 0, "step": 0}, {"type": "meter", "from": 0, "to": 0.01}]}
+ },
+ "social": {
+  "insta_cta": "Comment MSD for the free cheatsheet.",
+  "linkedin_cta": "Question for you: what is the heaviest third-party SDK you have ever had to rip out of an app, and why?",
+  "hashtags_insta": "#mobilesystemdesign #systemdesign #androiddev #iosdev #mobiledev #techinterview #appperformance #batterylife #mobileanalytics #interviewprep",
+  "hashtags_linkedin": "#MobileSystemDesign #SystemDesign #AndroidDev #iOSDev #SoftwareEngineering #TechInterviews #AppPerformance #MobileAnalytics #MobileDev"
+ }
+}
