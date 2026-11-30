@@ -1,0 +1,144 @@
+{
+ "day": 31,
+ "topic": "Resumable downloads",
+ "tag": "FILES",
+ "series": "Downloader and uploader",
+ "part": 1,
+ "total": 10,
+ "style": "Calm, clear, confident, like a senior engineer explaining to a colleague. Steady pace.",
+ "script": {
+  "hook": "Your download dies at ninety percent, and the user starts over from zero.",
+  "question": "Design resumable downloads for a mobile app.",
+  "trap": "The trap: restart from byte zero after every failure. It wastes data, and big files never finish on a bad network.",
+  "steps": [
+   "Ask for a range. Send a Range header with the byte offset, and expect a partial content response.",
+   "Save progress. Write bytes to a temp file, and store the offset on disk as you go.",
+   "Validate before resuming. Send the E Tag with If Range, so a changed file restarts clean instead of corrupting.",
+   "Plan for failure. Retry with backoff, and fall back to a full download if the server ignores ranges."
+  ],
+  "takeaway": "Resume from the saved offset, but only if it is still the same file.",
+  "teaser": "Tomorrow: the download queue and priorities.",
+  "cta": "Comment M S D for the free cheatsheet."
+ },
+ "nodes": [
+  {
+   "title": ["Dies at 90%.", "Start over."],
+   "titleSize": 104,
+   "blocks": [
+    {"type": "panel", "label": "DOWNLOAD", "tag": {"text": "BACK TO ZERO", "tone": "red", "cue": "from zero", "sfx": "bell"},
+     "items": [{"type": "bars", "h": 200, "items": [{"label": "progress", "v": 0.9, "tone": "blue", "cue": "ninety percent"}]}]},
+    {"type": "pills", "items": [{"text": "Design resumable downloads", "tone": "blue", "size": 36, "cue": "resumable downloads for"}]}
+   ]
+  },
+  {
+   "title": ["The trap:", "restart at zero"],
+   "titleSize": 96,
+   "blocks": [
+    {"type": "panel", "label": "NAIVE DOWNLOAD",
+     "items": [
+      {"type": "code", "parts": [["GET file ", ""], ["from byte 0", "hl"]], "cue": "restart from byte zero"},
+      {"type": "rows", "items": [
+       {"icon": "x", "text": "wastes data", "tone": "red", "cue": "wastes data"},
+       {"icon": "x", "text": "big files never finish", "tone": "red", "cue": "never finish"}
+      ]}
+     ]},
+    {"type": "pills", "width": 0.55, "items": [{"text": "4 steps", "tone": "blue", "size": 42, "cue": "four steps"}]}
+   ]
+  },
+  {
+   "title": ["Ask for", "a range"],
+   "titleSize": 110,
+   "blocks": [
+    {"type": "panel", "label": "REQUEST",
+     "items": [{"type": "code", "parts": [["Range: ", ""], ["bytes=9000-", "hl"]], "cue": "Range header"}]},
+    {"type": "pills", "width": 0.9, "items": [{"text": "206 Partial Content", "tone": "green", "size": 38, "cue": "partial content", "sfx": "ding"}]}
+   ]
+  },
+  {
+   "title": ["Save", "progress"],
+   "titleSize": 110,
+   "blocks": [
+    {"type": "panel", "label": "ON DISK",
+     "items": [{"type": "tokens", "lead": "keep:", "items": [{"text": "temp file", "cue": "temp file"}, {"text": "offset", "cue": "store the offset"}]}]},
+    {"type": "rows", "items": [{"icon": "ok", "text": "survives a crash", "sub": "saved offset", "cue": "on disk"}]}
+   ]
+  },
+  {
+   "title": ["Validate", "first"],
+   "titleSize": 110,
+   "blocks": [
+    {"type": "tiers", "items": [
+     {"name": "IF-RANGE", "main": "send the ETag", "cue": "If Range", "tag": {"text": "same file", "tone": "green", "cue": "E Tag", "sfx": "ding"}},
+     {"name": "CHANGED", "main": "restart clean", "dashed": true, "cue": "restarts clean", "tag": {"text": "no corruption", "tone": "red", "cue": "corrupting", "sfx": "bell"}}
+    ]}
+   ]
+  },
+  {
+   "title": ["Plan for", "failure"],
+   "titleSize": 104,
+   "blocks": [
+    {"type": "rows", "items": [
+     {"icon": "clock", "text": "retry with backoff", "cue": "backoff"},
+     {"icon": "ok", "text": "no range support", "sub": "full download", "cue": "ignores ranges"}
+    ]}
+   ]
+  },
+  {
+   "title": ["Same offset.", "Same file."],
+   "titleSize": 96,
+   "blocks": [
+    {"type": "rows", "h": 112, "items": [
+     {"icon": "ok", "text": "Resume", "sub": "saved offset", "cue": "saved offset"},
+     {"icon": "ok", "text": "Check", "sub": "same file", "cue": "same file"}
+    ]}
+   ]
+  },
+  {
+   "title": ["Next: download", "queue"],
+   "titleSize": 84,
+   "blocks": [
+    {"type": "rows", "items": [
+     {"text": "Priorities", "cue": "priorities"},
+     {"text": "Concurrency limits", "cue": "priorities", "dt": 0.5},
+     {"text": "Reorder", "cue": "priorities", "dt": 0.9}
+    ]},
+    {"type": "cta", "text": "Comment MSD", "icon": "bubble", "cue": "comment", "sfx": "sparkle"},
+    {"type": "pills", "h": 56, "items": [{"text": "free cheatsheet", "tone": "outline", "size": 30, "cue": "free cheatsheet"}, {"text": "Day 32: tomorrow", "tone": "white", "size": 30, "cue": "free cheatsheet", "dt": 0.4}]}
+   ]
+  }
+ ],
+ "flow": {
+  "title": "Resume, end to end",
+  "tag": "#31 RESUME",
+  "boxes": [
+   {"id": "app", "x": 80, "y": 300, "w": 300, "h": 260, "title": "APP",
+    "rows": [{"text": "bytes 0-9000", "at": 0.4, "grad": 0}, {"text": "resume 9000", "at": 0.6, "grad": 3}]},
+   {"id": "tmp", "x": 510, "y": 320, "w": 340, "h": 160, "title": "Temp file", "titleSize": 44, "sub": "offset on disk", "chip": {"text": "saved offset", "at": 1.6}},
+   {"id": "srv", "x": 1000, "y": 300, "w": 340, "h": 150, "title": "Server", "titleSize": 44, "sub": "206 partial"},
+   {"id": "etag", "x": 1000, "y": 610, "w": 340, "h": 150, "title": "ETag check", "titleSize": 40, "sub": "If-Range", "dashed": true, "tone": "blue"}
+  ],
+  "arrows": [
+   {"from": "app", "fromSide": "r", "to": "tmp", "toSide": "l", "at": 0.9, "label": {"text": "bytes", "x": 388, "y": 364, "w": 100}},
+   {"from": "tmp", "fromSide": "r", "to": "srv", "toSide": "l", "at": 3.4, "mid": 925, "label": {"text": "Range", "x": 860, "y": 330, "w": 130}},
+   {"from": "srv", "fromSide": "b", "to": "etag", "toSide": "t", "at": 6.1, "tone": "green", "label": {"text": "validate", "x": 1180, "y": 500, "w": 120}},
+   {"pts": [[700, 545], [700, 606]], "dir": "d", "at": 8.6, "dur": 0.9, "tone": "red", "dashed": true, "label": {"text": "file changed: restart", "x": 715, "y": 556, "w": 300}}
+  ],
+  "chips": [
+   {"text": "206 partial content", "x": 530, "y": 496, "w": 300, "tone": "green", "at": 2.3},
+   {"text": "stale bytes corrupt", "x": 560, "y": 776, "w": 300, "tone": "redsoft", "at": 7.0},
+   {"text": "retry with backoff", "x": 1000, "y": 776, "w": 300, "tone": "amber", "at": 7.6}
+  ],
+  "steps": [{"text": "Ask for a range", "at": 0.7}, {"text": "Save progress", "at": 3.2}, {"text": "Validate first", "at": 5.9}, {"text": "Plan for failure", "at": 8.2}]
+ },
+ "cover": {
+  "lines": ["Resumable", "downloads,", "done right."],
+  "card": {"type": "panel", "label": "DOWNLOAD", "tag": {"text": "BACK TO ZERO", "tone": "red"},
+   "items": [{"type": "grid", "cols": 4, "rows": 1, "tileH": 96, "at0": 0, "step": 0}, {"type": "meter", "from": 0, "to": 0.01}]}
+ },
+ "social": {
+  "insta_cta": "Comment MSD for the free cheatsheet.",
+  "linkedin_cta": "Question for you: what is the worst corrupted-download bug you have ever chased, and what caused it?",
+  "hashtags_insta": "#mobilesystemdesign #systemdesign #androiddev #iosdev #mobiledev #techinterview #downloads #httprange #networking #interviewprep",
+  "hashtags_linkedin": "#MobileSystemDesign #SystemDesign #AndroidDev #iOSDev #SoftwareEngineering #TechInterviews #Networking #MobileDev"
+ }
+}
