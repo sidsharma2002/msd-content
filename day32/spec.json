@@ -1,0 +1,149 @@
+{
+ "day": 32,
+ "topic": "Download queue and priorities",
+ "tag": "FILES",
+ "series": "Downloader and uploader",
+ "part": 2,
+ "total": 10,
+ "style": "Calm, clear, confident, like a senior engineer explaining to a colleague. Steady pace.",
+ "script": {
+  "hook": "You tap one video, and ten background downloads fight for the same bandwidth.",
+  "question": "Design a download queue with priorities for a mobile app.",
+  "trap": "The trap: start every download the moment it is requested. They share one slow connection, and the file the user wants arrives last.",
+  "steps": [
+   "Limit concurrency. Run two or three transfers at a time, and keep the rest waiting in a queue.",
+   "Rank by priority. What the user is looking at goes first, and prefetch goes last.",
+   "Pause, do not cancel. Pause a low priority transfer for an urgent one, then resume it from its saved offset.",
+   "Prevent starvation. Age waiting items upward, dedupe the same URL, and save the queue to disk."
+  ],
+  "takeaway": "A queue is a promise: the thing the user is waiting for always goes first.",
+  "teaser": "Tomorrow: background transfers on mobile.",
+  "cta": "Comment M S D for the free cheatsheet."
+ },
+ "nodes": [
+  {
+   "title": ["Ten downloads.", "One tap."],
+   "titleSize": 96,
+   "blocks": [
+    {"type": "panel", "label": "DOWNLOADS", "tag": {"text": "ALL AT ONCE", "tone": "red", "cue": "fight for", "sfx": "bell"},
+     "items": [{"type": "bars", "h": 240, "items": [
+      {"label": "video", "v": 0.15, "tone": "red", "cue": "one video"},
+      {"label": "prefetch", "v": 0.4, "tone": "ghost", "cue": "background downloads"},
+      {"label": "prefetch", "v": 0.4, "tone": "ghost", "cue": "background downloads", "dt": 0.4}]}]},
+    {"type": "pills", "items": [{"text": "Design a download queue", "tone": "blue", "size": 36, "cue": "download queue with"}]}
+   ]
+  },
+  {
+   "title": ["The trap:", "start all now"],
+   "titleSize": 96,
+   "blocks": [
+    {"type": "panel", "label": "NAIVE QUEUE",
+     "items": [
+      {"type": "code", "parts": [["start() ", ""], ["every request", "hl"]], "cue": "every download"},
+      {"type": "rows", "items": [
+       {"icon": "x", "text": "one slow link", "tone": "red", "cue": "one slow connection"},
+       {"icon": "x", "text": "wanted file is last", "tone": "red", "cue": "arrives last"}
+      ]}
+     ]},
+    {"type": "pills", "width": 0.55, "items": [{"text": "4 steps", "tone": "blue", "size": 42, "cue": "four steps"}]}
+   ]
+  },
+  {
+   "title": ["Limit", "concurrency"],
+   "titleSize": 100,
+   "blocks": [
+    {"type": "panel", "label": "ACTIVE SLOTS",
+     "items": [{"type": "tokens", "lead": "run:", "items": [{"text": "two or three", "cue": "two or three"}]}]},
+    {"type": "rows", "items": [{"icon": "clock", "text": "the rest wait", "sub": "in the queue", "cue": "waiting in a queue"}]}
+   ]
+  },
+  {
+   "title": ["Rank by", "priority"],
+   "titleSize": 110,
+   "blocks": [
+    {"type": "rows", "items": [
+     {"icon": "ok", "text": "On screen", "sub": "goes first", "tone": "green", "cue": "looking at"},
+     {"icon": "clock", "text": "Prefetch", "sub": "goes last", "cue": "prefetch goes last"}
+    ]}
+   ]
+  },
+  {
+   "title": ["Pause,", "never cancel"],
+   "titleSize": 96,
+   "blocks": [
+    {"type": "tiers", "items": [
+     {"name": "URGENT", "main": "takes the slot", "cue": "low priority transfer", "tag": {"text": "runs now", "tone": "green", "cue": "urgent one", "sfx": "ding"}},
+     {"name": "PAUSED", "main": "resumes at offset", "dashed": true, "cue": "resume it", "tag": {"text": "no lost bytes", "tone": "blue", "cue": "saved offset"}}
+    ]}
+   ]
+  },
+  {
+   "title": ["Prevent", "starvation"],
+   "titleSize": 104,
+   "blocks": [
+    {"type": "rows", "items": [
+     {"icon": "clock", "text": "age waiting items", "cue": "Age waiting items"},
+     {"icon": "ok", "text": "dedupe the URL", "cue": "dedupe the same"},
+     {"icon": "ok", "text": "queue on disk", "sub": "survives a kill", "cue": "to disk"}
+    ]}
+   ]
+  },
+  {
+   "title": ["User waits.", "User first."],
+   "titleSize": 96,
+   "blocks": [
+    {"type": "rows", "h": 112, "items": [
+     {"icon": "ok", "text": "Few at once", "sub": "limit slots", "cue": "queue is a promise"},
+     {"icon": "ok", "text": "Urgent first", "sub": "rank by need", "cue": "always goes first"}
+    ]}
+   ]
+  },
+  {
+   "title": ["Next: background", "transfers"],
+   "titleSize": 78,
+   "blocks": [
+    {"type": "rows", "items": [
+     {"text": "OS schedulers", "cue": "background transfers"},
+     {"text": "Survive app kill", "cue": "background transfers", "dt": 0.5},
+     {"text": "Battery limits", "cue": "background transfers", "dt": 0.9}
+    ]},
+    {"type": "cta", "text": "Comment MSD", "icon": "bubble", "cue": "comment", "sfx": "sparkle"},
+    {"type": "pills", "h": 56, "items": [{"text": "free cheatsheet", "tone": "outline", "size": 30, "cue": "free cheatsheet"}, {"text": "Day 33: tomorrow", "tone": "white", "size": 30, "cue": "free cheatsheet", "dt": 0.4}]}
+   ]
+  }
+ ],
+ "flow": {
+  "title": "The queue, end to end",
+  "tag": "#32 QUEUE",
+  "boxes": [
+   {"id": "app", "x": 80, "y": 300, "w": 300, "h": 260, "title": "REQUESTS",
+    "rows": [{"text": "prefetch", "at": 0.4, "grad": 0}, {"text": "video tap", "at": 0.6, "grad": 3}]},
+   {"id": "tmp", "x": 510, "y": 320, "w": 340, "h": 160, "title": "Scheduler", "titleSize": 44, "sub": "max 3 active", "chip": {"text": "priority order", "at": 1.6}},
+   {"id": "srv", "x": 1000, "y": 300, "w": 340, "h": 150, "title": "Network", "titleSize": 44, "sub": "3 transfers"},
+   {"id": "etag", "x": 1000, "y": 610, "w": 340, "h": 150, "title": "Saved queue", "titleSize": 40, "sub": "on disk", "dashed": true, "tone": "blue"}
+  ],
+  "arrows": [
+   {"from": "app", "fromSide": "r", "to": "tmp", "toSide": "l", "at": 0.9, "label": {"text": "enqueue", "x": 388, "y": 364, "w": 100}},
+   {"from": "tmp", "fromSide": "r", "to": "srv", "toSide": "l", "at": 3.4, "mid": 925, "label": {"text": "top 3", "x": 860, "y": 330, "w": 130}},
+   {"from": "srv", "fromSide": "b", "to": "etag", "toSide": "t", "at": 6.1, "tone": "green", "label": {"text": "persist", "x": 1180, "y": 500, "w": 120}},
+   {"pts": [[700, 545], [700, 606]], "dir": "d", "at": 8.6, "dur": 0.9, "tone": "red", "dashed": true, "label": {"text": "urgent: pause low one", "x": 715, "y": 556, "w": 300}}
+  ],
+  "chips": [
+   {"text": "rank by priority", "x": 530, "y": 496, "w": 300, "tone": "green", "at": 2.3},
+   {"text": "paused, not lost", "x": 560, "y": 776, "w": 300, "tone": "redsoft", "at": 7.0},
+   {"text": "age old items up", "x": 1000, "y": 776, "w": 300, "tone": "amber", "at": 7.6}
+  ],
+  "steps": [{"text": "Limit concurrency", "at": 0.7}, {"text": "Rank by priority", "at": 3.2}, {"text": "Pause, never cancel", "at": 5.9}, {"text": "Prevent starvation", "at": 8.2}]
+ },
+ "cover": {
+  "lines": ["Download", "queues and", "priorities."],
+  "card": {"type": "panel", "label": "QUEUE", "tag": {"text": "ALL AT ONCE", "tone": "red"},
+   "items": [{"type": "grid", "cols": 4, "rows": 1, "tileH": 96, "at0": 0, "step": 0}, {"type": "meter", "from": 0, "to": 0.01}]}
+ },
+ "social": {
+  "insta_cta": "Comment MSD for the free cheatsheet.",
+  "linkedin_cta": "Question for you: which background task in your app would you never let slow down a user tap, and why?",
+  "hashtags_insta": "#mobilesystemdesign #systemdesign #androiddev #iosdev #mobiledev #techinterview #downloads #queue #networking #interviewprep",
+  "hashtags_linkedin": "#MobileSystemDesign #SystemDesign #AndroidDev #iOSDev #SoftwareEngineering #TechInterviews #Networking #MobileDev"
+ }
+}
