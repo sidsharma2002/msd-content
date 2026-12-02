@@ -1,0 +1,550 @@
+{
+ "day": 33,
+ "topic": "Background transfers on mobile",
+ "tag": "FILES",
+ "series": "Downloader and uploader",
+ "part": 3,
+ "total": 10,
+ "style": "Calm, clear, confident, like a senior engineer explaining to a colleague. Steady pace.",
+ "script": {
+  "hook": "The user swipes your app away, and the download dies at ninety percent.",
+  "question": "Design background transfers that survive the app being killed.",
+  "trap": "The trap: run the transfer in your own process. When the app is killed, the work dies with it.",
+  "steps": [
+   "Hand it to the OS. Use a background session on iOS or a managed worker on Android.",
+   "Set constraints. Ask for Wi-Fi or charging, and let the system pick the moment.",
+   "Reconcile on relaunch. The system wakes your app briefly. Match the task id, move the file, update the database.",
+   "Expect limits. Retry with backoff, and keep a saved record of every task."
+  ],
+  "takeaway": "In the background, the OS owns the transfer. Design for being woken up late.",
+  "teaser": "Tomorrow: chunked uploads.",
+  "cta": "Comment M S D for the free cheatsheet."
+ },
+ "nodes": [
+  {
+   "title": [
+    "Swiped away.",
+    "Download dead."
+   ],
+   "titleSize": 90,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "DOWNLOAD",
+     "tag": {
+      "text": "KILLED",
+      "tone": "red",
+      "cue": "dies at",
+      "sfx": "bell"
+     },
+     "items": [
+      {
+       "type": "bars",
+       "h": 240,
+       "items": [
+        {
+         "label": "video.mp4",
+         "v": 0.9,
+         "tone": "red",
+         "cue": "swipes your app"
+        },
+        {
+         "label": "left",
+         "v": 0.1,
+         "tone": "ghost",
+         "cue": "ninety percent"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "items": [
+      {
+       "text": "Background transfers",
+       "tone": "blue",
+       "size": 36,
+       "cue": "background transfers that"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "The trap:",
+    "your process"
+   ],
+   "titleSize": 96,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "IN-APP TRANSFER",
+     "items": [
+      {
+       "type": "code",
+       "parts": [
+        [
+         "download() ",
+         ""
+        ],
+        [
+         "in my process",
+         "hl"
+        ]
+       ],
+       "cue": "in your own process"
+      },
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "x",
+         "text": "app suspended",
+         "tone": "red",
+         "cue": "app is killed"
+        },
+        {
+         "icon": "x",
+         "text": "work is lost",
+         "tone": "red",
+         "cue": "work dies"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "width": 0.55,
+     "items": [
+      {
+       "text": "4 steps",
+       "tone": "blue",
+       "size": 42,
+       "cue": "four steps"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Hand it",
+    "to the OS"
+   ],
+   "titleSize": 100,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "SYSTEM OWNS IT",
+     "items": [
+      {
+       "type": "tokens",
+       "lead": "",
+       "items": [
+        {
+         "text": "background session",
+         "cue": "background session"
+        },
+        {
+         "text": "worker",
+         "cue": "managed worker"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "rows",
+     "items": [
+      {
+       "icon": "ok",
+       "text": "stays alive",
+       "sub": "app can die",
+       "tone": "green",
+       "cue": "Hand it to the OS"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Set",
+    "constraints"
+   ],
+   "titleSize": 110,
+   "blocks": [
+    {
+     "type": "rows",
+     "items": [
+      {
+       "icon": "ok",
+       "text": "Wi-Fi",
+       "sub": "unmetered only",
+       "tone": "green",
+       "cue": "Wi-Fi"
+      },
+      {
+       "icon": "clock",
+       "text": "Charging",
+       "sub": "or good battery",
+       "cue": "charging"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Reconcile",
+    "on relaunch"
+   ],
+   "titleSize": 96,
+   "blocks": [
+    {
+     "type": "tiers",
+     "items": [
+      {
+       "name": "WOKEN",
+       "main": "few seconds only",
+       "cue": "wakes your app",
+       "tag": {
+        "text": "match task id",
+        "tone": "green",
+        "cue": "Match the task",
+        "sfx": "ding"
+       }
+      },
+      {
+       "name": "FINISH",
+       "main": "move file, update DB",
+       "dashed": true,
+       "cue": "move the file",
+       "tag": {
+        "text": "then sleep",
+        "tone": "blue",
+        "cue": "update the database"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Expect",
+    "limits"
+   ],
+   "titleSize": 110,
+   "blocks": [
+    {
+     "type": "rows",
+     "items": [
+      {
+       "icon": "ok",
+       "text": "retry with backoff",
+       "cue": "Retry with backoff"
+      },
+      {
+       "icon": "ok",
+       "text": "task record on disk",
+       "cue": "saved record"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "The OS owns it.",
+    "Design for late."
+   ],
+   "titleSize": 80,
+   "blocks": [
+    {
+     "type": "rows",
+     "h": 112,
+     "items": [
+      {
+       "icon": "ok",
+       "text": "Hand off early",
+       "sub": "OS keeps it",
+       "cue": "OS owns"
+      },
+      {
+       "icon": "ok",
+       "text": "Reconcile late",
+       "sub": "match, finish",
+       "cue": "woken up late"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Next: chunked",
+    "uploads"
+   ],
+   "titleSize": 78,
+   "blocks": [
+    {
+     "type": "rows",
+     "items": [
+      {
+       "text": "Split big files",
+       "cue": "chunked uploads"
+      },
+      {
+       "text": "Resume per chunk",
+       "cue": "chunked uploads",
+       "dt": 0.5
+      },
+      {
+       "text": "Verify the parts",
+       "cue": "chunked uploads",
+       "dt": 0.9
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "text": "Comment MSD",
+     "icon": "bubble",
+     "cue": "comment",
+     "sfx": "sparkle"
+    },
+    {
+     "type": "pills",
+     "h": 56,
+     "items": [
+      {
+       "text": "free cheatsheet",
+       "tone": "outline",
+       "size": 30,
+       "cue": "free cheatsheet"
+      },
+      {
+       "text": "Day 34: tomorrow",
+       "tone": "white",
+       "size": 30,
+       "cue": "free cheatsheet",
+       "dt": 0.4
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "flow": {
+  "title": "Background transfer, end to end",
+  "tag": "#33 BACKGROUND",
+  "boxes": [
+   {
+    "id": "app",
+    "x": 80,
+    "y": 300,
+    "w": 300,
+    "h": 260,
+    "title": "YOUR APP",
+    "rows": [
+     {
+      "text": "enqueue task",
+      "at": 0.4,
+      "grad": 0
+     },
+     {
+      "text": "save task id",
+      "at": 0.6,
+      "grad": 3
+     }
+    ]
+   },
+   {
+    "id": "tmp",
+    "x": 510,
+    "y": 320,
+    "w": 340,
+    "h": 160,
+    "title": "OS transfer",
+    "titleSize": 44,
+    "sub": "outlives the app",
+    "chip": {
+     "text": "constraints set",
+     "at": 1.6
+    }
+   },
+   {
+    "id": "srv",
+    "x": 1000,
+    "y": 300,
+    "w": 340,
+    "h": 150,
+    "title": "Network",
+    "titleSize": 44,
+    "sub": "Wi-Fi, charging"
+   },
+   {
+    "id": "etag",
+    "x": 1000,
+    "y": 610,
+    "w": 340,
+    "h": 150,
+    "title": "Task records",
+    "titleSize": 40,
+    "sub": "on disk",
+    "dashed": true,
+    "tone": "blue"
+   }
+  ],
+  "arrows": [
+   {
+    "from": "app",
+    "fromSide": "r",
+    "to": "tmp",
+    "toSide": "l",
+    "at": 0.9,
+    "label": {
+     "text": "hand off",
+     "x": 388,
+     "y": 364,
+     "w": 100
+    }
+   },
+   {
+    "from": "tmp",
+    "fromSide": "r",
+    "to": "srv",
+    "toSide": "l",
+    "at": 3.4,
+    "mid": 925,
+    "label": {
+     "text": "transfer",
+     "x": 860,
+     "y": 330,
+     "w": 130
+    }
+   },
+   {
+    "from": "srv",
+    "fromSide": "b",
+    "to": "etag",
+    "toSide": "t",
+    "at": 6.1,
+    "tone": "green",
+    "label": {
+     "text": "relaunch",
+     "x": 1180,
+     "y": 500,
+     "w": 120
+    }
+   },
+   {
+    "pts": [
+     [
+      700,
+      545
+     ],
+     [
+      700,
+      606
+     ]
+    ],
+    "dir": "d",
+    "at": 8.6,
+    "dur": 0.9,
+    "tone": "red",
+    "dashed": true,
+    "label": {
+     "text": "throttled: retry later",
+     "x": 715,
+     "y": 556,
+     "w": 300
+    }
+   }
+  ],
+  "chips": [
+   {
+    "text": "wi-fi, charging",
+    "x": 530,
+    "y": 496,
+    "w": 300,
+    "tone": "green",
+    "at": 2.3
+   },
+   {
+    "text": "match task id",
+    "x": 560,
+    "y": 776,
+    "w": 300,
+    "tone": "redsoft",
+    "at": 7.0
+   },
+   {
+    "text": "backoff on retry",
+    "x": 1000,
+    "y": 776,
+    "w": 300,
+    "tone": "amber",
+    "at": 7.6
+   }
+  ],
+  "steps": [
+   {
+    "text": "Hand it to the OS",
+    "at": 0.7
+   },
+   {
+    "text": "Set constraints",
+    "at": 3.2
+   },
+   {
+    "text": "Reconcile on relaunch",
+    "at": 5.9
+   },
+   {
+    "text": "Expect limits",
+    "at": 8.2
+   }
+  ]
+ },
+ "cover": {
+  "lines": [
+   "Background",
+   "transfers",
+   "on mobile."
+  ],
+  "card": {
+   "type": "panel",
+   "label": "TRANSFER",
+   "tag": {
+    "text": "APP KILLED",
+    "tone": "red"
+   },
+   "items": [
+    {
+     "type": "grid",
+     "cols": 4,
+     "rows": 1,
+     "tileH": 96,
+     "at0": 0,
+     "step": 0
+    },
+    {
+     "type": "meter",
+     "from": 0,
+     "to": 0.01
+    }
+   ]
+  }
+ },
+ "social": {
+  "insta_cta": "Comment MSD for the free cheatsheet.",
+  "linkedin_cta": "Question for you: what is the strangest background task bug you have ever had to chase on a real device?",
+  "hashtags_insta": "#mobilesystemdesign #systemdesign #androiddev #iosdev #mobiledev #techinterview #backgroundtasks #workmanager #urlsession #interviewprep",
+  "hashtags_linkedin": "#MobileSystemDesign #SystemDesign #AndroidDev #iOSDev #SoftwareEngineering #TechInterviews #BackgroundTasks #MobileDev"
+ }
+}
