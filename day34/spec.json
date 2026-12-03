@@ -1,0 +1,560 @@
+{
+ "day": 34,
+ "topic": "Chunked uploads",
+ "tag": "FILES",
+ "series": "Downloader and uploader",
+ "part": 4,
+ "total": 10,
+ "style": "Calm, clear, confident, like a senior engineer explaining to a colleague. Steady pace.",
+ "script": {
+  "hook": "Your user uploads a two gigabyte video, and one bad tunnel ruins the whole thing.",
+  "question": "Design chunked uploads for large files on a flaky mobile network.",
+  "trap": "The trap: send the file as one request. One dropped connection, and you start again from zero.",
+  "steps": [
+   "Split the file. Cut it into fixed chunks, about five megabytes each.",
+   "Start a session. The server returns an upload id, and the app saves it.",
+   "Send chunks in order. Each one carries its index and a checksum.",
+   "Commit at the end. The server checks every part, then assembles the file."
+  ],
+  "takeaway": "A big upload is many small uploads. A failure should cost one chunk, not the file.",
+  "teaser": "Tomorrow: resumable uploads.",
+  "cta": "Comment M S D for the free cheatsheet."
+ },
+ "nodes": [
+  {
+   "title": [
+    "One tunnel.",
+    "Upload gone."
+   ],
+   "titleSize": 90,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "UPLOAD",
+     "tag": {
+      "text": "FAILED",
+      "tone": "red",
+      "cue": "ruins",
+      "sfx": "bell"
+     },
+     "items": [
+      {
+       "type": "bars",
+       "h": 240,
+       "items": [
+        {
+         "label": "video.mp4",
+         "v": 0.9,
+         "tone": "red",
+         "cue": "two gigabyte"
+        },
+        {
+         "label": "left",
+         "v": 0.1,
+         "tone": "ghost",
+         "cue": "bad tunnel"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "items": [
+      {
+       "text": "Chunked uploads",
+       "tone": "blue",
+       "size": 36,
+       "cue": "chunked uploads for"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "The trap:",
+    "one request"
+   ],
+   "titleSize": 96,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "SINGLE REQUEST",
+     "items": [
+      {
+       "type": "code",
+       "parts": [
+        [
+         "upload(",
+         ""
+        ],
+        [
+         "whole file",
+         "hl"
+        ],
+        [
+         ")",
+         ""
+        ]
+       ],
+       "cue": "as one request"
+      },
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "x",
+         "text": "connection drops",
+         "tone": "red",
+         "cue": "dropped connection"
+        },
+        {
+         "icon": "x",
+         "text": "restart from zero",
+         "tone": "red",
+         "cue": "from zero"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "width": 0.55,
+     "items": [
+      {
+       "text": "4 steps",
+       "tone": "blue",
+       "size": 42,
+       "cue": "four steps"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Split",
+    "the file"
+   ],
+   "titleSize": 100,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "FIXED CHUNKS",
+     "items": [
+      {
+       "type": "tokens",
+       "lead": "",
+       "items": [
+        {
+         "text": "chunk 1",
+         "cue": "fixed chunks"
+        },
+        {
+         "text": "chunk 2",
+         "cue": "fixed chunks",
+         "dt": 0.4
+        },
+        {
+         "text": "chunk 3",
+         "cue": "five megabytes",
+         "dt": 0.2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "rows",
+     "items": [
+      {
+       "icon": "ok",
+       "text": "about 5 MB each",
+       "sub": "small to retry",
+       "tone": "green",
+       "cue": "Split the file"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Start",
+    "a session"
+   ],
+   "titleSize": 110,
+   "blocks": [
+    {
+     "type": "rows",
+     "items": [
+      {
+       "icon": "ok",
+       "text": "upload id",
+       "sub": "from the server",
+       "tone": "green",
+       "cue": "upload id"
+      },
+      {
+       "icon": "clock",
+       "text": "Saved in app",
+       "sub": "survives restart",
+       "cue": "app saves it"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Send",
+    "in order"
+   ],
+   "titleSize": 96,
+   "blocks": [
+    {
+     "type": "tiers",
+     "items": [
+      {
+       "name": "CHUNK 7",
+       "main": "index + checksum",
+       "cue": "Each one carries",
+       "tag": {
+        "text": "ack",
+        "tone": "green",
+        "cue": "checksum",
+        "sfx": "ding"
+       }
+      },
+      {
+       "name": "CHUNK 8",
+       "main": "next in line",
+       "dashed": true,
+       "cue": "Send chunks",
+       "tag": {
+        "text": "retry alone",
+        "tone": "blue",
+        "cue": "in order"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Commit",
+    "at the end"
+   ],
+   "titleSize": 110,
+   "blocks": [
+    {
+     "type": "rows",
+     "items": [
+      {
+       "icon": "ok",
+       "text": "verify every part",
+       "cue": "checks every part"
+      },
+      {
+       "icon": "ok",
+       "text": "assemble the file",
+       "cue": "assembles the file"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Many small",
+    "uploads."
+   ],
+   "titleSize": 90,
+   "blocks": [
+    {
+     "type": "rows",
+     "h": 112,
+     "items": [
+      {
+       "icon": "ok",
+       "text": "Fail small",
+       "sub": "one chunk lost",
+       "cue": "small uploads"
+      },
+      {
+       "icon": "ok",
+       "text": "Never the file",
+       "sub": "keep the rest",
+       "cue": "not the file"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Next: resumable",
+    "uploads"
+   ],
+   "titleSize": 72,
+   "blocks": [
+    {
+     "type": "rows",
+     "items": [
+      {
+       "text": "Ask what arrived",
+       "cue": "resumable uploads"
+      },
+      {
+       "text": "Skip finished chunks",
+       "cue": "resumable uploads",
+       "dt": 0.5
+      },
+      {
+       "text": "Continue after a kill",
+       "cue": "resumable uploads",
+       "dt": 0.9
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "text": "Comment MSD",
+     "icon": "bubble",
+     "cue": "comment",
+     "sfx": "sparkle"
+    },
+    {
+     "type": "pills",
+     "h": 56,
+     "items": [
+      {
+       "text": "free cheatsheet",
+       "tone": "outline",
+       "size": 30,
+       "cue": "free cheatsheet"
+      },
+      {
+       "text": "Day 35: tomorrow",
+       "tone": "white",
+       "size": 30,
+       "cue": "free cheatsheet",
+       "dt": 0.4
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "flow": {
+  "title": "Chunked upload, end to end",
+  "tag": "#34 CHUNKED",
+  "boxes": [
+   {
+    "id": "app",
+    "x": 80,
+    "y": 300,
+    "w": 300,
+    "h": 260,
+    "title": "YOUR APP",
+    "rows": [
+     {
+      "text": "split file",
+      "at": 0.4,
+      "grad": 0
+     },
+     {
+      "text": "save upload id",
+      "at": 0.6,
+      "grad": 3
+     }
+    ]
+   },
+   {
+    "id": "tmp",
+    "x": 510,
+    "y": 320,
+    "w": 340,
+    "h": 160,
+    "title": "Chunks",
+    "titleSize": 44,
+    "sub": "5 MB each",
+    "chip": {
+     "text": "index + checksum",
+     "at": 2.6
+    }
+   },
+   {
+    "id": "srv",
+    "x": 1000,
+    "y": 300,
+    "w": 340,
+    "h": 150,
+    "title": "Server",
+    "titleSize": 44,
+    "sub": "upload session"
+   },
+   {
+    "id": "etag",
+    "x": 1000,
+    "y": 610,
+    "w": 340,
+    "h": 150,
+    "title": "Final file",
+    "titleSize": 44,
+    "sub": "assembled",
+    "dashed": true,
+    "tone": "blue"
+   }
+  ],
+  "arrows": [
+   {
+    "from": "app",
+    "fromSide": "r",
+    "to": "tmp",
+    "toSide": "l",
+    "at": 0.9,
+    "label": {
+     "text": "split",
+     "x": 388,
+     "y": 364,
+     "w": 100
+    }
+   },
+   {
+    "from": "tmp",
+    "fromSide": "r",
+    "to": "srv",
+    "toSide": "l",
+    "at": 3.4,
+    "mid": 925,
+    "label": {
+     "text": "send",
+     "x": 860,
+     "y": 330,
+     "w": 130
+    }
+   },
+   {
+    "from": "srv",
+    "fromSide": "b",
+    "to": "etag",
+    "toSide": "t",
+    "at": 6.1,
+    "tone": "green",
+    "label": {
+     "text": "commit",
+     "x": 1180,
+     "y": 500,
+     "w": 120
+    }
+   },
+   {
+    "pts": [
+     [
+      700,
+      545
+     ],
+     [
+      700,
+      606
+     ]
+    ],
+    "dir": "d",
+    "at": 8.6,
+    "dur": 0.9,
+    "tone": "red",
+    "dashed": true,
+    "label": {
+     "text": "chunk fails: resend it",
+     "x": 715,
+     "y": 556,
+     "w": 300
+    }
+   }
+  ],
+  "chips": [
+   {
+    "text": "5 MB chunks",
+    "x": 530,
+    "y": 496,
+    "w": 300,
+    "tone": "green",
+    "at": 2.3
+   },
+   {
+    "text": "verify parts",
+    "x": 560,
+    "y": 776,
+    "w": 300,
+    "tone": "redsoft",
+    "at": 7.0
+   },
+   {
+    "text": "resend one chunk",
+    "x": 1000,
+    "y": 776,
+    "w": 300,
+    "tone": "amber",
+    "at": 7.6
+   }
+  ],
+  "steps": [
+   {
+    "text": "Split the file",
+    "at": 0.7
+   },
+   {
+    "text": "Start a session",
+    "at": 2.4
+   },
+   {
+    "text": "Send chunks in order",
+    "at": 4.0
+   },
+   {
+    "text": "Commit at the end",
+    "at": 6.0
+   }
+  ]
+ },
+ "cover": {
+  "lines": [
+   "Chunked",
+   "uploads",
+   "at scale."
+  ],
+  "card": {
+   "type": "panel",
+   "label": "UPLOAD",
+   "tag": {
+    "text": "ONE DROP",
+    "tone": "red"
+   },
+   "items": [
+    {
+     "type": "grid",
+     "cols": 4,
+     "rows": 1,
+     "tileH": 96,
+     "at0": 0,
+     "step": 0
+    },
+    {
+     "type": "meter",
+     "from": 0,
+     "to": 0.01
+    }
+   ]
+  }
+ },
+ "social": {
+  "insta_cta": "Comment MSD for the free cheatsheet.",
+  "linkedin_cta": "Question for you: what is the nastiest large upload failure you have debugged, and what finally fixed it?",
+  "hashtags_insta": "#mobilesystemdesign #systemdesign #androiddev #iosdev #mobiledev #techinterview #fileupload #chunkedupload #networking #interviewprep",
+  "hashtags_linkedin": "#MobileSystemDesign #SystemDesign #AndroidDev #iOSDev #SoftwareEngineering #TechInterviews #FileUpload #MobileDev"
+ }
+}
