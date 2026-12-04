@@ -1,0 +1,564 @@
+{
+ "day": 35,
+ "topic": "Resumable uploads",
+ "tag": "FILES",
+ "series": "Downloader and uploader",
+ "part": 5,
+ "total": 10,
+ "style": "Calm, clear, confident, like a senior engineer explaining to a colleague. Steady pace.",
+ "script": {
+  "hook": "Your user kills the app at ninety percent, and the upload starts over.",
+  "question": "Design resumable uploads for large files on a flaky mobile network.",
+  "trap": "The trap: restart from chunk one. Every app kill and every dead tunnel resends gigabytes.",
+  "steps": [
+   "Save the session. Keep the upload id and file path on disk, not in memory.",
+   "Ask the server. After a restart, query which chunks it already holds.",
+   "Skip the finished chunks. Send only the missing ones, from the saved offset.",
+   "Verify, then commit. Check the file is unchanged by its hash, then finish."
+  ],
+  "takeaway": "The server is the source of truth. Ask what arrived, then send only what is missing.",
+  "teaser": "Tomorrow: progress, pause and cancel.",
+  "cta": "Comment M S D for the free cheatsheet."
+ },
+ "nodes": [
+  {
+   "title": [
+    "Killed at",
+    "ninety percent."
+   ],
+   "titleSize": 84,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "UPLOAD",
+     "tag": {
+      "text": "STARTS OVER",
+      "tone": "red",
+      "cue": "kills",
+      "sfx": "bell"
+     },
+     "items": [
+      {
+       "type": "bars",
+       "h": 240,
+       "items": [
+        {
+         "label": "video.mp4",
+         "v": 0.9,
+         "tone": "red",
+         "cue": "ninety percent"
+        },
+        {
+         "label": "left",
+         "v": 0.1,
+         "tone": "ghost",
+         "cue": "starts over"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "items": [
+      {
+       "text": "Resumable uploads",
+       "tone": "blue",
+       "size": 36,
+       "cue": "resumable uploads for"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "The trap:",
+    "start over"
+   ],
+   "titleSize": 96,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "RESTART",
+     "items": [
+      {
+       "type": "code",
+       "parts": [
+        [
+         "upload(",
+         ""
+        ],
+        [
+         "from chunk 1",
+         "hl"
+        ],
+        [
+         ")",
+         ""
+        ]
+       ],
+       "cue": "restart from chunk one"
+      },
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "x",
+         "text": "app killed",
+         "tone": "red",
+         "cue": "app kill"
+        },
+        {
+         "icon": "x",
+         "text": "resend gigabytes",
+         "tone": "red",
+         "cue": "resends gigabytes"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "width": 0.55,
+     "items": [
+      {
+       "text": "4 steps",
+       "tone": "blue",
+       "size": 42,
+       "cue": "four steps"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Save",
+    "the session"
+   ],
+   "titleSize": 100,
+   "blocks": [
+    {
+     "type": "rows",
+     "items": [
+      {
+       "icon": "ok",
+       "text": "upload id",
+       "sub": "on disk",
+       "tone": "green",
+       "cue": "upload id"
+      },
+      {
+       "icon": "ok",
+       "text": "file path",
+       "sub": "survives a kill",
+       "tone": "green",
+       "cue": "file path"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Ask",
+    "the server"
+   ],
+   "titleSize": 110,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "STATUS",
+     "items": [
+      {
+       "type": "code",
+       "parts": [
+        [
+         "GET /uploads/",
+         ""
+        ],
+        [
+         "id",
+         "hl"
+        ]
+       ],
+       "cue": "Ask the server"
+      },
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "ok",
+         "text": "chunks 1-6 held",
+         "tone": "green",
+         "cue": "already holds"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Skip",
+    "finished"
+   ],
+   "titleSize": 110,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "CHUNKS",
+     "items": [
+      {
+       "type": "tokens",
+       "lead": "",
+       "items": [
+        {
+         "text": "1-6 ok",
+         "cue": "Skip the finished"
+        },
+        {
+         "text": "chunk 7",
+         "cue": "only the missing"
+        },
+        {
+         "text": "chunk 8",
+         "cue": "missing",
+         "dt": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "rows",
+     "items": [
+      {
+       "icon": "ok",
+       "text": "resume at offset",
+       "sub": "no resend",
+       "tone": "green",
+       "cue": "saved offset"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Verify,",
+    "then commit"
+   ],
+   "titleSize": 100,
+   "blocks": [
+    {
+     "type": "rows",
+     "items": [
+      {
+       "icon": "ok",
+       "text": "file hash matches",
+       "cue": "unchanged"
+      },
+      {
+       "icon": "ok",
+       "text": "commit the upload",
+       "cue": "then finish"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Ask, then",
+    "send less."
+   ],
+   "titleSize": 90,
+   "blocks": [
+    {
+     "type": "rows",
+     "items": [
+      {
+       "icon": "ok",
+       "text": "Ask what arrived",
+       "sub": "server rules",
+       "cue": "Ask what arrived"
+      },
+      {
+       "icon": "ok",
+       "text": "Send only the gap",
+       "sub": "no repeats",
+       "cue": "only what is missing"
+      }
+     ],
+     "h": 112
+    }
+   ]
+  },
+  {
+   "title": [
+    "Next: progress,",
+    "pause, cancel"
+   ],
+   "titleSize": 72,
+   "blocks": [
+    {
+     "type": "rows",
+     "items": [
+      {
+       "text": "Honest progress bar",
+       "cue": "progress"
+      },
+      {
+       "text": "Pause and resume",
+       "cue": "pause",
+       "dt": 0
+      },
+      {
+       "text": "Cancel cleanly",
+       "cue": "cancel",
+       "dt": 0
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "text": "Comment MSD",
+     "icon": "bubble",
+     "cue": "comment",
+     "sfx": "sparkle"
+    },
+    {
+     "type": "pills",
+     "h": 56,
+     "items": [
+      {
+       "text": "free cheatsheet",
+       "tone": "outline",
+       "size": 30,
+       "cue": "free cheatsheet"
+      },
+      {
+       "text": "Day 36: tomorrow",
+       "tone": "white",
+       "size": 30,
+       "cue": "free cheatsheet",
+       "dt": 0.4
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "flow": {
+  "title": "Resumable upload, end to end",
+  "tag": "#35 RESUME",
+  "boxes": [
+   {
+    "id": "app",
+    "x": 80,
+    "y": 300,
+    "w": 300,
+    "h": 260,
+    "title": "YOUR APP",
+    "rows": [
+     {
+      "text": "save upload id",
+      "at": 0.4,
+      "grad": 0
+     },
+     {
+      "text": "read offset",
+      "at": 0.6,
+      "grad": 3
+     }
+    ]
+   },
+   {
+    "id": "tmp",
+    "x": 510,
+    "y": 320,
+    "w": 340,
+    "h": 160,
+    "title": "Server",
+    "titleSize": 44,
+    "sub": "chunks 1-6 held",
+    "chip": {
+     "text": "status check",
+     "at": 2.6
+    }
+   },
+   {
+    "id": "srv",
+    "x": 1000,
+    "y": 300,
+    "w": 340,
+    "h": 150,
+    "title": "Missing",
+    "titleSize": 44,
+    "sub": "chunk 7 onward"
+   },
+   {
+    "id": "etag",
+    "x": 1000,
+    "y": 610,
+    "w": 340,
+    "h": 150,
+    "title": "Final file",
+    "titleSize": 44,
+    "sub": "hash verified",
+    "dashed": true,
+    "tone": "blue"
+   }
+  ],
+  "arrows": [
+   {
+    "from": "app",
+    "fromSide": "r",
+    "to": "tmp",
+    "toSide": "l",
+    "at": 0.9,
+    "label": {
+     "text": "ask",
+     "x": 388,
+     "y": 364,
+     "w": 100
+    }
+   },
+   {
+    "from": "tmp",
+    "fromSide": "r",
+    "to": "srv",
+    "toSide": "l",
+    "at": 3.4,
+    "mid": 925,
+    "label": {
+     "text": "send gap",
+     "x": 860,
+     "y": 330,
+     "w": 130
+    }
+   },
+   {
+    "from": "srv",
+    "fromSide": "b",
+    "to": "etag",
+    "toSide": "t",
+    "at": 6.1,
+    "tone": "green",
+    "label": {
+     "text": "commit",
+     "x": 1180,
+     "y": 500,
+     "w": 120
+    }
+   },
+   {
+    "pts": [
+     [
+      700,
+      545
+     ],
+     [
+      700,
+      606
+     ]
+    ],
+    "dir": "d",
+    "at": 8.6,
+    "dur": 0.9,
+    "tone": "red",
+    "dashed": true,
+    "label": {
+     "text": "hash changed: restart",
+     "x": 715,
+     "y": 556,
+     "w": 300
+    }
+   }
+  ],
+  "chips": [
+   {
+    "text": "skip 1-6",
+    "x": 530,
+    "y": 496,
+    "w": 300,
+    "tone": "green",
+    "at": 2.3
+   },
+   {
+    "text": "verify hash",
+    "x": 560,
+    "y": 776,
+    "w": 300,
+    "tone": "redsoft",
+    "at": 7.0
+   },
+   {
+    "text": "send only the gap",
+    "x": 1000,
+    "y": 776,
+    "w": 300,
+    "tone": "amber",
+    "at": 7.6
+   }
+  ],
+  "steps": [
+   {
+    "text": "Save the session",
+    "at": 0.7
+   },
+   {
+    "text": "Ask the server",
+    "at": 2.4
+   },
+   {
+    "text": "Skip finished chunks",
+    "at": 4.0
+   },
+   {
+    "text": "Verify, then commit",
+    "at": 6.0
+   }
+  ]
+ },
+ "cover": {
+  "lines": [
+   "Resume",
+   "uploads",
+   "after kill."
+  ],
+  "card": {
+   "type": "panel",
+   "label": "UPLOAD",
+   "tag": {
+    "text": "KILLED",
+    "tone": "red"
+   },
+   "items": [
+    {
+     "type": "grid",
+     "cols": 4,
+     "rows": 1,
+     "tileH": 96,
+     "at0": 0,
+     "step": 0
+    },
+    {
+     "type": "meter",
+     "from": 0,
+     "to": 0.01
+    }
+   ]
+  }
+ },
+ "social": {
+  "insta_cta": "Comment MSD for the free cheatsheet.",
+  "linkedin_cta": "Question for you: what breaks resume more in your experience, a stale upload id or a file that changed on disk?",
+  "hashtags_insta": "#mobilesystemdesign #systemdesign #androiddev #iosdev #mobiledev #techinterview #resumableupload #fileupload #networking #interviewprep",
+  "hashtags_linkedin": "#MobileSystemDesign #SystemDesign #AndroidDev #iOSDev #SoftwareEngineering #TechInterviews #ResumableUpload #MobileDev"
+ }
+}
