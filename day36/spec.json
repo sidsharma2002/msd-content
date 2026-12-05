@@ -1,0 +1,574 @@
+{
+ "day": 36,
+ "topic": "Progress, pause and cancel",
+ "tag": "FILES",
+ "series": "Downloader and uploader",
+ "part": 6,
+ "total": 10,
+ "style": "Calm, clear, confident, like a senior engineer explaining to a colleague. Steady pace.",
+ "script": {
+  "hook": "The user taps cancel, and the upload keeps running.",
+  "question": "Design progress, pause and cancel for a large transfer on mobile.",
+  "trap": "The trap: a bar driven by bytes sent. It jumps, it lies, and cancel only hides the screen.",
+  "steps": [
+   "Show real progress. Count bytes the server confirmed, then smooth the bar so it never jumps back.",
+   "Pause means checkpoint. Save the offset to disk, then stop the task.",
+   "Resume from the offset. Check the file is the same, then continue with no restart.",
+   "Cancel cleanly. Stop the task, delete partial files, and tell the server to drop the session."
+  ],
+  "takeaway": "Progress, pause and cancel are one state machine. Every state must survive a kill.",
+  "teaser": "Tomorrow: retries and backoff for transfers.",
+  "cta": "Comment M S D for the free cheatsheet."
+ },
+ "nodes": [
+  {
+   "title": [
+    "Tap cancel,",
+    "it keeps going."
+   ],
+   "titleSize": 84,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "TRANSFER",
+     "tag": {
+      "text": "STILL RUNNING",
+      "tone": "red",
+      "cue": "keeps running",
+      "sfx": "bell"
+     },
+     "items": [
+      {
+       "type": "bars",
+       "h": 240,
+       "items": [
+        {
+         "label": "video.mp4",
+         "v": 0.6,
+         "tone": "red",
+         "cue": "taps cancel"
+        },
+        {
+         "label": "left",
+         "v": 0.4,
+         "tone": "ghost",
+         "cue": "keeps running"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "items": [
+      {
+       "text": "Pause and cancel",
+       "tone": "blue",
+       "size": 34,
+       "cue": "progress pause and cancel"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "The trap:",
+    "a lying bar"
+   ],
+   "titleSize": 96,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "PROGRESS",
+     "items": [
+      {
+       "type": "code",
+       "parts": [
+        [
+         "bar = ",
+         ""
+        ],
+        [
+         "bytes sent",
+         "hl"
+        ]
+       ],
+       "cue": "bytes sent"
+      },
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "x",
+         "text": "bar jumps",
+         "tone": "red",
+         "cue": "jumps"
+        },
+        {
+         "icon": "x",
+         "text": "cancel hides UI",
+         "tone": "red",
+         "cue": "cancel only hides"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "width": 0.55,
+     "items": [
+      {
+       "text": "4 steps",
+       "tone": "blue",
+       "size": 42,
+       "cue": "four steps"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Real",
+    "progress"
+   ],
+   "titleSize": 110,
+   "blocks": [
+    {
+     "type": "rows",
+     "items": [
+      {
+       "icon": "ok",
+       "text": "confirmed bytes",
+       "sub": "not just sent",
+       "tone": "green",
+       "cue": "confirmed"
+      },
+      {
+       "icon": "ok",
+       "text": "smooth the bar",
+       "sub": "never goes back",
+       "tone": "green",
+       "cue": "smooth the bar"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Pause =",
+    "checkpoint"
+   ],
+   "titleSize": 100,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "PAUSE",
+     "items": [
+      {
+       "type": "code",
+       "parts": [
+        [
+         "save(",
+         ""
+        ],
+        [
+         "offset",
+         "hl"
+        ],
+        [
+         ")",
+         ""
+        ]
+       ],
+       "cue": "Save the offset"
+      },
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "ok",
+         "text": "offset on disk",
+         "tone": "green",
+         "cue": "to disk"
+        },
+        {
+         "icon": "ok",
+         "text": "task stopped",
+         "tone": "green",
+         "cue": "stop the task"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Resume at",
+    "the offset"
+   ],
+   "titleSize": 100,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "RESUME",
+     "items": [
+      {
+       "type": "tokens",
+       "lead": "",
+       "items": [
+        {
+         "text": "same file?",
+         "cue": "the file is the same"
+        },
+        {
+         "text": "continue",
+         "cue": "continue"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "rows",
+     "items": [
+      {
+       "icon": "ok",
+       "text": "no restart",
+       "sub": "saved offset",
+       "tone": "green",
+       "cue": "no restart"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Cancel",
+    "cleanly"
+   ],
+   "titleSize": 110,
+   "blocks": [
+    {
+     "type": "rows",
+     "items": [
+      {
+       "icon": "ok",
+       "text": "stop the task",
+       "tone": "green",
+       "cue": "Stop the task"
+      },
+      {
+       "icon": "ok",
+       "text": "delete partial files",
+       "tone": "green",
+       "cue": "delete partial files"
+      },
+      {
+       "icon": "ok",
+       "text": "drop the session",
+       "tone": "green",
+       "cue": "drop the session"
+      }
+     ],
+     "h": 100
+    }
+   ]
+  },
+  {
+   "title": [
+    "One state",
+    "machine."
+   ],
+   "titleSize": 96,
+   "blocks": [
+    {
+     "type": "rows",
+     "items": [
+      {
+       "icon": "ok",
+       "text": "One state model",
+       "sub": "one model",
+       "cue": "one state machine"
+      },
+      {
+       "icon": "ok",
+       "text": "Survives a kill",
+       "sub": "state on disk",
+       "cue": "survive a kill"
+      }
+     ],
+     "h": 112
+    }
+   ]
+  },
+  {
+   "title": [
+    "Next: retries",
+    "and backoff"
+   ],
+   "titleSize": 80,
+   "blocks": [
+    {
+     "type": "rows",
+     "items": [
+      {
+       "text": "Retry the right errors",
+       "cue": "retries"
+      },
+      {
+       "text": "Backoff with jitter",
+       "cue": "backoff",
+       "dt": 0
+      },
+      {
+       "text": "Know when to stop",
+       "cue": "transfers",
+       "dt": 0
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "text": "Comment MSD",
+     "icon": "bubble",
+     "cue": "comment",
+     "sfx": "sparkle"
+    },
+    {
+     "type": "pills",
+     "h": 56,
+     "items": [
+      {
+       "text": "free cheatsheet",
+       "tone": "outline",
+       "size": 30,
+       "cue": "free cheatsheet"
+      },
+      {
+       "text": "Day 37: tomorrow",
+       "tone": "white",
+       "size": 30,
+       "cue": "free cheatsheet",
+       "dt": 0.4
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "flow": {
+  "title": "Progress, pause, cancel",
+  "tag": "#36 CONTROL",
+  "boxes": [
+   {
+    "id": "app",
+    "x": 80,
+    "y": 300,
+    "w": 300,
+    "h": 260,
+    "title": "YOUR APP",
+    "rows": [
+     {
+      "text": "confirmed bytes",
+      "at": 0.4,
+      "grad": 0
+     },
+     {
+      "text": "save offset",
+      "at": 0.6,
+      "grad": 3
+     }
+    ]
+   },
+   {
+    "id": "tmp",
+    "x": 510,
+    "y": 320,
+    "w": 340,
+    "h": 160,
+    "title": "Paused",
+    "titleSize": 44,
+    "sub": "offset on disk",
+    "chip": {
+     "text": "checkpoint",
+     "at": 2.6
+    }
+   },
+   {
+    "id": "srv",
+    "x": 1000,
+    "y": 300,
+    "w": 340,
+    "h": 150,
+    "title": "Resumed",
+    "titleSize": 44,
+    "sub": "from the offset"
+   },
+   {
+    "id": "etag",
+    "x": 1000,
+    "y": 610,
+    "w": 340,
+    "h": 150,
+    "title": "Cancelled",
+    "titleSize": 44,
+    "sub": "partials deleted",
+    "dashed": true,
+    "tone": "blue"
+   }
+  ],
+  "arrows": [
+   {
+    "from": "app",
+    "fromSide": "r",
+    "to": "tmp",
+    "toSide": "l",
+    "at": 0.9,
+    "label": {
+     "text": "pause",
+     "x": 388,
+     "y": 364,
+     "w": 100
+    }
+   },
+   {
+    "from": "tmp",
+    "fromSide": "r",
+    "to": "srv",
+    "toSide": "l",
+    "at": 3.4,
+    "mid": 925,
+    "label": {
+     "text": "resume",
+     "x": 860,
+     "y": 330,
+     "w": 130
+    }
+   },
+   {
+    "from": "srv",
+    "fromSide": "b",
+    "to": "etag",
+    "toSide": "t",
+    "at": 6.1,
+    "tone": "green",
+    "label": {
+     "text": "cancel",
+     "x": 1180,
+     "y": 500,
+     "w": 120
+    }
+   },
+   {
+    "pts": [
+     [
+      700,
+      545
+     ],
+     [
+      700,
+      606
+     ]
+    ],
+    "dir": "d",
+    "at": 8.6,
+    "dur": 0.9,
+    "tone": "red",
+    "dashed": true,
+    "label": {
+     "text": "cancel: drop session",
+     "x": 715,
+     "y": 556,
+     "w": 300
+    }
+   }
+  ],
+  "chips": [
+   {
+    "text": "real progress",
+    "x": 530,
+    "y": 496,
+    "w": 300,
+    "tone": "green",
+    "at": 2.3
+   },
+   {
+    "text": "clean up files",
+    "x": 560,
+    "y": 776,
+    "w": 300,
+    "tone": "redsoft",
+    "at": 7.0
+   },
+   {
+    "text": "one state machine",
+    "x": 1000,
+    "y": 776,
+    "w": 300,
+    "tone": "amber",
+    "at": 7.6
+   }
+  ],
+  "steps": [
+   {
+    "text": "Show real progress",
+    "at": 0.7
+   },
+   {
+    "text": "Pause is a checkpoint",
+    "at": 2.4
+   },
+   {
+    "text": "Resume at the offset",
+    "at": 4.0
+   },
+   {
+    "text": "Cancel cleanly",
+    "at": 6.0
+   }
+  ]
+ },
+ "cover": {
+  "lines": [
+   "Pause and",
+   "cancel",
+   "transfers."
+  ],
+  "card": {
+   "type": "panel",
+   "label": "TRANSFER",
+   "tag": {
+    "text": "STILL RUNNING",
+    "tone": "red"
+   },
+   "items": [
+    {
+     "type": "grid",
+     "cols": 4,
+     "rows": 1,
+     "tileH": 96,
+     "at0": 0,
+     "step": 0
+    },
+    {
+     "type": "meter",
+     "from": 0,
+     "to": 0.01
+    }
+   ]
+  }
+ },
+ "social": {
+  "insta_cta": "Comment MSD for the free cheatsheet.",
+  "linkedin_cta": "Question for you: what is the nastiest cancel bug you have chased, a zombie upload or a bar that went backwards?",
+  "hashtags_insta": "#mobilesystemdesign #systemdesign #androiddev #iosdev #mobiledev #techinterview #fileupload #progressbar #backgroundtasks #interviewprep",
+  "hashtags_linkedin": "#MobileSystemDesign #SystemDesign #AndroidDev #iOSDev #SoftwareEngineering #TechInterviews #FileTransfer #MobileDev"
+ }
+}
