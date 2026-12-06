@@ -1,0 +1,595 @@
+{
+ "day": 37,
+ "topic": "Retries and backoff for transfers",
+ "tag": "FILES",
+ "series": "Downloader and uploader",
+ "part": 7,
+ "total": 10,
+ "style": "Calm, clear, confident, like a senior engineer explaining to a colleague. Steady pace.",
+ "script": {
+  "hook": "The server hiccups once, and every phone retries together.",
+  "question": "Design retries and backoff for mobile transfers.",
+  "trap": "The trap: a tight retry loop. It hammers the server, burns battery, and retries errors that never succeed.",
+  "steps": [
+   "Retry the right errors. Timeouts and server errors are transient. A bad request or not found never changes, so fail fast.",
+   "Backoff with jitter. Double the wait, cap it, and add random jitter so phones do not retry together.",
+   "Respect the server. Honor retry after, and reuse one idempotency key so retries never duplicate the upload.",
+   "Know when to stop. Cap attempts and time, park the job until the network returns, and tell the user."
+  ],
+  "takeaway": "Retry the transient, add jitter, and know when to stop.",
+  "teaser": "Tomorrow: network and battery constraints.",
+  "cta": "Comment M S D for the free cheatsheet."
+ },
+ "nodes": [
+  {
+   "title": [
+    "Server blips.",
+    "All retry."
+   ],
+   "titleSize": 96,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "RETRY STORM",
+     "tag": {
+      "text": "ALL AT ONCE",
+      "tone": "red",
+      "cue": "together",
+      "sfx": "bell"
+     },
+     "items": [
+      {
+       "type": "bars",
+       "h": 240,
+       "items": [
+        {
+         "label": "phones",
+         "v": 0.9,
+         "tone": "red",
+         "cue": "retries"
+        },
+        {
+         "label": "server",
+         "v": 0.3,
+         "tone": "ghost",
+         "cue": "hiccups"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "items": [
+      {
+       "text": "Retries and backoff",
+       "tone": "blue",
+       "size": 38,
+       "cue": "design retries and backoff"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "The trap:",
+    "tight retry loop"
+   ],
+   "titleSize": 100,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "NAIVE RETRY",
+     "items": [
+      {
+       "type": "code",
+       "parts": [
+        [
+         "while(fail) ",
+         ""
+        ],
+        [
+         "retry()",
+         "hl"
+        ]
+       ],
+       "cue": "tight retry loop"
+      },
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "x",
+         "text": "hammers server",
+         "tone": "red",
+         "cue": "hammers"
+        },
+        {
+         "icon": "x",
+         "text": "burns battery",
+         "tone": "red",
+         "cue": "burns battery"
+        },
+        {
+         "icon": "x",
+         "text": "retries lost causes",
+         "tone": "red",
+         "cue": "never succeed"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "width": 0.55,
+     "items": [
+      {
+       "text": "4 steps",
+       "tone": "blue",
+       "size": 42,
+       "cue": "four steps"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Right",
+    "errors"
+   ],
+   "titleSize": 120,
+   "blocks": [
+    {
+     "type": "rows",
+     "items": [
+      {
+       "icon": "ok",
+       "text": "retry: timeouts, 5xx",
+       "sub": "transient",
+       "tone": "green",
+       "cue": "timeouts"
+      },
+      {
+       "icon": "x",
+       "text": "never: 400, 404",
+       "sub": "fail fast",
+       "tone": "red",
+       "cue": "never changes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Backoff +",
+    "jitter"
+   ],
+   "titleSize": 110,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "WAIT TIME",
+     "items": [
+      {
+       "type": "bars",
+       "h": 300,
+       "items": [
+        {
+         "label": "try 1",
+         "v": 0.2,
+         "tone": "blue",
+         "cue": "double the wait"
+        },
+        {
+         "label": "try 2",
+         "v": 0.45,
+         "tone": "blue",
+         "cue": "double the wait",
+         "dt": 0.4
+        },
+        {
+         "label": "try 3",
+         "v": 0.8,
+         "tone": "blue",
+         "cue": "cap it",
+         "badge": {
+          "text": "cap",
+          "tone": "red",
+          "cue": "cap it",
+          "sfx": "bell"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "items": [
+      {
+       "text": "+ random jitter",
+       "tone": "green",
+       "size": 40,
+       "cue": "random jitter",
+       "sfx": "ding"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Respect the",
+    "server"
+   ],
+   "titleSize": 96,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "HEADERS",
+     "items": [
+      {
+       "type": "tokens",
+       "lead": "",
+       "items": [
+        {
+         "text": "Retry-After",
+         "cue": "retry after"
+        },
+        {
+         "text": "same key",
+         "cue": "idempotency key"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "rows",
+     "items": [
+      {
+       "icon": "ok",
+       "text": "no duplicates",
+       "sub": "same key",
+       "tone": "green",
+       "cue": "never duplicate"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Know when",
+    "to stop"
+   ],
+   "titleSize": 100,
+   "blocks": [
+    {
+     "type": "rows",
+     "h": 100,
+     "items": [
+      {
+       "icon": "ok",
+       "text": "cap attempts + time",
+       "tone": "green",
+       "cue": "cap attempts"
+      },
+      {
+       "icon": "ok",
+       "text": "park the job",
+       "tone": "green",
+       "cue": "park the job"
+      },
+      {
+       "icon": "ok",
+       "text": "tell the user",
+       "tone": "green",
+       "cue": "tell the user"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Retry the",
+    "transient."
+   ],
+   "titleSize": 100,
+   "blocks": [
+    {
+     "type": "rows",
+     "h": 112,
+     "items": [
+      {
+       "icon": "ok",
+       "text": "Retry transient",
+       "sub": "only",
+       "cue": "retry the transient"
+      },
+      {
+       "icon": "ok",
+       "text": "Space with jitter",
+       "sub": "no herd",
+       "cue": "jitter"
+      },
+      {
+       "icon": "ok",
+       "text": "Know when to stop",
+       "sub": "capped",
+       "cue": "when to stop"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Next: network",
+    "and battery"
+   ],
+   "titleSize": 80,
+   "blocks": [
+    {
+     "type": "rows",
+     "items": [
+      {
+       "text": "Wi-Fi only rules",
+       "cue": "network",
+       "dt": 0
+      },
+      {
+       "text": "Battery aware",
+       "cue": "battery",
+       "dt": 0
+      },
+      {
+       "text": "Respect constraints",
+       "cue": "constraints",
+       "dt": 0
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "text": "Comment MSD",
+     "icon": "bubble",
+     "cue": "comment",
+     "sfx": "sparkle"
+    },
+    {
+     "type": "pills",
+     "h": 56,
+     "items": [
+      {
+       "text": "free cheatsheet",
+       "tone": "outline",
+       "size": 30,
+       "cue": "free cheatsheet"
+      },
+      {
+       "text": "Day 38: tomorrow",
+       "tone": "white",
+       "size": 30,
+       "cue": "free cheatsheet",
+       "dt": 0.4
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "flow": {
+  "title": "Retry with backoff",
+  "tag": "#37 RETRY",
+  "boxes": [
+   {
+    "id": "app",
+    "x": 80,
+    "y": 300,
+    "w": 300,
+    "h": 260,
+    "title": "YOUR APP",
+    "rows": [
+     {
+      "text": "attempt 1",
+      "at": 0.4,
+      "grad": 0
+     },
+     {
+      "text": "attempt 2",
+      "at": 0.6,
+      "grad": 3
+     }
+    ]
+   },
+   {
+    "id": "tmp",
+    "x": 510,
+    "y": 320,
+    "w": 340,
+    "h": 160,
+    "title": "Backoff",
+    "titleSize": 44,
+    "sub": "double + jitter",
+    "chip": {
+     "text": "random wait",
+     "at": 2.6
+    }
+   },
+   {
+    "id": "srv",
+    "x": 1000,
+    "y": 300,
+    "w": 340,
+    "h": 150,
+    "title": "Server",
+    "titleSize": 44,
+    "sub": "idempotency key"
+   },
+   {
+    "id": "etag",
+    "x": 1000,
+    "y": 610,
+    "w": 340,
+    "h": 150,
+    "title": "Parked",
+    "titleSize": 44,
+    "sub": "until network",
+    "dashed": true,
+    "tone": "blue"
+   }
+  ],
+  "arrows": [
+   {
+    "from": "app",
+    "fromSide": "r",
+    "to": "tmp",
+    "toSide": "l",
+    "at": 0.9,
+    "label": {
+     "text": "fail",
+     "x": 388,
+     "y": 364,
+     "w": 100
+    }
+   },
+   {
+    "from": "tmp",
+    "fromSide": "r",
+    "to": "srv",
+    "toSide": "l",
+    "at": 3.4,
+    "mid": 925,
+    "label": {
+     "text": "retry",
+     "x": 860,
+     "y": 330,
+     "w": 130
+    }
+   },
+   {
+    "from": "srv",
+    "fromSide": "b",
+    "to": "etag",
+    "toSide": "t",
+    "at": 6.1,
+    "tone": "green",
+    "label": {
+     "text": "give up",
+     "x": 1180,
+     "y": 500,
+     "w": 120
+    }
+   },
+   {
+    "pts": [
+     [
+      700,
+      545
+     ],
+     [
+      700,
+      606
+     ]
+    ],
+    "dir": "d",
+    "at": 8.6,
+    "dur": 0.9,
+    "tone": "red",
+    "dashed": true,
+    "label": {
+     "text": "4xx: fail fast",
+     "x": 715,
+     "y": 556,
+     "w": 300
+    }
+   }
+  ],
+  "chips": [
+   {
+    "text": "retry transient only",
+    "x": 530,
+    "y": 496,
+    "w": 300,
+    "tone": "green",
+    "at": 2.3
+   },
+   {
+    "text": "cap the attempts",
+    "x": 560,
+    "y": 776,
+    "w": 300,
+    "tone": "redsoft",
+    "at": 7.0
+   },
+   {
+    "text": "same key, no dupes",
+    "x": 1000,
+    "y": 776,
+    "w": 300,
+    "tone": "amber",
+    "at": 7.6
+   }
+  ],
+  "steps": [
+   {
+    "text": "Retry right errors",
+    "at": 0.7
+   },
+   {
+    "text": "Backoff with jitter",
+    "at": 2.4
+   },
+   {
+    "text": "Respect the server",
+    "at": 4.0
+   },
+   {
+    "text": "Know when to stop",
+    "at": 6.0
+   }
+  ]
+ },
+ "cover": {
+  "lines": [
+   "Retry and",
+   "back off",
+   "transfers."
+  ],
+  "card": {
+   "type": "panel",
+   "label": "UPLOAD",
+   "tag": {
+    "text": "RETRY STORM",
+    "tone": "red"
+   },
+   "items": [
+    {
+     "type": "grid",
+     "cols": 4,
+     "rows": 1,
+     "tileH": 96,
+     "at0": 0,
+     "step": 0
+    },
+    {
+     "type": "meter",
+     "from": 0,
+     "to": 0.01
+    }
+   ]
+  }
+ },
+ "social": {
+  "insta_cta": "Comment MSD for the free cheatsheet.",
+  "linkedin_cta": "Question for you: which retry bug hurt you most, a retry storm after an outage or a duplicate upload from a retried request?",
+  "hashtags_insta": "#mobilesystemdesign #systemdesign #androiddev #iosdev #mobiledev #techinterview #retries #exponentialbackoff #idempotency #interviewprep",
+  "hashtags_linkedin": "#MobileSystemDesign #SystemDesign #AndroidDev #iOSDev #SoftwareEngineering #TechInterviews #Retries #MobileDev"
+ }
+}
