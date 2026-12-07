@@ -1,0 +1,154 @@
+{
+ "day": 38,
+ "topic": "Network and battery constraints",
+ "tag": "FILES",
+ "series": "Downloader and uploader",
+ "part": 8,
+ "total": 10,
+ "style": "Calm, clear, confident, like a senior engineer explaining to a colleague. Steady pace.",
+ "script": {
+  "hook": "A big upload quietly eats the user's data plan and drains their battery.",
+  "question": "Design transfers that respect network and battery constraints.",
+  "trap": "The trap: transfer whenever the user taps. It burns cellular data, drains the battery, and gets killed by the system anyway.",
+  "steps": [
+   "Check the network type. Big transfers wait for Wi-Fi, or any unmetered link. Let the user opt in to cellular.",
+   "Respect the battery. Defer heavy work when the battery is low, and prefer charging time for large jobs.",
+   "Let the system schedule it. Declare constraints, and the operating system batches your work with everyone else.",
+   "React when conditions change. Pause when the link drops, and resume from the saved offset once constraints are met."
+  ],
+  "takeaway": "Declare the constraints, and let the system pick the moment.",
+  "teaser": "Tomorrow: integrity and security of transfers.",
+  "cta": "Comment M S D for the free cheatsheet."
+ },
+ "nodes": [
+  {
+   "title": ["Upload eats", "data + battery"],
+   "titleSize": 84,
+   "blocks": [
+    {"type": "panel", "label": "PHONE", "tag": {"text": "DRAINED", "tone": "red", "cue": "drains", "sfx": "bell"},
+     "items": [{"type": "bars", "h": 240, "items": [
+      {"label": "battery", "v": 0.15, "tone": "red", "cue": "battery"},
+      {"label": "data plan", "v": 0.9, "tone": "red", "cue": "data plan"}]}]},
+    {"type": "pills", "items": [{"text": "Network + battery", "tone": "blue", "size": 38, "cue": "network and battery constraints"}]}
+   ]
+  },
+  {
+   "title": ["The trap:", "go on tap"],
+   "titleSize": 100,
+   "blocks": [
+    {"type": "panel", "label": "NAIVE TRANSFER", "items": [
+     {"type": "code", "parts": [["onTap { ", ""], ["upload()", "hl"], [" }", ""]], "cue": "whenever the user taps"},
+     {"type": "rows", "items": [
+      {"icon": "x", "text": "burns cellular data", "tone": "red", "cue": "burns cellular"},
+      {"icon": "x", "text": "drains the battery", "tone": "red", "cue": "drains the battery"},
+      {"icon": "x", "text": "killed by the system", "tone": "red", "cue": "killed"}]}]},
+    {"type": "pills", "width": 0.55, "items": [{"text": "4 steps", "tone": "blue", "size": 42, "cue": "four steps"}]}
+   ]
+  },
+  {
+   "title": ["Network", "type"],
+   "titleSize": 120,
+   "blocks": [
+    {"type": "rows", "items": [
+     {"icon": "ok", "text": "Wi-Fi / unmetered", "sub": "big files", "tone": "green", "cue": "wait for Wi-Fi"},
+     {"icon": "clock", "text": "cellular: opt in", "sub": "user decides", "tone": "amber", "cue": "opt in"}]}
+   ]
+  },
+  {
+   "title": ["Respect the", "battery"],
+   "titleSize": 96,
+   "blocks": [
+    {"type": "panel", "label": "BATTERY", "items": [
+     {"type": "bars", "h": 280, "items": [
+      {"label": "low", "v": 0.15, "tone": "red", "cue": "battery is low", "badge": {"text": "defer", "tone": "red", "cue": "defer heavy work", "sfx": "bell"}},
+      {"label": "charging", "v": 0.9, "tone": "blue", "cue": "charging time"}]}]},
+    {"type": "pills", "items": [{"text": "large jobs: charging", "tone": "green", "size": 38, "cue": "large jobs", "sfx": "ding"}]}
+   ]
+  },
+  {
+   "title": ["System", "schedules"],
+   "titleSize": 110,
+   "blocks": [
+    {"type": "panel", "label": "CONSTRAINTS", "items": [
+     {"type": "tokens", "lead": "", "items": [
+      {"text": "unmetered", "cue": "declare constraints"},
+      {"text": "charging", "cue": "constraints"},
+      {"text": "idle", "cue": "operating system"}]}]},
+    {"type": "rows", "items": [{"icon": "ok", "text": "batched", "sub": "OS picks time", "tone": "green", "cue": "batches your work"}]}
+   ]
+  },
+  {
+   "title": ["Conditions", "change"],
+   "titleSize": 100,
+   "blocks": [
+    {"type": "rows", "h": 100, "items": [
+     {"icon": "x", "text": "link drops: pause", "tone": "red", "cue": "pause when the link drops"},
+     {"icon": "ok", "text": "met again: resume", "tone": "green", "cue": "resume"},
+     {"icon": "ok", "text": "from saved offset", "tone": "green", "cue": "saved offset"}]}
+   ]
+  },
+  {
+   "title": ["Declare it.", "System picks."],
+   "titleSize": 96,
+   "blocks": [
+    {"type": "rows", "h": 112, "items": [
+     {"icon": "ok", "text": "Declare rules", "sub": "net, battery", "cue": "declare the constraints"},
+     {"icon": "ok", "text": "System picks time", "sub": "batched", "cue": "pick the moment"},
+     {"icon": "ok", "text": "Resume on change", "sub": "saved offset", "cue": "pick the moment", "dt": 0.6}]}
+   ]
+  },
+  {
+   "title": ["Next: integrity", "and security"],
+   "titleSize": 80,
+   "blocks": [
+    {"type": "rows", "items": [
+     {"text": "Checksums", "cue": "integrity", "dt": 0},
+     {"text": "TLS + pinning", "cue": "security", "dt": 0},
+     {"text": "Signed URLs", "cue": "transfers", "dt": 0}]},
+    {"type": "cta", "text": "Comment MSD", "icon": "bubble", "cue": "comment", "sfx": "sparkle"},
+    {"type": "pills", "h": 56, "items": [
+     {"text": "free cheatsheet", "tone": "outline", "size": 30, "cue": "free cheatsheet"},
+     {"text": "Day 39: tomorrow", "tone": "white", "size": 30, "cue": "free cheatsheet", "dt": 0.4}]}
+   ]
+  }
+ ],
+ "flow": {
+  "title": "Constraints decide when",
+  "tag": "#38 CONSTRAINTS",
+  "boxes": [
+   {"id": "app", "x": 80, "y": 300, "w": 300, "h": 260, "title": "YOUR APP", "rows": [
+    {"text": "queue job", "at": 0.4, "grad": 0}, {"text": "declare rules", "at": 0.6, "grad": 3}]},
+   {"id": "tmp", "x": 510, "y": 320, "w": 340, "h": 160, "title": "OS scheduler", "titleSize": 40, "sub": "network + battery", "chip": {"text": "batched", "at": 2.6}},
+   {"id": "srv", "x": 1000, "y": 300, "w": 340, "h": 150, "title": "Transfer", "titleSize": 44, "sub": "Wi-Fi + charging"},
+   {"id": "etag", "x": 1000, "y": 610, "w": 340, "h": 150, "title": "Paused", "titleSize": 44, "sub": "saved offset", "dashed": true, "tone": "blue"}
+  ],
+  "arrows": [
+   {"from": "app", "fromSide": "r", "to": "tmp", "toSide": "l", "at": 0.9, "label": {"text": "rules", "x": 388, "y": 364, "w": 100}},
+   {"from": "tmp", "fromSide": "r", "to": "srv", "toSide": "l", "at": 3.4, "mid": 925, "label": {"text": "go", "x": 860, "y": 330, "w": 130}},
+   {"from": "srv", "fromSide": "b", "to": "etag", "toSide": "t", "at": 6.1, "tone": "green", "label": {"text": "link drops", "x": 1180, "y": 500, "w": 160}},
+   {"pts": [[700, 545], [700, 606]], "dir": "d", "at": 8.6, "dur": 0.9, "tone": "red", "dashed": true, "label": {"text": "low battery: defer", "x": 715, "y": 556, "w": 330}}
+  ],
+  "chips": [
+   {"text": "Wi-Fi for big files", "x": 530, "y": 496, "w": 300, "tone": "green", "at": 2.3},
+   {"text": "resume on change", "x": 560, "y": 776, "w": 300, "tone": "redsoft", "at": 7.0},
+   {"text": "OS picks the moment", "x": 1000, "y": 776, "w": 300, "tone": "amber", "at": 7.6}
+  ],
+  "steps": [
+   {"text": "Check network type", "at": 0.7},
+   {"text": "Respect the battery", "at": 2.4},
+   {"text": "Let the OS schedule", "at": 4.0},
+   {"text": "React to changes", "at": 6.0}
+  ]
+ },
+ "cover": {
+  "lines": ["Network", "and battery", "limits."],
+  "card": {"type": "panel", "label": "UPLOAD", "tag": {"text": "DRAINED", "tone": "red"},
+   "items": [{"type": "grid", "cols": 4, "rows": 1, "tileH": 96, "at0": 0, "step": 0}, {"type": "meter", "from": 0, "to": 0.01}]}
+ },
+ "social": {
+  "insta_cta": "Comment MSD for the free cheatsheet.",
+  "linkedin_cta": "Question for you: what is the sneakiest background transfer bug you have seen, one that ate cellular data or kept the radio awake?",
+  "hashtags_insta": "#mobilesystemdesign #systemdesign #androiddev #iosdev #mobiledev #techinterview #workmanager #batteryoptimization #backgroundtasks #interviewprep",
+  "hashtags_linkedin": "#MobileSystemDesign #SystemDesign #AndroidDev #iOSDev #SoftwareEngineering #TechInterviews #WorkManager #MobileDev"
+ }
+}
