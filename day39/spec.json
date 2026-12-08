@@ -1,0 +1,587 @@
+{
+ "day": 39,
+ "topic": "Integrity and security of transfers",
+ "tag": "FILES",
+ "series": "Downloader and uploader",
+ "part": 9,
+ "total": 10,
+ "style": "Calm, clear, confident, like a senior engineer explaining to a colleague. Steady pace.",
+ "script": {
+  "hook": "A tampered download can crash the app, or run bad code.",
+  "question": "Design transfers with integrity and security.",
+  "trap": "The trap: trust the connection and assume the file is fine. A flipped bit or a hostile network breaks that.",
+  "steps": [
+   "Encrypt in transit. Use TLS, and pin the certificate, so a hostile network cannot swap the bytes.",
+   "Verify integrity. Compare a checksum against a trusted value, and check each chunk.",
+   "Authorize every transfer. Use short-lived signed URLs, scoped to one object, so leaks expire.",
+   "Reject bad files. On a mismatch, delete it and retry the chunk, then move it in once it verifies."
+  ],
+  "takeaway": "Trust the bytes only after you verify them.",
+  "teaser": "Tomorrow: storage and cleanup of partial files.",
+  "cta": "Comment M S D for the free cheatsheet."
+ },
+ "nodes": [
+  {
+   "title": [
+    "Bad bytes",
+    "break apps"
+   ],
+   "titleSize": 96,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "DOWNLOAD",
+     "tag": {
+      "text": "TAMPERED",
+      "tone": "red",
+      "cue": "tampered",
+      "sfx": "bell"
+     },
+     "items": [
+      {
+       "type": "bars",
+       "h": 240,
+       "items": [
+        {
+         "label": "trusted",
+         "v": 0.9,
+         "tone": "blue",
+         "cue": "download"
+        },
+        {
+         "label": "verified",
+         "v": 0.1,
+         "tone": "red",
+         "cue": "crash"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "items": [
+      {
+       "text": "Integrity + security",
+       "tone": "blue",
+       "size": 38,
+       "cue": "integrity and security"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "The trap:",
+    "trust it"
+   ],
+   "titleSize": 104,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "NAIVE TRANSFER",
+     "items": [
+      {
+       "type": "code",
+       "parts": [
+        [
+         "download(url)",
+         "hl"
+        ],
+        [
+         " then open()",
+         ""
+        ]
+       ],
+       "cue": "trust the connection"
+      },
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "x",
+         "text": "a flipped bit",
+         "tone": "red",
+         "cue": "flipped bit"
+        },
+        {
+         "icon": "x",
+         "text": "a hostile network",
+         "tone": "red",
+         "cue": "hostile network"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "width": 0.55,
+     "items": [
+      {
+       "text": "4 steps",
+       "tone": "blue",
+       "size": 42,
+       "cue": "four steps"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Encrypt",
+    "in transit"
+   ],
+   "titleSize": 104,
+   "blocks": [
+    {
+     "type": "rows",
+     "items": [
+      {
+       "icon": "ok",
+       "text": "TLS always",
+       "sub": "no plain http",
+       "tone": "green",
+       "cue": "use TLS"
+      },
+      {
+       "icon": "ok",
+       "text": "pin the cert",
+       "sub": "sensitive",
+       "tone": "green",
+       "cue": "pin the certificate"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Verify",
+    "integrity"
+   ],
+   "titleSize": 112,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "CHECKSUM",
+     "items": [
+      {
+       "type": "code",
+       "parts": [
+        [
+         "sha256(file) == ",
+         ""
+        ],
+        [
+         "expected",
+         "hl"
+        ]
+       ],
+       "cue": "checksum"
+      },
+      {
+       "type": "tokens",
+       "lead": "",
+       "items": [
+        {
+         "text": "trusted hash",
+         "cue": "trusted value"
+        },
+        {
+         "text": "each chunk",
+         "cue": "each chunk"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "items": [
+      {
+       "text": "match or reject",
+       "tone": "green",
+       "size": 38,
+       "cue": "chunk",
+       "sfx": "ding",
+       "dt": 0.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Authorize",
+    "each transfer"
+   ],
+   "titleSize": 92,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "SIGNED URL",
+     "items": [
+      {
+       "type": "tokens",
+       "lead": "",
+       "items": [
+        {
+         "text": "short-lived",
+         "cue": "short-lived signed URLs"
+        },
+        {
+         "text": "one object",
+         "cue": "one object"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "rows",
+     "items": [
+      {
+       "icon": "clock",
+       "text": "leaked link expires",
+       "sub": "fast",
+       "tone": "amber",
+       "cue": "leaks expire"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Reject",
+    "bad files"
+   ],
+   "titleSize": 112,
+   "blocks": [
+    {
+     "type": "rows",
+     "h": 100,
+     "items": [
+      {
+       "icon": "x",
+       "text": "mismatch: delete",
+       "tone": "red",
+       "cue": "delete it"
+      },
+      {
+       "icon": "clock",
+       "text": "retry the chunk",
+       "tone": "amber",
+       "cue": "retry the chunk"
+      },
+      {
+       "icon": "ok",
+       "text": "verified: move in",
+       "tone": "green",
+       "cue": "once it verifies"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Verify,",
+    "then trust."
+   ],
+   "titleSize": 104,
+   "blocks": [
+    {
+     "type": "rows",
+     "h": 112,
+     "items": [
+      {
+       "icon": "ok",
+       "text": "Encrypt the link",
+       "sub": "TLS + pin",
+       "cue": "trust the bytes"
+      },
+      {
+       "icon": "ok",
+       "text": "Check the hash",
+       "sub": "per chunk",
+       "cue": "only after"
+      },
+      {
+       "icon": "ok",
+       "text": "Then open it",
+       "sub": "never before",
+       "cue": "verify them"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Next: partial",
+    "files cleanup"
+   ],
+   "titleSize": 80,
+   "blocks": [
+    {
+     "type": "rows",
+     "items": [
+      {
+       "text": "Where partials live",
+       "cue": "storage",
+       "dt": 0
+      },
+      {
+       "text": "Cleanup rules",
+       "cue": "cleanup",
+       "dt": 0
+      },
+      {
+       "text": "Orphaned temp files",
+       "cue": "partial files",
+       "dt": 0
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "text": "Comment MSD",
+     "icon": "bubble",
+     "cue": "comment",
+     "sfx": "sparkle"
+    },
+    {
+     "type": "pills",
+     "h": 56,
+     "items": [
+      {
+       "text": "free cheatsheet",
+       "tone": "outline",
+       "size": 30,
+       "cue": "free cheatsheet"
+      },
+      {
+       "text": "Day 40: tomorrow",
+       "tone": "white",
+       "size": 30,
+       "cue": "free cheatsheet",
+       "dt": 0.4
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "flow": {
+  "title": "Verify before you trust",
+  "tag": "#39 INTEGRITY",
+  "boxes": [
+   {
+    "id": "app",
+    "x": 80,
+    "y": 300,
+    "w": 300,
+    "h": 260,
+    "title": "YOUR APP",
+    "rows": [
+     {
+      "text": "signed URL",
+      "at": 0.4,
+      "grad": 0
+     },
+     {
+      "text": "pin cert",
+      "at": 0.6,
+      "grad": 3
+     }
+    ]
+   },
+   {
+    "id": "tmp",
+    "x": 510,
+    "y": 320,
+    "w": 340,
+    "h": 160,
+    "title": "TLS channel",
+    "titleSize": 40,
+    "sub": "encrypted + pinned",
+    "chip": {
+     "text": "secure",
+     "at": 2.6
+    }
+   },
+   {
+    "id": "srv",
+    "x": 1000,
+    "y": 300,
+    "w": 340,
+    "h": 150,
+    "title": "Server",
+    "titleSize": 44,
+    "sub": "chunks + hashes"
+   },
+   {
+    "id": "etag",
+    "x": 1000,
+    "y": 610,
+    "w": 340,
+    "h": 150,
+    "title": "Verified",
+    "titleSize": 44,
+    "sub": "hash matches",
+    "dashed": true,
+    "tone": "blue"
+   }
+  ],
+  "arrows": [
+   {
+    "from": "app",
+    "fromSide": "r",
+    "to": "tmp",
+    "toSide": "l",
+    "at": 0.9,
+    "label": {
+     "text": "request",
+     "x": 388,
+     "y": 364,
+     "w": 100
+    }
+   },
+   {
+    "from": "tmp",
+    "fromSide": "r",
+    "to": "srv",
+    "toSide": "l",
+    "at": 3.4,
+    "mid": 925,
+    "label": {
+     "text": "bytes",
+     "x": 860,
+     "y": 330,
+     "w": 130
+    }
+   },
+   {
+    "from": "srv",
+    "fromSide": "b",
+    "to": "etag",
+    "toSide": "t",
+    "at": 6.1,
+    "tone": "green",
+    "label": {
+     "text": "hash ok",
+     "x": 1180,
+     "y": 500,
+     "w": 160
+    }
+   },
+   {
+    "pts": [
+     [
+      700,
+      545
+     ],
+     [
+      700,
+      606
+     ]
+    ],
+    "dir": "d",
+    "at": 8.6,
+    "dur": 0.9,
+    "tone": "red",
+    "dashed": true,
+    "label": {
+     "text": "mismatch: reject",
+     "x": 715,
+     "y": 556,
+     "w": 330
+    }
+   }
+  ],
+  "chips": [
+   {
+    "text": "TLS + pinning",
+    "x": 530,
+    "y": 496,
+    "w": 300,
+    "tone": "green",
+    "at": 2.3
+   },
+   {
+    "text": "retry the chunk",
+    "x": 560,
+    "y": 776,
+    "w": 300,
+    "tone": "redsoft",
+    "at": 7.0
+   },
+   {
+    "text": "short-lived links",
+    "x": 1000,
+    "y": 776,
+    "w": 300,
+    "tone": "amber",
+    "at": 7.6
+   }
+  ],
+  "steps": [
+   {
+    "text": "Encrypt in transit",
+    "at": 0.7
+   },
+   {
+    "text": "Verify the hash",
+    "at": 2.4
+   },
+   {
+    "text": "Sign every link",
+    "at": 4.0
+   },
+   {
+    "text": "Reject bad files",
+    "at": 6.0
+   }
+  ]
+ },
+ "cover": {
+  "lines": [
+   "Verify",
+   "every",
+   "download."
+  ],
+  "card": {
+   "type": "panel",
+   "label": "DOWNLOAD",
+   "tag": {
+    "text": "TAMPERED",
+    "tone": "red"
+   },
+   "items": [
+    {
+     "type": "grid",
+     "cols": 4,
+     "rows": 1,
+     "tileH": 96,
+     "at0": 0,
+     "step": 0
+    },
+    {
+     "type": "meter",
+     "from": 0,
+     "to": 0.01
+    }
+   ]
+  }
+ },
+ "social": {
+  "insta_cta": "Comment MSD for the free cheatsheet.",
+  "linkedin_cta": "Question for you: what is the nastiest corrupted-download or tampered-file bug you have chased, and how did you finally catch it?",
+  "hashtags_insta": "#mobilesystemdesign #systemdesign #androiddev #iosdev #mobiledev #techinterview #tls #certificatepinning #checksum #interviewprep",
+  "hashtags_linkedin": "#MobileSystemDesign #SystemDesign #AndroidDev #iOSDev #SoftwareEngineering #TechInterviews #MobileSecurity #MobileDev"
+ }
+}
