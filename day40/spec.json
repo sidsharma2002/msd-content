@@ -1,0 +1,150 @@
+{
+ "day": 40,
+ "topic": "Storage and cleanup of partial files",
+ "tag": "FILES",
+ "series": "Downloader and uploader",
+ "part": 10,
+ "total": 10,
+ "style": "Calm, clear, confident, like a senior engineer explaining to a colleague. Steady pace.",
+ "script": {
+  "hook": "Half-finished downloads can quietly eat gigabytes of user storage.",
+  "question": "Design storage and cleanup for partial files.",
+  "trap": "The trap: drop partials next to real files and never clean up. Crashes and cancels leave orphans behind, forever.",
+  "steps": [
+   "Isolate partials. Write them into a dedicated temp folder, named by transfer id, never beside finished files.",
+   "Track every one. Keep a database record per partial, with its size, its state, and its last touched time.",
+   "Clean by rules. Delete cancelled and expired partials, and sweep orphans that have no record on startup.",
+   "Respect the budget. Cap the total partial space, evict the oldest first, and check free disk before you start."
+  ],
+  "takeaway": "Every partial file needs an owner and an expiry.",
+  "teaser": "Tomorrow: idempotent payment requests.",
+  "cta": "Comment M S D for the free cheatsheet."
+ },
+ "nodes": [
+  {
+   "title": ["Partials eat", "your storage"],
+   "titleSize": 96,
+   "blocks": [
+    {"type": "panel", "label": "DISK", "tag": {"text": "FILLING UP", "tone": "red", "cue": "gigabytes", "sfx": "bell"},
+     "items": [{"type": "bars", "h": 240, "items": [
+       {"label": "finished", "v": 0.3, "tone": "blue", "cue": "downloads"},
+       {"label": "partials", "v": 0.9, "tone": "red", "cue": "quietly"}]}]},
+    {"type": "pills", "items": [{"text": "Storage + cleanup", "tone": "blue", "size": 38, "cue": "storage and cleanup"}]}
+   ]
+  },
+  {
+   "title": ["The trap:", "never clean"],
+   "titleSize": 104,
+   "blocks": [
+    {"type": "panel", "label": "NAIVE STORAGE", "items": [
+      {"type": "code", "parts": [["save(partial)", "hl"], [" beside files", ""]], "cue": "next to real files"},
+      {"type": "rows", "items": [
+        {"icon": "x", "text": "crash leaves it", "tone": "red", "cue": "crashes"},
+        {"icon": "x", "text": "cancel leaves it", "tone": "red", "cue": "cancels"}]}]},
+    {"type": "pills", "width": 0.55, "items": [{"text": "4 steps", "tone": "blue", "size": 42, "cue": "four steps"}]}
+   ]
+  },
+  {
+   "title": ["Isolate", "partials"],
+   "titleSize": 112,
+   "blocks": [
+    {"type": "rows", "items": [
+      {"icon": "ok", "text": "temp folder", "sub": "per transfer id", "tone": "green", "cue": "dedicated temp folder"},
+      {"icon": "x", "text": "not beside files", "sub": "keep apart", "tone": "red", "cue": "never beside"}]}
+   ]
+  },
+  {
+   "title": ["Track", "every one"],
+   "titleSize": 112,
+   "blocks": [
+    {"type": "panel", "label": "DB RECORD", "items": [
+      {"type": "code", "parts": [["id, ", ""], ["size, state", "hl"]], "cue": "database record"},
+      {"type": "tokens", "lead": "", "items": [{"text": "size", "cue": "its size"}, {"text": "state", "cue": "its state"}, {"text": "last touched", "cue": "last touched"}]}]}
+   ]
+  },
+  {
+   "title": ["Clean", "by rules"],
+   "titleSize": 112,
+   "blocks": [
+    {"type": "rows", "items": [
+      {"icon": "x", "text": "cancelled: delete", "tone": "red", "cue": "cancelled"},
+      {"icon": "clock", "text": "expired: delete", "tone": "amber", "cue": "expired"},
+      {"icon": "ok", "text": "orphans: sweep", "sub": "no record", "tone": "green", "cue": "orphans"}]}
+   ]
+  },
+  {
+   "title": ["Respect", "the budget"],
+   "titleSize": 104,
+   "blocks": [
+    {"type": "panel", "label": "PARTIAL SPACE", "tag": {"text": "CAPPED", "tone": "green", "cue": "cap", "sfx": "ding"},
+     "items": [{"type": "bars", "h": 240, "items": [
+       {"label": "used", "v": 0.55, "tone": "blue", "cue": "evict"},
+       {"label": "cap", "v": 0.8, "tone": "ghost", "cue": "total partial space"}]}]},
+    {"type": "pills", "items": [{"text": "check free disk first", "tone": "green", "size": 36, "cue": "free disk"}]}
+   ]
+  },
+  {
+   "title": ["Owner and", "expiry."],
+   "titleSize": 104,
+   "blocks": [
+    {"type": "rows", "h": 112, "items": [
+      {"icon": "ok", "text": "Isolate them", "sub": "temp folder", "cue": "every partial"},
+      {"icon": "ok", "text": "Track them", "sub": "owner record", "cue": "owner"},
+      {"icon": "ok", "text": "Expire them", "sub": "rules + cap", "cue": "expiry"}]}
+   ]
+  },
+  {
+   "title": ["Next: idempotent", "payments"],
+   "titleSize": 76,
+   "blocks": [
+    {"type": "rows", "items": [
+      {"text": "Retry without double charge", "cue": "idempotent", "dt": 0},
+      {"text": "Idempotency keys", "cue": "payment", "dt": 0},
+      {"text": "Unknown outcomes", "cue": "requests", "dt": 0}]},
+    {"type": "cta", "text": "Comment MSD", "icon": "bubble", "cue": "comment", "sfx": "sparkle"},
+    {"type": "pills", "h": 56, "items": [
+      {"text": "free cheatsheet", "tone": "outline", "size": 30, "cue": "free cheatsheet"},
+      {"text": "Day 41: tomorrow", "tone": "white", "size": 30, "cue": "free cheatsheet", "dt": 0.4}]}
+   ]
+  }
+ ],
+ "flow": {
+  "title": "Partials need an owner",
+  "tag": "#40 CLEANUP",
+  "boxes": [
+   {"id": "app", "x": 80, "y": 300, "w": 300, "h": 260, "title": "YOUR APP",
+    "rows": [{"text": "transfer id", "at": 0.4, "grad": 0}, {"text": "record", "at": 0.6, "grad": 3}]},
+   {"id": "tmp", "x": 510, "y": 320, "w": 340, "h": 160, "title": "Temp folder", "titleSize": 40, "sub": "one file per id", "chip": {"text": "isolated", "at": 2.6}},
+   {"id": "db", "x": 1000, "y": 300, "w": 340, "h": 150, "title": "Database", "titleSize": 44, "sub": "size, state, time"},
+   {"id": "sweep", "x": 1000, "y": 610, "w": 340, "h": 150, "title": "Cleaner", "titleSize": 44, "sub": "rules + cap", "dashed": true, "tone": "blue"}
+  ],
+  "arrows": [
+   {"from": "app", "fromSide": "r", "to": "tmp", "toSide": "l", "at": 0.9, "label": {"text": "write", "x": 388, "y": 364, "w": 100}},
+   {"from": "tmp", "fromSide": "r", "to": "db", "toSide": "l", "at": 3.4, "mid": 925, "label": {"text": "track", "x": 860, "y": 330, "w": 130}},
+   {"from": "db", "fromSide": "b", "to": "sweep", "toSide": "t", "at": 6.1, "tone": "green", "label": {"text": "expired", "x": 1180, "y": 500, "w": 160}},
+   {"pts": [[700, 545], [700, 606]], "dir": "d", "at": 8.6, "dur": 0.9, "tone": "red", "dashed": true, "label": {"text": "orphan: sweep", "x": 715, "y": 556, "w": 330}}
+  ],
+  "chips": [
+   {"text": "per transfer id", "x": 530, "y": 496, "w": 300, "tone": "green", "at": 2.3},
+   {"text": "no record: orphan", "x": 560, "y": 776, "w": 300, "tone": "redsoft", "at": 7.0},
+   {"text": "cap + evict oldest", "x": 1000, "y": 776, "w": 300, "tone": "amber", "at": 7.6}
+  ],
+  "steps": [
+   {"text": "Isolate partials", "at": 0.7},
+   {"text": "Track every one", "at": 2.4},
+   {"text": "Clean by rules", "at": 4.0},
+   {"text": "Respect the budget", "at": 6.0}
+  ]
+ },
+ "cover": {
+  "lines": ["Clean up", "partial", "files."],
+  "card": {"type": "panel", "label": "DISK", "tag": {"text": "FILLING UP", "tone": "red"},
+   "items": [{"type": "grid", "cols": 4, "rows": 1, "tileH": 96, "at0": 0, "step": 0}, {"type": "meter", "from": 0, "to": 0.01}]}
+ },
+ "social": {
+  "insta_cta": "Comment MSD for the free cheatsheet.",
+  "linkedin_cta": "Question for you: what is the sneakiest storage leak from half-finished files that you have tracked down in a production app?",
+  "hashtags_insta": "#mobilesystemdesign #systemdesign #androiddev #iosdev #mobiledev #techinterview #filestorage #cleanup #diskspace #interviewprep",
+  "hashtags_linkedin": "#MobileSystemDesign #SystemDesign #AndroidDev #iOSDev #SoftwareEngineering #TechInterviews #MobileStorage #MobileDev"
+ }
+}
