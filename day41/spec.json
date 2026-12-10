@@ -1,0 +1,594 @@
+{
+ "day": 41,
+ "topic": "Twitter app architecture: local DB as the source of truth",
+ "tag": "TWITTER",
+ "series": "Design Twitter, offline-first",
+ "part": 1,
+ "total": 25,
+ "style": "Calm, clear, confident, like a senior engineer explaining to a colleague. Steady pace.",
+ "script": {
+  "hook": "No signal on the train, and your Twitter timeline should still load.",
+  "question": "Design an offline-first Twitter client.",
+  "trap": "The trap: draw every screen from network responses. Cold starts are blank, caches pile up per screen, and one tweet shows two like counts.",
+  "steps": [
+   "Database first. Screens read only from the local database, never from a network response.",
+   "Repositories. Each feature exposes a stream from the database, so screens update when rows change.",
+   "Sync writes in. Background sync fetches from the API and writes to the database. Screens never wait.",
+   "One writer. Only sync and the outbox write, so every tweet has one truth."
+  ],
+  "takeaway": "A local database buys you instant offline screens, and costs you a sync layer to debug.",
+  "teaser": "Tomorrow: the tweet data model.",
+  "cta": "Comment M S D for the free cheatsheet."
+ },
+ "nodes": [
+  {
+   "title": [
+    "No signal.",
+    "Timeline stays."
+   ],
+   "titleSize": 104,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "TRAIN, NO SIGNAL",
+     "tag": {
+      "text": "OFFLINE",
+      "tone": "red",
+      "cue": "no signal",
+      "sfx": "bell"
+     },
+     "items": [
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "ok",
+         "text": "timeline still loads",
+         "tone": "green",
+         "cue": "timeline"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "items": [
+      {
+       "text": "Offline-first Twitter",
+       "tone": "blue",
+       "size": 38,
+       "cue": "offline first twitter client"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "The trap:",
+    "network UI"
+   ],
+   "titleSize": 104,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "NAIVE CLIENT",
+     "items": [
+      {
+       "type": "code",
+       "parts": [
+        [
+         "screen.show(",
+         ""
+        ],
+        [
+         "response",
+         "hl"
+        ],
+        [
+         ")",
+         ""
+        ]
+       ],
+       "cue": "from network responses"
+      },
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "x",
+         "text": "blank cold start",
+         "tone": "red",
+         "cue": "cold starts are blank"
+        },
+        {
+         "icon": "x",
+         "text": "cache per screen",
+         "tone": "red",
+         "cue": "caches pile up"
+        },
+        {
+         "icon": "x",
+         "text": "two like counts",
+         "tone": "red",
+         "cue": "two like counts"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "width": 0.55,
+     "items": [
+      {
+       "text": "4 steps",
+       "tone": "blue",
+       "size": 42,
+       "cue": "four steps"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Database",
+    "first"
+   ],
+   "titleSize": 112,
+   "blocks": [
+    {
+     "type": "rows",
+     "items": [
+      {
+       "icon": "ok",
+       "text": "screens read DB",
+       "sub": "local database",
+       "tone": "green",
+       "cue": "local database"
+      },
+      {
+       "icon": "x",
+       "text": "not the network",
+       "sub": "no response",
+       "tone": "red",
+       "cue": "never from a network response"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Repo",
+    "layer"
+   ],
+   "titleSize": 120,
+   "blocks": [
+    {
+     "type": "tiers",
+     "items": [
+      {
+       "name": "SCREEN",
+       "main": "observes a stream",
+       "cue": "screens update",
+       "tag": {
+        "text": "updates",
+        "tone": "green",
+        "cue": "rows change"
+       }
+      },
+      {
+       "name": "REPOSITORY",
+       "main": "one per feature",
+       "cue": "each feature",
+       "tag": {
+        "text": "stream",
+        "tone": "blue",
+        "cue": "a stream"
+       }
+      },
+      {
+       "name": "DATABASE",
+       "main": "the rows",
+       "cue": "from the database",
+       "tag": {
+        "text": "truth",
+        "tone": "amber",
+        "cue": "database"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Sync",
+    "writes in"
+   ],
+   "titleSize": 112,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "BACKGROUND SYNC",
+     "items": [
+      {
+       "type": "tokens",
+       "lead": "",
+       "items": [
+        {
+         "text": "fetch API",
+         "cue": "fetches from the api"
+        },
+        {
+         "text": "write rows",
+         "cue": "writes to the database"
+        }
+       ]
+      },
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "clock",
+         "text": "screens never wait",
+         "tone": "amber",
+         "cue": "never wait"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "One",
+    "writer"
+   ],
+   "titleSize": 120,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "WHO MAY WRITE",
+     "tag": {
+      "text": "ONE TRUTH",
+      "tone": "green",
+      "cue": "one truth",
+      "sfx": "ding"
+     },
+     "items": [
+      {
+       "type": "pills",
+       "items": [
+        {
+         "text": "sync",
+         "tone": "blue",
+         "cue": "only sync"
+        },
+        {
+         "text": "outbox",
+         "tone": "blue",
+         "cue": "outbox"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "items": [
+      {
+       "text": "screens: read only",
+       "tone": "red",
+       "size": 38,
+       "cue": "outbox",
+       "dt": 0.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Offline now.",
+    "Sync later."
+   ],
+   "titleSize": 100,
+   "blocks": [
+    {
+     "type": "pills",
+     "h": 120,
+     "items": [
+      {
+       "text": "Buys: instant offline screens",
+       "tone": "green",
+       "size": 40,
+       "cue": "buys you",
+       "sfx": "ding"
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "h": 120,
+     "items": [
+      {
+       "text": "Costs: a sync layer to debug",
+       "tone": "red",
+       "size": 40,
+       "cue": "costs you",
+       "sfx": "bell"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Next: tweet",
+    "data model"
+   ],
+   "titleSize": 84,
+   "blocks": [
+    {
+     "type": "rows",
+     "items": [
+      {
+       "text": "Tweets",
+       "cue": "tweet",
+       "dt": 0
+      },
+      {
+       "text": "Users",
+       "cue": "tweet",
+       "dt": 0.4
+      },
+      {
+       "text": "Relations",
+       "cue": "tweet",
+       "dt": 0.8
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "text": "Comment MSD",
+     "icon": "bubble",
+     "cue": "comment",
+     "sfx": "sparkle"
+    },
+    {
+     "type": "pills",
+     "h": 56,
+     "items": [
+      {
+       "text": "free cheatsheet",
+       "tone": "outline",
+       "size": 30,
+       "cue": "free cheatsheet"
+      },
+      {
+       "text": "Day 42: tomorrow",
+       "tone": "white",
+       "size": 30,
+       "cue": "free cheatsheet",
+       "dt": 0.4
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "flow": {
+  "title": "Local DB is the truth",
+  "tag": "#41 TWITTER",
+  "boxes": [
+   {
+    "id": "ui",
+    "x": 80,
+    "y": 300,
+    "w": 300,
+    "h": 260,
+    "title": "SCREENS",
+    "rows": [
+     {
+      "text": "timeline",
+      "at": 0.4,
+      "grad": 0
+     },
+     {
+      "text": "profile",
+      "at": 0.6,
+      "grad": 3
+     }
+    ]
+   },
+   {
+    "id": "db",
+    "x": 510,
+    "y": 320,
+    "w": 340,
+    "h": 160,
+    "title": "Local DB",
+    "titleSize": 44,
+    "sub": "source of truth",
+    "chip": {
+     "text": "one truth",
+     "at": 2.6
+    }
+   },
+   {
+    "id": "sync",
+    "x": 1000,
+    "y": 300,
+    "w": 340,
+    "h": 150,
+    "title": "Sync",
+    "titleSize": 44,
+    "sub": "background writer",
+    "tone": "blue"
+   },
+   {
+    "id": "api",
+    "x": 1000,
+    "y": 610,
+    "w": 340,
+    "h": 150,
+    "title": "Twitter API",
+    "titleSize": 40,
+    "sub": "network",
+    "dashed": true
+   }
+  ],
+  "arrows": [
+   {
+    "from": "db",
+    "fromSide": "l",
+    "to": "ui",
+    "toSide": "r",
+    "at": 0.9,
+    "label": {
+     "text": "stream",
+     "x": 388,
+     "y": 364,
+     "w": 110
+    }
+   },
+   {
+    "from": "sync",
+    "fromSide": "l",
+    "to": "db",
+    "toSide": "r",
+    "at": 3.4,
+    "mid": 925,
+    "label": {
+     "text": "write",
+     "x": 860,
+     "y": 330,
+     "w": 130
+    }
+   },
+   {
+    "from": "api",
+    "fromSide": "t",
+    "to": "sync",
+    "toSide": "b",
+    "at": 6.1,
+    "tone": "green",
+    "label": {
+     "text": "fetch",
+     "x": 1180,
+     "y": 500,
+     "w": 160
+    }
+   },
+   {
+    "pts": [
+     [
+      700,
+      545
+     ],
+     [
+      700,
+      606
+     ]
+    ],
+    "dir": "d",
+    "at": 8.6,
+    "dur": 0.9,
+    "tone": "red",
+    "dashed": true,
+    "label": {
+     "text": "offline: still works",
+     "x": 715,
+     "y": 556,
+     "w": 330
+    }
+   }
+  ],
+  "chips": [
+   {
+    "text": "screens read only",
+    "x": 530,
+    "y": 496,
+    "w": 300,
+    "tone": "green",
+    "at": 2.3
+   },
+   {
+    "text": "no signal: no wait",
+    "x": 560,
+    "y": 776,
+    "w": 300,
+    "tone": "redsoft",
+    "at": 7.0
+   },
+   {
+    "text": "sync + outbox write",
+    "x": 1000,
+    "y": 776,
+    "w": 300,
+    "tone": "amber",
+    "at": 7.6
+   }
+  ],
+  "steps": [
+   {
+    "text": "Database first",
+    "at": 0.7
+   },
+   {
+    "text": "Repositories stream",
+    "at": 2.4
+   },
+   {
+    "text": "Sync writes in",
+    "at": 4.0
+   },
+   {
+    "text": "One writer",
+    "at": 6.0
+   }
+  ]
+ },
+ "cover": {
+  "lines": [
+   "Offline",
+   "first",
+   "Twitter."
+  ],
+  "card": {
+   "type": "panel",
+   "label": "TRAIN, NO SIGNAL",
+   "tag": {
+    "text": "OFFLINE",
+    "tone": "red"
+   },
+   "items": [
+    {
+     "type": "grid",
+     "cols": 4,
+     "rows": 1,
+     "tileH": 96,
+     "at0": 0,
+     "step": 0
+    },
+    {
+     "type": "meter",
+     "from": 0,
+     "to": 0.01
+    }
+   ]
+  }
+ },
+ "social": {
+  "insta_cta": "Comment MSD for the free cheatsheet.",
+  "linkedin_cta": "Question for you: would you trust the local database or the server when a timeline row disagrees, and why?",
+  "hashtags_insta": "#mobilesystemdesign #systemdesign #androiddev #iosdev #mobiledev #techinterview #offlinefirst #twitter #localdatabase #interviewprep",
+  "hashtags_linkedin": "#MobileSystemDesign #SystemDesign #AndroidDev #iOSDev #SoftwareEngineering #TechInterviews #OfflineFirst #MobileDev"
+ }
+}
