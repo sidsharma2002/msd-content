@@ -1,0 +1,585 @@
+{
+ "day": 42,
+ "topic": "Local data model for tweets, users and relations",
+ "tag": "TWITTER",
+ "series": "Design Twitter, offline-first",
+ "part": 2,
+ "total": 25,
+ "style": "Calm, clear, confident, like a senior engineer explaining to a colleague. Steady pace.",
+ "script": {
+  "hook": "Two screens show the same tweet, and only one has the new like count.",
+  "question": "Design the local data model for tweets, users and relations.",
+  "trap": "The trap: store each API response as a blob. Users get copied into every tweet, and stale copies pile up.",
+  "steps": [
+   "Tweets table. One row per tweet: text, author id, counts. No author data.",
+   "Users table. One row per user. Screens join the author by id, so a rename shows everywhere.",
+   "Relations table. Follows, likes and retweets are rows of two ids and a time.",
+   "Indexes and keys. Index by author and created time, and cascade deletes."
+  ],
+  "takeaway": "Normalized tables buy you one copy of every fact, and cost you a join on every read.",
+  "teaser": "Tomorrow: normalized versus denormalized rows.",
+  "cta": "Comment M S D for the free cheatsheet."
+ },
+ "nodes": [
+  {
+   "title": [
+    "Same tweet.",
+    "Two counts."
+   ],
+   "titleSize": 104,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "TWO SCREENS",
+     "tag": {
+      "text": "MISMATCH",
+      "tone": "red",
+      "cue": "only one",
+      "sfx": "bell"
+     },
+     "items": [
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "ok",
+         "text": "timeline: 42 likes",
+         "tone": "green",
+         "cue": "two screens"
+        },
+        {
+         "icon": "x",
+         "text": "detail: 41 likes",
+         "tone": "red",
+         "cue": "new like count"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "items": [
+      {
+       "text": "Local data model",
+       "tone": "blue",
+       "size": 38,
+       "cue": "local data model"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "The trap:",
+    "response blobs"
+   ],
+   "titleSize": 96,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "BLOB PER RESPONSE",
+     "items": [
+      {
+       "type": "code",
+       "parts": [
+        [
+         "tweet = {",
+         ""
+        ],
+        [
+         "user",
+         "hl"
+        ],
+        [
+         "...}",
+         ""
+        ]
+       ],
+       "cue": "each api response as a blob"
+      },
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "x",
+         "text": "user copied per tweet",
+         "tone": "red",
+         "cue": "copied into every tweet"
+        },
+        {
+         "icon": "x",
+         "text": "stale after an edit",
+         "tone": "red",
+         "cue": "stale copies"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "width": 0.55,
+     "items": [
+      {
+       "text": "4 steps",
+       "tone": "blue",
+       "size": 42,
+       "cue": "four steps"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Tweets",
+    "table"
+   ],
+   "titleSize": 120,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "TWEET ROW",
+     "items": [
+      {
+       "type": "tokens",
+       "lead": "",
+       "items": [
+        {
+         "text": "text",
+         "cue": "text"
+        },
+        {
+         "text": "author_id",
+         "cue": "author id"
+        },
+        {
+         "text": "counts",
+         "cue": "counts"
+        }
+       ]
+      },
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "x",
+         "text": "no author data",
+         "tone": "red",
+         "cue": "no author data"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Users",
+    "table"
+   ],
+   "titleSize": 120,
+   "blocks": [
+    {
+     "type": "tiers",
+     "items": [
+      {
+       "name": "TWEET",
+       "main": "author_id",
+       "cue": "one row per user",
+       "tag": {
+        "text": "id",
+        "tone": "blue",
+        "cue": "by id"
+       }
+      },
+      {
+       "name": "JOIN",
+       "main": "on every read",
+       "cue": "screens join",
+       "tag": {
+        "text": "join",
+        "tone": "amber",
+        "cue": "join the author"
+       }
+      },
+      {
+       "name": "USER",
+       "main": "one copy",
+       "cue": "rename",
+       "tag": {
+        "text": "everywhere",
+        "tone": "green",
+        "cue": "shows everywhere"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Relations",
+    "table"
+   ],
+   "titleSize": 108,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "ROW = TWO IDS + TIME",
+     "items": [
+      {
+       "type": "pills",
+       "items": [
+        {
+         "text": "follows",
+         "tone": "blue",
+         "cue": "follows"
+        },
+        {
+         "text": "likes",
+         "tone": "blue",
+         "cue": "likes"
+        },
+        {
+         "text": "retweets",
+         "tone": "blue",
+         "cue": "retweets"
+        }
+       ]
+      },
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "x",
+         "text": "no lists in a user",
+         "tone": "red",
+         "cue": "two ids"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Indexes",
+    "and keys"
+   ],
+   "titleSize": 108,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "KEEP IT FAST AND CLEAN",
+     "tag": {
+      "text": "NO ORPHANS",
+      "tone": "green",
+      "cue": "cascade deletes",
+      "sfx": "ding"
+     },
+     "items": [
+      {
+       "type": "tokens",
+       "lead": "",
+       "items": [
+        {
+         "text": "author",
+         "cue": "by author"
+        },
+        {
+         "text": "created_at",
+         "cue": "created time"
+        }
+       ]
+      },
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "ok",
+         "text": "cascade deletes",
+         "tone": "green",
+         "cue": "cascade deletes"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "One copy.",
+    "One join."
+   ],
+   "titleSize": 104,
+   "blocks": [
+    {
+     "type": "pills",
+     "h": 120,
+     "items": [
+      {
+       "text": "Buys: one copy of each fact",
+       "tone": "green",
+       "size": 40,
+       "cue": "buy you",
+       "sfx": "ding"
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "h": 120,
+     "items": [
+      {
+       "text": "Costs: a join on every read",
+       "tone": "red",
+       "size": 40,
+       "cue": "cost you",
+       "sfx": "bell"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Next: cache",
+    "vs timeline rows"
+   ],
+   "titleSize": 76,
+   "blocks": [
+    {
+     "type": "rows",
+     "items": [
+      {
+       "text": "Normalized cache",
+       "cue": "normalized",
+       "dt": 0
+      },
+      {
+       "text": "Denormalized rows",
+       "cue": "denormalized",
+       "dt": 0
+      },
+      {
+       "text": "Read cost",
+       "cue": "denormalized",
+       "dt": 0.8
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "text": "Comment MSD",
+     "icon": "bubble",
+     "cue": "comment",
+     "sfx": "sparkle"
+    },
+    {
+     "type": "pills",
+     "h": 56,
+     "items": [
+      {
+       "text": "free cheatsheet",
+       "tone": "outline",
+       "size": 30,
+       "cue": "free cheatsheet"
+      },
+      {
+       "text": "Day 43: tomorrow",
+       "tone": "white",
+       "size": 30,
+       "cue": "free cheatsheet",
+       "dt": 0.4
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "flow": {
+  "title": "Three tables, joined by id",
+  "tag": "#42 TWITTER",
+  "boxes": [
+   {
+    "id": "tw",
+    "x": 80,
+    "y": 300,
+    "w": 340,
+    "h": 170,
+    "title": "Tweets",
+    "titleSize": 44,
+    "sub": "id, author_id, text"
+   },
+   {
+    "id": "us",
+    "x": 560,
+    "y": 300,
+    "w": 340,
+    "h": 170,
+    "title": "Users",
+    "titleSize": 44,
+    "sub": "id, name, avatar",
+    "chip": {
+     "text": "one copy",
+     "at": 4.0
+    }
+   },
+   {
+    "id": "rel",
+    "x": 1000,
+    "y": 600,
+    "w": 340,
+    "h": 170,
+    "title": "Relations",
+    "titleSize": 44,
+    "sub": "from, to, kind, time",
+    "tone": "blue"
+   }
+  ],
+  "arrows": [
+   {
+    "from": "tw",
+    "fromSide": "r",
+    "to": "us",
+    "toSide": "l",
+    "at": 2.2,
+    "label": {
+     "text": "author_id",
+     "x": 430,
+     "y": 340,
+     "w": 120
+    }
+   },
+   {
+    "from": "rel",
+    "fromSide": "t",
+    "to": "us",
+    "toSide": "r",
+    "at": 5.0,
+    "tone": "green",
+    "label": {
+     "text": "follows",
+     "x": 1040,
+     "y": 400,
+     "w": 140
+    }
+   },
+   {
+    "from": "rel",
+    "fromSide": "l",
+    "to": "tw",
+    "toSide": "b",
+    "at": 6.2,
+    "tone": "green",
+    "label": {
+     "text": "likes",
+     "x": 420,
+     "y": 640,
+     "w": 120
+    }
+   },
+   {
+    "pts": [
+     [
+      250,
+      475
+     ],
+     [
+      250,
+      530
+     ]
+    ],
+    "dir": "d",
+    "at": 8.8,
+    "dur": 0.9,
+    "tone": "red",
+    "dashed": true,
+    "label": {
+     "text": "cascade",
+     "x": 265,
+     "y": 480,
+     "w": 200
+    }
+   }
+  ],
+  "chips": [
+   {
+    "text": "join by id",
+    "x": 560,
+    "y": 490,
+    "w": 300,
+    "tone": "green",
+    "at": 3.0
+   },
+   {
+    "text": "no copies in rows",
+    "x": 560,
+    "y": 790,
+    "w": 300,
+    "tone": "amber",
+    "at": 7.2
+   }
+  ],
+  "steps": [
+   {
+    "text": "Tweets table",
+    "at": 0.7
+   },
+   {
+    "text": "Users table",
+    "at": 2.4
+   },
+   {
+    "text": "Relations table",
+    "at": 4.6
+   },
+   {
+    "text": "Indexes and keys",
+    "at": 8.4
+   }
+  ]
+ },
+ "cover": {
+  "lines": [
+   "Tweet",
+   "data",
+   "model."
+  ],
+  "card": {
+   "type": "panel",
+   "label": "ONE TWEET, TWO COUNTS",
+   "tag": {
+    "text": "MISMATCH",
+    "tone": "red"
+   },
+   "items": [
+    {
+     "type": "grid",
+     "cols": 4,
+     "rows": 1,
+     "tileH": 96,
+     "at0": 0,
+     "step": 0
+    },
+    {
+     "type": "meter",
+     "from": 0,
+     "to": 0.01
+    }
+   ]
+  }
+ },
+ "social": {
+  "insta_cta": "Comment MSD for the free cheatsheet.",
+  "linkedin_cta": "Question for you: would you store likes as a counter on the tweet row, or derive it from relation rows, and why?",
+  "hashtags_insta": "#mobilesystemdesign #systemdesign #androiddev #iosdev #mobiledev #techinterview #datamodel #twitter #sqlite #interviewprep",
+  "hashtags_linkedin": "#MobileSystemDesign #SystemDesign #AndroidDev #iOSDev #SoftwareEngineering #TechInterviews #DataModeling #MobileDev"
+ }
+}
