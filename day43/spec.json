@@ -1,0 +1,562 @@
+{
+ "day": 43,
+ "topic": "Normalized cache vs denormalized timeline rows",
+ "tag": "TWITTER",
+ "series": "Design Twitter, offline-first",
+ "part": 3,
+ "total": 25,
+ "style": "Calm, clear, confident, like a senior engineer explaining to a colleague. Steady pace.",
+ "script": {
+  "hook": "Timeline scroll stutters, because every row runs three joins.",
+  "question": "Design the local cache: normalized entities, or denormalized timeline rows?",
+  "trap": "The trap: pick one side blindly. Normalized joins on every scroll. Denormalized copies every fact.",
+  "steps": [
+   "Normalized store. One row per tweet and user. A like or rename updates one place.",
+   "Denormalized rows. Each row holds author name, text and counts. One read, no join.",
+   "Know where each breaks. Joins cost scroll time. Copies go stale after a like.",
+   "Combine them. Normalized tables stay the truth, and timeline rows rebuild from them."
+  ],
+  "takeaway": "Denormalized rows buy you fast scrolling, and cost you stale copies on every write.",
+  "teaser": "Tomorrow: pull-based versus push-based sync.",
+  "cta": "Which side would you pick? Comment below."
+ },
+ "nodes": [
+  {
+   "title": [
+    "Slow scroll.",
+    "Three joins."
+   ],
+   "titleSize": 96,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "ONE TIMELINE ROW",
+     "tag": {
+      "text": "JANK",
+      "tone": "red",
+      "cue": "stutters",
+      "sfx": "bell"
+     },
+     "items": [
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "clock",
+         "text": "tweet join",
+         "tone": "amber",
+         "cue": "every row"
+        },
+        {
+         "icon": "clock",
+         "text": "author join",
+         "tone": "amber",
+         "cue": "three joins"
+        },
+        {
+         "icon": "x",
+         "text": "counts join",
+         "tone": "red",
+         "cue": "three joins",
+         "dt": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "items": [
+      {
+       "text": "Local cache",
+       "tone": "blue",
+       "size": 38,
+       "cue": "local cache"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "The trap:",
+    "one side"
+   ],
+   "titleSize": 104,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "BLIND PICK",
+     "items": [
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "x",
+         "text": "normalized: join per scroll",
+         "tone": "red",
+         "cue": "normalized joins"
+        },
+        {
+         "icon": "x",
+         "text": "denormalized: copies everywhere",
+         "tone": "red",
+         "cue": "copies every fact"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "width": 0.55,
+     "items": [
+      {
+       "text": "4 steps",
+       "tone": "blue",
+       "size": 42,
+       "cue": "four steps"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Normalized",
+    "store"
+   ],
+   "titleSize": 104,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "ONE ROW PER ENTITY",
+     "items": [
+      {
+       "type": "tokens",
+       "lead": "",
+       "items": [
+        {
+         "text": "tweets",
+         "cue": "one row per tweet"
+        },
+        {
+         "text": "users",
+         "cue": "and user"
+        }
+       ]
+      },
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "ok",
+         "text": "update one place",
+         "tone": "green",
+         "cue": "one place"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Denormalized",
+    "rows"
+   ],
+   "titleSize": 96,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "TIMELINE ROW",
+     "items": [
+      {
+       "type": "tokens",
+       "lead": "",
+       "items": [
+        {
+         "text": "author name",
+         "cue": "author name"
+        },
+        {
+         "text": "text",
+         "cue": "text"
+        },
+        {
+         "text": "counts",
+         "cue": "counts"
+        }
+       ]
+      },
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "ok",
+         "text": "one read, no join",
+         "tone": "green",
+         "cue": "one read"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Where each",
+    "breaks"
+   ],
+   "titleSize": 96,
+   "blocks": [
+    {
+     "type": "tiers",
+     "items": [
+      {
+       "name": "NORMALIZED",
+       "main": "join on scroll",
+       "cue": "joins cost",
+       "tag": {
+        "text": "slow read",
+        "tone": "amber",
+        "cue": "scroll time"
+       }
+      },
+      {
+       "name": "DENORMALIZED",
+       "main": "stale copies",
+       "cue": "copies go stale",
+       "tag": {
+        "text": "stale",
+        "tone": "amber",
+        "cue": "after a like"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Combine",
+    "both"
+   ],
+   "titleSize": 120,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "TRUTH + READ MODEL",
+     "tag": {
+      "text": "BEST OF BOTH",
+      "tone": "green",
+      "cue": "rebuild",
+      "sfx": "ding"
+     },
+     "items": [
+      {
+       "type": "pills",
+       "items": [
+        {
+         "text": "normalized truth",
+         "tone": "blue",
+         "size": 34,
+         "cue": "normalized tables"
+        },
+        {
+         "text": "timeline rows",
+         "tone": "green",
+         "size": 34,
+         "cue": "timeline rows"
+        }
+       ]
+      },
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "ok",
+         "text": "rebuild rows from truth",
+         "tone": "green",
+         "cue": "rebuild"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Fast scroll.",
+    "Stale copies."
+   ],
+   "titleSize": 96,
+   "blocks": [
+    {
+     "type": "pills",
+     "h": 120,
+     "items": [
+      {
+       "text": "Buys: fast scrolling",
+       "tone": "green",
+       "size": 40,
+       "cue": "buy you",
+       "sfx": "ding"
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "h": 120,
+     "items": [
+      {
+       "text": "Costs: fix copies on write",
+       "tone": "red",
+       "size": 40,
+       "cue": "cost you",
+       "sfx": "bell"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Next: pull",
+    "vs push sync"
+   ],
+   "titleSize": 84,
+   "blocks": [
+    {
+     "type": "rows",
+     "items": [
+      {
+       "text": "Pull-based sync",
+       "cue": "pull based",
+       "dt": 0
+      },
+      {
+       "text": "Push-based sync",
+       "cue": "push based",
+       "dt": 0
+      },
+      {
+       "text": "Freshness cost",
+       "cue": "push based",
+       "dt": 0.8
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "text": "Comment your pick",
+     "icon": "bubble",
+     "cue": "which side",
+     "sfx": "sparkle"
+    },
+    {
+     "type": "pills",
+     "h": 56,
+     "items": [
+      {
+       "text": "normalized or not",
+       "tone": "outline",
+       "size": 28,
+       "cue": "comment below"
+      },
+      {
+       "text": "Day 44: tomorrow",
+       "tone": "white",
+       "size": 30,
+       "cue": "comment below",
+       "dt": 0.6
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "flow": {
+  "title": "Truth in tables, rows for the screen",
+  "tag": "#43 TWITTER",
+  "boxes": [
+   {
+    "id": "ent",
+    "x": 80,
+    "y": 300,
+    "w": 340,
+    "h": 170,
+    "title": "Normalized",
+    "titleSize": 44,
+    "sub": "tweets, users"
+   },
+   {
+    "id": "row",
+    "x": 560,
+    "y": 300,
+    "w": 340,
+    "h": 170,
+    "title": "Rows",
+    "titleSize": 44,
+    "sub": "ready to draw",
+    "chip": {
+     "text": "one read",
+     "at": 4.0
+    }
+   },
+   {
+    "id": "scr",
+    "x": 1000,
+    "y": 600,
+    "w": 340,
+    "h": 170,
+    "title": "Screen",
+    "titleSize": 44,
+    "sub": "scroll",
+    "tone": "blue"
+   }
+  ],
+  "arrows": [
+   {
+    "from": "ent",
+    "fromSide": "r",
+    "to": "row",
+    "toSide": "l",
+    "at": 2.2,
+    "label": {
+     "text": "rebuild",
+     "x": 430,
+     "y": 340,
+     "w": 120
+    }
+   },
+   {
+    "from": "row",
+    "fromSide": "r",
+    "to": "scr",
+    "toSide": "t",
+    "at": 5.0,
+    "tone": "green",
+    "label": {
+     "text": "no join",
+     "x": 1040,
+     "y": 400,
+     "w": 140
+    }
+   },
+   {
+    "from": "ent",
+    "fromSide": "b",
+    "to": "scr",
+    "toSide": "l",
+    "at": 6.2,
+    "tone": "green",
+    "dashed": true,
+    "label": {
+     "text": "join",
+     "x": 420,
+     "y": 640,
+     "w": 120
+    }
+   },
+   {
+    "pts": [
+     [
+      730,
+      475
+     ],
+     [
+      730,
+      530
+     ]
+    ],
+    "dir": "d",
+    "at": 8.8,
+    "dur": 0.9,
+    "tone": "red",
+    "dashed": true,
+    "label": {
+     "text": "stale copy",
+     "x": 745,
+     "y": 480,
+     "w": 220
+    }
+   }
+  ],
+  "chips": [
+   {
+    "text": "fast scroll",
+    "x": 1000,
+    "y": 790,
+    "w": 300,
+    "tone": "green",
+    "at": 3.0
+   },
+   {
+    "text": "fix on write",
+    "x": 560,
+    "y": 580,
+    "w": 300,
+    "tone": "amber",
+    "at": 7.2
+   }
+  ],
+  "steps": [
+   {
+    "text": "Normalized store",
+    "at": 0.7
+   },
+   {
+    "text": "Denormalized rows",
+    "at": 2.4
+   },
+   {
+    "text": "Where each breaks",
+    "at": 6.0
+   },
+   {
+    "text": "Combine them",
+    "at": 8.4
+   }
+  ]
+ },
+ "cover": {
+  "lines": [
+   "Cache",
+   "vs",
+   "rows."
+  ],
+  "card": {
+   "type": "panel",
+   "label": "ONE ROW, THREE JOINS",
+   "tag": {
+    "text": "JANK",
+    "tone": "red"
+   },
+   "items": [
+    {
+     "type": "grid",
+     "cols": 4,
+     "rows": 1,
+     "tileH": 96,
+     "at0": 0,
+     "step": 0
+    },
+    {
+     "type": "meter",
+     "from": 0,
+     "to": 0.01
+    }
+   ]
+  }
+ },
+ "social": {
+  "insta_cta": "Comment which side you pick: normalized or denormalized.",
+  "linkedin_cta": "Question for you: in your feed, would you draw straight from denormalized timeline rows, or join normalized tables at read time, and why?",
+  "hashtags_insta": "#mobilesystemdesign #systemdesign #androiddev #iosdev #mobiledev #techinterview #caching #sqlite #twitter #interviewprep",
+  "hashtags_linkedin": "#MobileSystemDesign #SystemDesign #AndroidDev #iOSDev #SoftwareEngineering #TechInterviews #Caching #MobileDev"
+ }
+}
