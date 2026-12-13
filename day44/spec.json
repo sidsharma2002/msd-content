@@ -1,0 +1,153 @@
+{
+ "day": 44,
+ "topic": "Pull-based sync vs push-based sync",
+ "tag": "TWITTER",
+ "series": "Design Twitter, offline-first",
+ "part": 4,
+ "total": 25,
+ "style": "Calm, clear, confident, like a senior engineer explaining to a colleague. Steady pace.",
+ "script": {
+  "hook": "Design sync so new tweets arrive fast without draining the battery.",
+  "question": "Should the app pull, or should the server push?",
+  "trap": "The trap: pick one blindly. Pull alone polls forever and wastes battery. Push alone silently misses updates.",
+  "steps": [
+   "Pull. The app asks for changes since its last cursor. Simple, and it always works.",
+   "Push. The server sends a signal when something changes. Fresh, with no polling.",
+   "Know where each breaks. Polling burns battery. Push gets dropped when the phone is asleep.",
+   "Combine them. Push is only a hint, and a cursor pull fetches the real data."
+  ],
+  "takeaway": "Push buys you freshness, and costs you missed events that a pull must repair.",
+  "teaser": "Tomorrow: network state as app state.",
+  "cta": "Which side would you pick? Comment below."
+ },
+ "nodes": [
+  {
+   "title": ["Fresh feed.", "Dead battery."],
+   "titleSize": 92,
+   "blocks": [
+    {"type": "panel", "label": "SYNC COST",
+     "tag": {"text": "DRAIN", "tone": "red", "cue": "draining", "sfx": "bell"},
+     "items": [{"type": "rows", "items": [
+       {"icon": "clock", "text": "new tweets late", "tone": "amber", "cue": "arrive fast"},
+       {"icon": "x", "text": "battery drains", "tone": "red", "cue": "the battery"}]}]},
+    {"type": "pills", "items": [{"text": "Sync strategy", "tone": "blue", "size": 38, "cue": "Design sync"}]}
+   ]
+  },
+  {
+   "title": ["The trap:", "one side"],
+   "titleSize": 104,
+   "blocks": [
+    {"type": "panel", "label": "BLIND PICK",
+     "items": [{"type": "rows", "items": [
+       {"icon": "x", "text": "pull only: polls forever", "tone": "red", "cue": "polls forever"},
+       {"icon": "x", "text": "push only: misses updates", "tone": "red", "cue": "misses updates"}]}]},
+    {"type": "pills", "width": 0.55, "items": [{"text": "4 steps", "tone": "blue", "size": 42, "cue": "four steps"}]}
+   ]
+  },
+  {
+   "title": ["Pull", "with a cursor"],
+   "titleSize": 100,
+   "blocks": [
+    {"type": "panel", "label": "APP ASKS",
+     "items": [
+      {"type": "tokens", "lead": "", "items": [
+        {"text": "since cursor", "cue": "last cursor"},
+        {"text": "changes", "cue": "changes"}]},
+      {"type": "rows", "items": [{"icon": "ok", "text": "always works", "tone": "green", "cue": "always works"}]}]}
+   ]
+  },
+  {
+   "title": ["Push", "a signal"],
+   "titleSize": 110,
+   "blocks": [
+    {"type": "panel", "label": "SERVER TELLS",
+     "items": [
+      {"type": "tokens", "lead": "", "items": [
+        {"text": "something changed", "cue": "something changes"}]},
+      {"type": "rows", "items": [{"icon": "ok", "text": "fresh, no polling", "tone": "green", "cue": "no polling"}]}]}
+   ]
+  },
+  {
+   "title": ["Where each", "breaks"],
+   "titleSize": 96,
+   "blocks": [
+    {"type": "tiers", "items": [
+      {"name": "PULL", "main": "polling burns battery", "cue": "polling burns",
+       "tag": {"text": "battery", "tone": "amber", "cue": "battery"}},
+      {"name": "PUSH", "main": "dropped when asleep", "cue": "push gets dropped",
+       "tag": {"text": "missed", "tone": "red", "cue": "asleep", "sfx": "bell"}}]}
+   ]
+  },
+  {
+   "title": ["Push hints,", "pull fetches"],
+   "titleSize": 96,
+   "blocks": [
+    {"type": "panel", "label": "HINT + FETCH",
+     "tag": {"text": "BEST OF BOTH", "tone": "green", "cue": "real data", "sfx": "ding"},
+     "items": [
+      {"type": "pills", "items": [
+        {"text": "push = hint", "tone": "blue", "size": 34, "cue": "only a hint"},
+        {"text": "cursor pull", "tone": "green", "size": 34, "cue": "cursor pull"}]},
+      {"type": "rows", "items": [{"icon": "ok", "text": "pull repairs misses", "tone": "green", "cue": "fetches"}]}]}
+   ]
+  },
+  {
+   "title": ["Fresh feed.", "Missed events."],
+   "titleSize": 92,
+   "blocks": [
+    {"type": "pills", "h": 120, "items": [{"text": "Buys: freshness", "tone": "green", "size": 40, "cue": "buys you", "sfx": "ding"}]},
+    {"type": "pills", "h": 120, "items": [{"text": "Costs: pull must repair", "tone": "red", "size": 40, "cue": "costs you", "sfx": "bell"}]}
+   ]
+  },
+  {
+   "title": ["Next: network", "as app state"],
+   "titleSize": 80,
+   "blocks": [
+    {"type": "rows", "items": [
+      {"text": "Online or offline", "cue": "network state", "dt": 0},
+      {"text": "Metered or slow", "cue": "network state", "dt": 0.6},
+      {"text": "Part of app state", "cue": "app state", "dt": 0}]},
+    {"type": "cta", "text": "Comment your pick", "icon": "bubble", "cue": "which side", "sfx": "sparkle"},
+    {"type": "pills", "h": 56, "items": [
+      {"text": "pull or push", "tone": "outline", "size": 28, "cue": "comment below"},
+      {"text": "Day 45: tomorrow", "tone": "white", "size": 30, "cue": "comment below", "dt": 0.6}]}
+   ]
+  }
+ ],
+ "flow": {
+  "title": "Push is a hint, pull is the truth",
+  "tag": "#44 TWITTER",
+  "boxes": [
+   {"id": "app", "x": 80, "y": 300, "w": 340, "h": 170, "title": "App", "titleSize": 44, "sub": "local DB"},
+   {"id": "srv", "x": 560, "y": 300, "w": 340, "h": 170, "title": "Server", "titleSize": 44, "sub": "changes", "chip": {"text": "cursor", "at": 4.0}},
+   {"id": "scr", "x": 1000, "y": 600, "w": 340, "h": 170, "title": "Screen", "titleSize": 44, "sub": "fresh feed", "tone": "blue"}
+  ],
+  "arrows": [
+   {"from": "app", "fromSide": "r", "to": "srv", "toSide": "l", "at": 2.2, "label": {"text": "pull", "x": 430, "y": 340, "w": 120}},
+   {"from": "srv", "fromSide": "r", "to": "scr", "toSide": "t", "at": 5.0, "tone": "green", "label": {"text": "push hint", "x": 1040, "y": 400, "w": 200}},
+   {"from": "app", "fromSide": "b", "to": "scr", "toSide": "l", "at": 6.2, "tone": "green", "dashed": true, "label": {"text": "fetch", "x": 420, "y": 640, "w": 120}},
+   {"pts": [[730, 475], [730, 530]], "dir": "d", "at": 8.8, "dur": 0.9, "tone": "red", "dashed": true, "label": {"text": "push dropped", "x": 745, "y": 480, "w": 260}}
+  ],
+  "chips": [
+   {"text": "no polling", "x": 1000, "y": 790, "w": 300, "tone": "green", "at": 3.0},
+   {"text": "pull repairs", "x": 560, "y": 580, "w": 300, "tone": "amber", "at": 7.2}
+  ],
+  "steps": [
+   {"text": "Pull with a cursor", "at": 0.7},
+   {"text": "Push a signal", "at": 2.4},
+   {"text": "Where each breaks", "at": 6.0},
+   {"text": "Hint then fetch", "at": 8.4}
+  ]
+ },
+ "cover": {
+  "lines": ["Pull", "vs", "push."],
+  "card": {"type": "panel", "label": "FRESH OR FRUGAL", "tag": {"text": "TRADEOFF", "tone": "red"},
+   "items": [{"type": "grid", "cols": 4, "rows": 1, "tileH": 96, "at0": 0, "step": 0}, {"type": "meter", "from": 0, "to": 0.01}]}
+ },
+ "social": {
+  "insta_cta": "Comment which side you pick: pull or push.",
+  "linkedin_cta": "Question for you: for a feed on a flaky mobile network, would you trust push alone, and what has a dropped push cost you?",
+  "hashtags_insta": "#mobilesystemdesign #systemdesign #androiddev #iosdev #mobiledev #techinterview #pushnotifications #offlinefirst #twitter #interviewprep",
+  "hashtags_linkedin": "#MobileSystemDesign #SystemDesign #AndroidDev #iOSDev #SoftwareEngineering #TechInterviews #OfflineFirst #MobileDev"
+ }
+}
