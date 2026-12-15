@@ -1,0 +1,152 @@
+{
+ "day": 46,
+ "topic": "Home timeline: cursor pagination backed by the local DB",
+ "tag": "TWITTER",
+ "series": "Design Twitter, offline-first",
+ "part": 6,
+ "total": 25,
+ "style": "Calm, clear, confident, like a senior engineer explaining to a colleague. Steady pace.",
+ "script": {
+  "hook": "Design a home timeline that pages smoothly, straight from the local database.",
+  "question": "Why not just use page numbers?",
+  "trap": "The trap: offset pagination. When new tweets arrive, every page shifts, so you see duplicates and skip tweets.",
+  "steps": [
+   "Make the database the source. The UI only reads from it, and the network just fills it.",
+   "Use a cursor, not an offset. Store the last seen tweet id and time, and ask for items older than it.",
+   "Page from the database first. Load the next rows locally, and fetch from the network only when you run out.",
+   "Save the cursor with the rows. Every page is written in one transaction, so a crash never leaves a hole."
+  ],
+  "takeaway": "Cursor paging from the local database buys you stable, instant scrolling, and costs you cursor bookkeeping and gaps you must repair later.",
+  "teaser": "Tomorrow: timeline gaps, and how to fill them after a long absence.",
+  "cta": "Comment MSD for the free cheatsheet."
+ },
+ "nodes": [
+  {
+   "title": ["Smooth", "scroll?"],
+   "titleSize": 110,
+   "blocks": [
+    {"type": "panel", "label": "HOME TIMELINE",
+     "tag": {"text": "JUMPY", "tone": "red", "cue": "page numbers", "sfx": "bell"},
+     "items": [{"type": "rows", "items": [
+       {"icon": "clock", "text": "new tweets keep arriving", "tone": "amber", "cue": "home timeline"},
+       {"icon": "x", "text": "page numbers drift", "tone": "red", "cue": "page numbers"}]}]},
+    {"type": "pills", "items": [{"text": "Timeline paging", "tone": "blue", "size": 38, "cue": "Design a home"}]}
+   ]
+  },
+  {
+   "title": ["The trap:", "offset"],
+   "titleSize": 100,
+   "blocks": [
+    {"type": "panel", "label": "OFFSET PAGING",
+     "items": [{"type": "rows", "items": [
+       {"icon": "x", "text": "duplicate tweets", "tone": "red", "cue": "duplicates"},
+       {"icon": "x", "text": "skipped tweets", "tone": "red", "cue": "skip tweets"}]}]},
+    {"type": "pills", "width": 0.55, "items": [{"text": "4 steps", "tone": "blue", "size": 42, "cue": "four steps"}]}
+   ]
+  },
+  {
+   "title": ["The DB is", "the source"],
+   "titleSize": 100,
+   "blocks": [
+    {"type": "panel", "label": "ONE SOURCE",
+     "items": [
+      {"type": "tokens", "lead": "", "items": [
+        {"text": "local database", "cue": "the database"}]},
+      {"type": "rows", "items": [{"icon": "ok", "text": "UI reads, network fills", "tone": "green", "cue": "network just fills"}]}]}
+   ]
+  },
+  {
+   "title": ["Cursor,", "not offset"],
+   "titleSize": 110,
+   "blocks": [
+    {"type": "panel", "label": "CURSOR",
+     "items": [
+      {"type": "pills", "items": [
+        {"text": "last id", "tone": "blue", "size": 34, "cue": "last seen tweet id"},
+        {"text": "time", "tone": "green", "size": 34, "cue": "and time"}]},
+      {"type": "rows", "items": [{"icon": "ok", "text": "ask for older items", "tone": "green", "cue": "older than it"}]}]}
+   ]
+  },
+  {
+   "title": ["Read local", "first"],
+   "titleSize": 110,
+   "blocks": [
+    {"type": "tiers", "items": [
+      {"name": "DATABASE", "main": "next rows", "cue": "next rows",
+       "tag": {"text": "instant", "tone": "green", "cue": "locally", "sfx": "ding"}},
+      {"name": "NETWORK", "main": "only when empty", "dashed": true, "cue": "fetch from the network",
+       "tag": {"text": "fallback", "tone": "amber", "cue": "run out"}}]}
+   ]
+  },
+  {
+   "title": ["One", "transaction"],
+   "titleSize": 110,
+   "blocks": [
+    {"type": "panel", "label": "WRITE A PAGE",
+     "tag": {"text": "ATOMIC", "tone": "green", "cue": "one transaction", "sfx": "ding"},
+     "items": [
+      {"type": "rows", "items": [
+        {"icon": "ok", "text": "rows and cursor together", "tone": "green", "cue": "the cursor"},
+        {"icon": "ok", "text": "a crash leaves no hole", "tone": "green", "cue": "never leaves a hole"}]}]}
+   ]
+  },
+  {
+   "title": ["Stable scroll.", "Gaps later."],
+   "titleSize": 84,
+   "blocks": [
+    {"type": "pills", "h": 120, "items": [{"text": "Buys: stable, instant scroll", "tone": "green", "size": 36, "cue": "buys you", "sfx": "ding"}]},
+    {"type": "pills", "h": 120, "items": [{"text": "Costs: bookkeeping, gaps", "tone": "red", "size": 36, "cue": "costs you", "sfx": "bell"}]}
+   ]
+  },
+  {
+   "title": ["Next:", "timeline gaps"],
+   "titleSize": 90,
+   "blocks": [
+    {"type": "rows", "items": [
+      {"text": "Timeline gaps", "cue": "timeline gaps", "dt": 0},
+      {"text": "Long absence", "cue": "long absence", "dt": 0},
+      {"text": "Fill the holes", "cue": "fill them", "dt": 0}]},
+    {"type": "cta", "text": "Comment MSD", "icon": "bubble", "cue": "comment msd", "sfx": "sparkle"},
+    {"type": "pills", "h": 56, "items": [
+      {"text": "free cheatsheet", "tone": "outline", "size": 28, "cue": "free cheatsheet"},
+      {"text": "Day 47: tomorrow", "tone": "white", "size": 30, "cue": "free cheatsheet", "dt": 0.6}]}
+   ]
+  }
+ ],
+ "flow": {
+  "title": "The DB feeds the timeline",
+  "tag": "#46 TWITTER",
+  "boxes": [
+   {"id": "ui", "x": 80, "y": 300, "w": 340, "h": 170, "title": "Timeline UI", "titleSize": 44, "sub": "reads only"},
+   {"id": "db", "x": 560, "y": 300, "w": 340, "h": 170, "title": "Local DB", "titleSize": 44, "sub": "rows + cursor", "chip": {"text": "id + time", "at": 4.0}},
+   {"id": "net", "x": 1000, "y": 600, "w": 340, "h": 170, "title": "Network", "titleSize": 44, "sub": "older pages", "tone": "blue"}
+  ],
+  "arrows": [
+   {"from": "db", "fromSide": "l", "to": "ui", "toSide": "r", "at": 2.2, "label": {"text": "next rows", "x": 430, "y": 340, "w": 120}},
+   {"from": "db", "fromSide": "r", "to": "net", "toSide": "t", "at": 5.0, "tone": "green", "label": {"text": "older than cursor", "x": 1040, "y": 400, "w": 260}},
+   {"from": "net", "fromSide": "l", "to": "ui", "toSide": "b", "at": 6.2, "tone": "green", "dashed": true, "label": {"text": "write page", "x": 420, "y": 640, "w": 160}},
+   {"pts": [[730, 475], [730, 530]], "dir": "d", "at": 8.8, "dur": 0.9, "tone": "red", "dashed": true, "label": {"text": "a gap", "x": 745, "y": 480, "w": 260}}
+  ],
+  "chips": [
+   {"text": "one transaction", "x": 1000, "y": 790, "w": 300, "tone": "green", "at": 3.0},
+   {"text": "no offsets", "x": 560, "y": 580, "w": 300, "tone": "amber", "at": 7.2}
+  ],
+  "steps": [
+   {"text": "DB is the source", "at": 0.7},
+   {"text": "Cursor, not offset", "at": 2.4},
+   {"text": "Read local first", "at": 6.0},
+   {"text": "One transaction", "at": 8.4}
+  ]
+ },
+ "cover": {
+  "lines": ["Timeline", "from the", "local DB."],
+  "card": {"type": "panel", "label": "HOME FEED", "tag": {"text": "TRADEOFF", "tone": "red"},
+   "items": [{"type": "grid", "cols": 4, "rows": 1, "tileH": 96, "at0": 0, "step": 0}, {"type": "meter", "from": 0, "to": 0.01}]}
+ },
+ "social": {
+  "insta_cta": "Comment MSD for the free cheatsheet.",
+  "linkedin_cta": "Would you let the server own the pagination cursor, or keep it in your own database next to the rows, and why?",
+  "hashtags_insta": "#mobilesystemdesign #systemdesign #androiddev #iosdev #mobiledev #techinterview #offlinefirst #pagination #twitter #interviewprep",
+  "hashtags_linkedin": "#MobileSystemDesign #SystemDesign #AndroidDev #iOSDev #SoftwareEngineering #TechInterviews #OfflineFirst #MobileDev"
+ }
+}
