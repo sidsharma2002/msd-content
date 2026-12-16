@@ -1,0 +1,534 @@
+{
+ "day": 47,
+ "topic": "Timeline gaps: detecting and filling holes after a long absence",
+ "tag": "TWITTER",
+ "series": "Design Twitter, offline-first",
+ "part": 7,
+ "total": 25,
+ "style": "Calm, clear, confident, like a senior engineer explaining to a colleague. Steady pace.",
+ "script": {
+  "hook": "Design a timeline that fills the holes left after a long absence.",
+  "question": "Why not just append the newest page?",
+  "trap": "The trap: stacking new tweets on top. After days away, a silent hole sits in the middle.",
+  "steps": [
+   "Mark the ranges. Save the newest and oldest id of every page.",
+   "Detect the gap. If the newest page misses your top range, tweets are missing.",
+   "Show a marker. A load more row shows exactly where.",
+   "Fill it, bounded. Page backward until the ranges touch, then merge them in one transaction."
+  ],
+  "takeaway": "Gap markers buy you an honest, repairable timeline, and cost you range bookkeeping and extra requests.",
+  "teaser": "Tomorrow: pull to refresh, and the new tweets pill without scroll jumps.",
+  "cta": "Comment MSD for the free cheatsheet."
+ },
+ "nodes": [
+  {
+   "title": [
+    "Missing",
+    "tweets?"
+   ],
+   "titleSize": 110,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "HOME TIMELINE",
+     "items": [
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "clock",
+         "text": "away for days",
+         "tone": "amber",
+         "cue": "long absence"
+        },
+        {
+         "icon": "x",
+         "text": "a hidden hole",
+         "tone": "red",
+         "cue": "holes"
+        }
+       ]
+      }
+     ],
+     "tag": {
+      "text": "HOLE",
+      "tone": "red",
+      "cue": "holes",
+      "sfx": "bell"
+     }
+    },
+    {
+     "type": "pills",
+     "items": [
+      {
+       "text": "Timeline gaps",
+       "tone": "blue",
+       "size": 38,
+       "cue": "Design a timeline"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "The trap:",
+    "just append"
+   ],
+   "titleSize": 96,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "APPEND NEWEST",
+     "items": [
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "x",
+         "text": "newest page only",
+         "tone": "red",
+         "cue": "new tweets"
+        },
+        {
+         "icon": "x",
+         "text": "silent hole in the middle",
+         "tone": "red",
+         "cue": "silent hole"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "width": 0.55,
+     "items": [
+      {
+       "text": "4 steps",
+       "tone": "blue",
+       "size": 42,
+       "cue": "four steps"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Mark the",
+    "ranges"
+   ],
+   "titleSize": 110,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "PAGE RANGES",
+     "items": [
+      {
+       "type": "pills",
+       "items": [
+        {
+         "text": "newest id",
+         "tone": "blue",
+         "size": 34,
+         "cue": "newest"
+        },
+        {
+         "text": "oldest id",
+         "tone": "green",
+         "size": 34,
+         "cue": "oldest"
+        }
+       ]
+      },
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "ok",
+         "text": "saved as a range",
+         "tone": "green",
+         "cue": "newest and oldest"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Detect",
+    "the gap"
+   ],
+   "titleSize": 110,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "OVERLAP CHECK",
+     "items": [
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "x",
+         "text": "no overlap with top",
+         "tone": "red",
+         "cue": "misses"
+        },
+        {
+         "icon": "ok",
+         "text": "gap is certain",
+         "tone": "green",
+         "cue": "are missing"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Show a",
+    "marker"
+   ],
+   "titleSize": 110,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "TIMELINE ROW",
+     "items": [
+      {
+       "type": "tokens",
+       "lead": "",
+       "items": [
+        {
+         "text": "load more",
+         "cue": "load more"
+        }
+       ]
+      },
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "ok",
+         "text": "user sees the hole",
+         "tone": "green",
+         "cue": "exactly where"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Fill it,",
+    "bounded"
+   ],
+   "titleSize": 110,
+   "blocks": [
+    {
+     "type": "tiers",
+     "items": [
+      {
+       "name": "PAGE BACK",
+       "main": "until ranges touch",
+       "cue": "page backward",
+       "tag": {
+        "text": "bounded",
+        "tone": "amber",
+        "cue": "bounded"
+       }
+      },
+      {
+       "name": "MERGE",
+       "main": "one transaction",
+       "cue": "merge them",
+       "tag": {
+        "text": "atomic",
+        "tone": "green",
+        "cue": "one transaction",
+        "sfx": "ding"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Honest feed.",
+    "Extra requests."
+   ],
+   "titleSize": 80,
+   "blocks": [
+    {
+     "type": "pills",
+     "h": 120,
+     "items": [
+      {
+       "text": "Buys: honest, repairable",
+       "tone": "green",
+       "size": 36,
+       "cue": "buy you",
+       "sfx": "ding"
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "h": 120,
+     "items": [
+      {
+       "text": "Costs: ranges, requests",
+       "tone": "red",
+       "size": 36,
+       "cue": "cost you",
+       "sfx": "bell"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Next:",
+    "pull to refresh"
+   ],
+   "titleSize": 84,
+   "blocks": [
+    {
+     "type": "rows",
+     "items": [
+      {
+       "text": "Pull to refresh",
+       "cue": "pull to refresh",
+       "dt": 0
+      },
+      {
+       "text": "New tweets pill",
+       "cue": "new tweets pill",
+       "dt": 0
+      },
+      {
+       "text": "No scroll jumps",
+       "cue": "scroll jumps",
+       "dt": 0
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "text": "Comment MSD",
+     "icon": "bubble",
+     "cue": "comment msd",
+     "sfx": "sparkle"
+    },
+    {
+     "type": "pills",
+     "h": 56,
+     "items": [
+      {
+       "text": "free cheatsheet",
+       "tone": "outline",
+       "size": 28,
+       "cue": "free cheatsheet"
+      },
+      {
+       "text": "Day 48: tomorrow",
+       "tone": "white",
+       "size": 30,
+       "cue": "free cheatsheet",
+       "dt": 0.6
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "flow": {
+  "title": "Detect and fill the gap",
+  "tag": "#47 TWITTER",
+  "boxes": [
+   {
+    "id": "new",
+    "x": 80,
+    "y": 300,
+    "w": 340,
+    "h": 170,
+    "title": "New page",
+    "titleSize": 44,
+    "sub": "newest tweets"
+   },
+   {
+    "id": "db",
+    "x": 560,
+    "y": 300,
+    "w": 340,
+    "h": 170,
+    "title": "Local DB",
+    "titleSize": 44,
+    "sub": "saved ranges",
+    "chip": {
+     "text": "newest + oldest",
+     "at": 2.0
+    }
+   },
+   {
+    "id": "net",
+    "x": 1000,
+    "y": 600,
+    "w": 340,
+    "h": 170,
+    "title": "Network",
+    "titleSize": 44,
+    "sub": "older pages",
+    "tone": "blue"
+   }
+  ],
+  "arrows": [
+   {
+    "from": "new",
+    "fromSide": "r",
+    "to": "db",
+    "toSide": "l",
+    "at": 3.6,
+    "label": {
+     "text": "overlap?",
+     "x": 430,
+     "y": 340,
+     "w": 120
+    }
+   },
+   {
+    "from": "db",
+    "fromSide": "r",
+    "to": "net",
+    "toSide": "t",
+    "at": 6.0,
+    "tone": "green",
+    "label": {
+     "text": "page backward",
+     "x": 1040,
+     "y": 400,
+     "w": 260
+    }
+   },
+   {
+    "from": "net",
+    "fromSide": "l",
+    "to": "db",
+    "toSide": "b",
+    "at": 7.2,
+    "tone": "green",
+    "dashed": true,
+    "label": {
+     "text": "merge",
+     "x": 620,
+     "y": 640,
+     "w": 160
+    }
+   },
+   {
+    "pts": [
+     [
+      730,
+      475
+     ],
+     [
+      730,
+      530
+     ]
+    ],
+    "dir": "d",
+    "at": 9.2,
+    "dur": 0.9,
+    "tone": "red",
+    "dashed": true,
+    "label": {
+     "text": "a hole",
+     "x": 745,
+     "y": 480,
+     "w": 260
+    }
+   }
+  ],
+  "chips": [
+   {
+    "text": "load more row",
+    "x": 560,
+    "y": 580,
+    "w": 300,
+    "tone": "amber",
+    "at": 5.0
+   },
+   {
+    "text": "one transaction",
+    "x": 1000,
+    "y": 790,
+    "w": 300,
+    "tone": "green",
+    "at": 8.0
+   }
+  ],
+  "steps": [
+   {
+    "text": "Mark the ranges",
+    "at": 0.7
+   },
+   {
+    "text": "Detect the gap",
+    "at": 3.4
+   },
+   {
+    "text": "Show a marker",
+    "at": 5.0
+   },
+   {
+    "text": "Fill, bounded",
+    "at": 6.8
+   }
+  ]
+ },
+ "cover": {
+  "lines": [
+   "Fill the",
+   "timeline",
+   "gaps."
+  ],
+  "card": {
+   "type": "panel",
+   "label": "HOME FEED",
+   "tag": {
+    "text": "TRADEOFF",
+    "tone": "red"
+   },
+   "items": [
+    {
+     "type": "grid",
+     "cols": 4,
+     "rows": 1,
+     "tileH": 96,
+     "at0": 0,
+     "step": 0
+    },
+    {
+     "type": "meter",
+     "from": 0,
+     "to": 0.01
+    }
+   ]
+  }
+ },
+ "social": {
+  "insta_cta": "Comment MSD for the free cheatsheet.",
+  "linkedin_cta": "After a long absence, would you auto-fill the whole gap or leave a load more marker for the user to tap, and why?",
+  "hashtags_insta": "#mobilesystemdesign #systemdesign #androiddev #iosdev #mobiledev #techinterview #offlinefirst #pagination #twitter #interviewprep",
+  "hashtags_linkedin": "#MobileSystemDesign #SystemDesign #AndroidDev #iOSDev #SoftwareEngineering #TechInterviews #OfflineFirst #MobileDev"
+ }
+}
