@@ -1,0 +1,538 @@
+{
+ "day": 48,
+ "topic": "Pull to refresh and the new tweets pill without scroll jumps",
+ "tag": "TWITTER",
+ "series": "Design Twitter, offline-first",
+ "part": 8,
+ "total": 25,
+ "style": "Calm, clear, confident, like a senior engineer explaining to a colleague. Steady pace.",
+ "script": {
+  "hook": "Design a timeline where new tweets arrive without the list jumping.",
+  "question": "Why not insert them at the top right away?",
+  "trap": "The trap: insert on arrival. Every row shifts down, and your place is gone.",
+  "steps": [
+   "Fetch quietly. Write new tweets to the local database, but keep the visible list frozen.",
+   "Show a pill. A small new tweets pill with a count says more is waiting.",
+   "Anchor the scroll. On tap, remember the first visible tweet and its offset, insert above, then restore that exact offset.",
+   "Pull means now. Pull to refresh merges immediately and scrolls to the top, because the user asked for it."
+  ],
+  "takeaway": "A pill buys you a stable reading position, and costs you a short delay.",
+  "teaser": "Tomorrow: scroll position restore across restarts and process death.",
+  "cta": "Comment pill or insert, which one do you ship?"
+ },
+ "nodes": [
+  {
+   "title": [
+    "The list",
+    "jumps"
+   ],
+   "titleSize": 110,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "HOME TIMELINE",
+     "tag": {
+      "text": "JUMP",
+      "tone": "red",
+      "cue": "jumping",
+      "sfx": "bell"
+     },
+     "items": [
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "clock",
+         "text": "new tweets arrive",
+         "tone": "amber",
+         "cue": "new tweets arrive"
+        },
+        {
+         "icon": "x",
+         "text": "list jumps down",
+         "tone": "red",
+         "cue": "jumping"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "items": [
+      {
+       "text": "Refresh without jumps",
+       "tone": "blue",
+       "size": 38,
+       "cue": "Design a timeline"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "The trap:",
+    "insert on arrival"
+   ],
+   "titleSize": 90,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "INSERT AT TOP",
+     "items": [
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "x",
+         "text": "every row shifts down",
+         "tone": "red",
+         "cue": "every row shifts"
+        },
+        {
+         "icon": "x",
+         "text": "lost your place",
+         "tone": "red",
+         "cue": "is gone"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "width": 0.55,
+     "items": [
+      {
+       "text": "4 steps",
+       "tone": "blue",
+       "size": 42,
+       "cue": "four steps"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Fetch",
+    "quietly"
+   ],
+   "titleSize": 110,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "BACKGROUND SYNC",
+     "items": [
+      {
+       "type": "tokens",
+       "lead": "write to",
+       "items": [
+        {
+         "text": "local DB",
+         "cue": "local database"
+        }
+       ]
+      },
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "ok",
+         "text": "visible list frozen",
+         "tone": "green",
+         "cue": "frozen"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Show a",
+    "pill"
+   ],
+   "titleSize": 110,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "TIMELINE TOP",
+     "items": [
+      {
+       "type": "pills",
+       "width": 0.8,
+       "items": [
+        {
+         "text": "12 new tweets",
+         "tone": "blue",
+         "size": 40,
+         "cue": "new tweets pill",
+         "sfx": "ding"
+        }
+       ]
+      },
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "ok",
+         "text": "user chooses when",
+         "tone": "green",
+         "cue": "more is waiting"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Anchor",
+    "the scroll"
+   ],
+   "titleSize": 110,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "ON TAP",
+     "items": [
+      {
+       "type": "tokens",
+       "lead": "anchor =",
+       "items": [
+        {
+         "text": "tweet id",
+         "cue": "first visible tweet"
+        },
+        {
+         "text": "offset",
+         "cue": "its offset"
+        }
+       ]
+      },
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "ok",
+         "text": "restore same offset",
+         "tone": "green",
+         "cue": "restore that exact offset"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Pull means",
+    "now"
+   ],
+   "titleSize": 104,
+   "blocks": [
+    {
+     "type": "tiers",
+     "items": [
+      {
+       "name": "PULL",
+       "main": "merge immediately",
+       "cue": "merges immediately",
+       "tag": {
+        "text": "explicit",
+        "tone": "blue",
+        "cue": "pull to refresh"
+       }
+      },
+      {
+       "name": "TOP",
+       "main": "scroll to newest",
+       "cue": "scrolls to the top",
+       "tag": {
+        "text": "asked for",
+        "tone": "green",
+        "cue": "asked for it",
+        "sfx": "ding"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Stable view.",
+    "Short delay."
+   ],
+   "titleSize": 84,
+   "blocks": [
+    {
+     "type": "pills",
+     "h": 120,
+     "items": [
+      {
+       "text": "Buys: stable position",
+       "tone": "green",
+       "size": 36,
+       "cue": "buys you",
+       "sfx": "ding"
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "h": 120,
+     "items": [
+      {
+       "text": "Costs: delayed freshness",
+       "tone": "red",
+       "size": 36,
+       "cue": "costs you",
+       "sfx": "bell"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Next:",
+    "scroll restore"
+   ],
+   "titleSize": 92,
+   "blocks": [
+    {
+     "type": "rows",
+     "items": [
+      {
+       "text": "Scroll restore",
+       "cue": "scroll position restore",
+       "dt": 0
+      },
+      {
+       "text": "App restarts",
+       "cue": "restarts",
+       "dt": 0
+      },
+      {
+       "text": "Process death",
+       "cue": "process death",
+       "dt": 0
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "text": "Comment PILL",
+     "icon": "bubble",
+     "cue": "comment pill",
+     "sfx": "sparkle"
+    },
+    {
+     "type": "pills",
+     "h": 56,
+     "items": [
+      {
+       "text": "your pick",
+       "tone": "outline",
+       "size": 28,
+       "cue": "which one"
+      },
+      {
+       "text": "Day 49: tomorrow",
+       "tone": "white",
+       "size": 30,
+       "cue": "which one",
+       "dt": 0.6
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "flow": {
+  "title": "Pill, anchor, merge",
+  "tag": "#48 TWITTER",
+  "boxes": [
+   {
+    "id": "net",
+    "x": 80,
+    "y": 300,
+    "w": 340,
+    "h": 170,
+    "title": "Network",
+    "titleSize": 44,
+    "sub": "new tweets"
+   },
+   {
+    "id": "db",
+    "x": 560,
+    "y": 300,
+    "w": 340,
+    "h": 170,
+    "title": "Local DB",
+    "titleSize": 44,
+    "sub": "written quietly",
+    "chip": {
+     "text": "list stays frozen",
+     "at": 2.0
+    }
+   },
+   {
+    "id": "ui",
+    "x": 1000,
+    "y": 600,
+    "w": 340,
+    "h": 170,
+    "title": "Timeline",
+    "titleSize": 44,
+    "sub": "anchored view",
+    "tone": "blue"
+   }
+  ],
+  "arrows": [
+   {
+    "from": "net",
+    "fromSide": "r",
+    "to": "db",
+    "toSide": "l",
+    "at": 1.4,
+    "label": {
+     "text": "fetch",
+     "x": 430,
+     "y": 340,
+     "w": 120
+    }
+   },
+   {
+    "from": "db",
+    "fromSide": "r",
+    "to": "ui",
+    "toSide": "t",
+    "at": 4.8,
+    "tone": "green",
+    "label": {
+     "text": "tap pill",
+     "x": 1040,
+     "y": 400,
+     "w": 260
+    }
+   },
+   {
+    "from": "ui",
+    "fromSide": "l",
+    "to": "db",
+    "toSide": "b",
+    "at": 7.0,
+    "tone": "green",
+    "dashed": true,
+    "label": {
+     "text": "pull merges",
+     "x": 600,
+     "y": 640,
+     "w": 260
+    }
+   },
+   {
+    "pts": [
+     [
+      730,
+      475
+     ],
+     [
+      730,
+      530
+     ]
+    ],
+    "dir": "d",
+    "at": 9.2,
+    "dur": 0.9,
+    "tone": "red",
+    "dashed": true,
+    "label": {
+     "text": "insert on arrival: jump",
+     "x": 745,
+     "y": 480,
+     "w": 300
+    }
+   }
+  ],
+  "chips": [
+   {
+    "text": "12 new tweets",
+    "x": 560,
+    "y": 580,
+    "w": 300,
+    "tone": "amber",
+    "at": 3.6
+   },
+   {
+    "text": "same id + offset",
+    "x": 1000,
+    "y": 790,
+    "w": 300,
+    "tone": "green",
+    "at": 6.0
+   }
+  ],
+  "steps": [
+   {
+    "text": "Fetch quietly",
+    "at": 0.7
+   },
+   {
+    "text": "Show a pill",
+    "at": 3.4
+   },
+   {
+    "text": "Anchor the scroll",
+    "at": 5.4
+   },
+   {
+    "text": "Pull means now",
+    "at": 6.8
+   }
+  ]
+ },
+ "cover": {
+  "lines": [
+   "No jumps",
+   "on new",
+   "tweets."
+  ],
+  "card": {
+   "type": "panel",
+   "label": "HOME FEED",
+   "tag": {
+    "text": "TRADEOFF",
+    "tone": "red"
+   },
+   "items": [
+    {
+     "type": "grid",
+     "cols": 4,
+     "rows": 1,
+     "tileH": 96,
+     "at0": 0,
+     "step": 0
+    },
+    {
+     "type": "meter",
+     "from": 0,
+     "to": 0.01
+    }
+   ]
+  }
+ },
+ "social": {
+  "insta_cta": "Comment pill or insert, which one do you ship?",
+  "linkedin_cta": "When fresh tweets arrive while someone is reading, would you show a pill or insert them and fix the scroll position, and what bug pushed you there?",
+  "hashtags_insta": "#mobilesystemdesign #systemdesign #androiddev #iosdev #mobiledev #techinterview #offlinefirst #scrollposition #twitter #interviewprep",
+  "hashtags_linkedin": "#MobileSystemDesign #SystemDesign #AndroidDev #iOSDev #SoftwareEngineering #TechInterviews #OfflineFirst #MobileDev"
+ }
+}
