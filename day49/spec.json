@@ -1,0 +1,523 @@
+{
+ "day": 49,
+ "topic": "Scroll position restore across restarts and process death",
+ "tag": "TWITTER",
+ "series": "Design Twitter, offline-first",
+ "part": 9,
+ "total": 25,
+ "style": "Calm, clear, confident, like a senior engineer explaining to a colleague. Steady pace.",
+ "script": {
+  "hook": "Design a timeline that returns to the exact tweet after the app is killed.",
+  "question": "Why not just save the scroll pixel offset?",
+  "trap": "The trap: save a pixel offset. Content above changes, and you land on the wrong tweet.",
+  "steps": [
+   "Save an anchor. Store the first visible tweet id and its offset, never raw pixels.",
+   "Write it early. Persist when scrolling goes idle and on background, because process death gives no warning.",
+   "Restore from the database. Load rows around the anchor, then apply the saved offset.",
+   "Plan for a missing anchor. If that tweet expired, fall back to its nearest neighbor, or the top."
+  ],
+  "takeaway": "Restoring position buys you continuity, and costs you extra writes and stale anchors.",
+  "teaser": "Tomorrow: ranked feed versus chronological feed offline.",
+  "cta": "Comment MSD for the free cheatsheet."
+ },
+ "nodes": [
+  {
+   "title": [
+    "Back to the",
+    "same tweet"
+   ],
+   "titleSize": 104,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "APP RELAUNCH",
+     "tag": {
+      "text": "KILLED",
+      "tone": "red",
+      "cue": "killed",
+      "sfx": "bell"
+     },
+     "items": [
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "clock",
+         "text": "process death",
+         "tone": "amber",
+         "cue": "app is killed"
+        },
+        {
+         "icon": "ok",
+         "text": "same tweet on screen",
+         "tone": "green",
+         "cue": "exact tweet"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "items": [
+      {
+       "text": "Restore the position",
+       "tone": "blue",
+       "size": 38,
+       "cue": "Design a timeline"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "The trap:",
+    "pixel offset"
+   ],
+   "titleSize": 96,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "SAVE Y = 4200",
+     "items": [
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "x",
+         "text": "content above changes",
+         "tone": "red",
+         "cue": "content above changes"
+        },
+        {
+         "icon": "x",
+         "text": "wrong tweet on screen",
+         "tone": "red",
+         "cue": "wrong tweet"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "width": 0.55,
+     "items": [
+      {
+       "text": "4 steps",
+       "tone": "blue",
+       "size": 42,
+       "cue": "four steps"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Save an",
+    "anchor"
+   ],
+   "titleSize": 110,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "ANCHOR",
+     "items": [
+      {
+       "type": "tokens",
+       "lead": "save",
+       "items": [
+        {
+         "text": "tweet id",
+         "cue": "first visible tweet id"
+        },
+        {
+         "text": "row offset",
+         "cue": "its offset"
+        }
+       ]
+      },
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "x",
+         "text": "no raw pixels",
+         "tone": "red",
+         "cue": "never raw pixels"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Write",
+    "it early"
+   ],
+   "titleSize": 110,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "WHEN TO PERSIST",
+     "items": [
+      {
+       "type": "cells",
+       "items": [
+        {
+         "text": "scroll idle",
+         "cue": "scrolling goes idle"
+        },
+        {
+         "text": "background",
+         "cue": "on background"
+        }
+       ]
+      },
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "clock",
+         "text": "no warning on death",
+         "tone": "amber",
+         "cue": "gives no warning"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Restore from",
+    "the DB"
+   ],
+   "titleSize": 100,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "ON LAUNCH",
+     "items": [
+      {
+       "type": "tokens",
+       "lead": "load",
+       "items": [
+        {
+         "text": "rows around anchor",
+         "cue": "rows around the anchor"
+        }
+       ]
+      },
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "ok",
+         "text": "then apply offset",
+         "tone": "green",
+         "cue": "apply the saved offset"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Missing",
+    "anchor"
+   ],
+   "titleSize": 110,
+   "blocks": [
+    {
+     "type": "tiers",
+     "items": [
+      {
+       "name": "GONE",
+       "main": "nearest neighbor",
+       "cue": "nearest neighbor",
+       "tag": {
+        "text": "deleted",
+        "tone": "blue",
+        "cue": "that tweet expired"
+       }
+      },
+      {
+       "name": "NONE",
+       "main": "go to the top",
+       "cue": "or the top",
+       "tag": {
+        "text": "fallback",
+        "tone": "green",
+        "cue": "or the top",
+        "sfx": "ding"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Continuity.",
+    "Extra writes."
+   ],
+   "titleSize": 90,
+   "blocks": [
+    {
+     "type": "pills",
+     "h": 120,
+     "items": [
+      {
+       "text": "Buys: continuity",
+       "tone": "green",
+       "size": 36,
+       "cue": "buys you",
+       "sfx": "ding"
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "h": 120,
+     "items": [
+      {
+       "text": "Costs: writes, stale anchors",
+       "tone": "red",
+       "size": 34,
+       "cue": "costs you",
+       "sfx": "bell"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Next:",
+    "ranked vs time"
+   ],
+   "titleSize": 92,
+   "blocks": [
+    {
+     "type": "rows",
+     "items": [
+      {
+       "text": "Ranked feed",
+       "cue": "ranked feed",
+       "dt": 0
+      },
+      {
+       "text": "Chronological",
+       "cue": "chronological feed",
+       "dt": 0
+      },
+      {
+       "text": "Works offline",
+       "cue": "offline",
+       "dt": 0
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "text": "Comment MSD",
+     "icon": "bubble",
+     "cue": "comment MSD",
+     "sfx": "sparkle"
+    },
+    {
+     "type": "pills",
+     "h": 56,
+     "items": [
+      {
+       "text": "free cheatsheet",
+       "tone": "outline",
+       "size": 28,
+       "cue": "free cheatsheet"
+      },
+      {
+       "text": "Day 50: tomorrow",
+       "tone": "white",
+       "size": 30,
+       "cue": "free cheatsheet",
+       "dt": 0.6
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "flow": {
+  "title": "Anchor, persist, restore",
+  "tag": "#49 TWITTER",
+  "boxes": [
+   {
+    "id": "ui",
+    "x": 80,
+    "y": 300,
+    "w": 340,
+    "h": 170,
+    "title": "Timeline",
+    "titleSize": 44,
+    "sub": "first visible row"
+   },
+   {
+    "id": "db",
+    "x": 560,
+    "y": 300,
+    "w": 340,
+    "h": 170,
+    "title": "Local DB",
+    "titleSize": 44,
+    "sub": "id + offset saved",
+    "chip": {
+     "text": "on idle + background",
+     "at": 3.0
+    }
+   },
+   {
+    "id": "re",
+    "x": 1000,
+    "y": 600,
+    "w": 340,
+    "h": 170,
+    "title": "Relaunch",
+    "titleSize": 44,
+    "sub": "rows, then offset",
+    "tone": "blue"
+   }
+  ],
+  "arrows": [
+   {
+    "from": "ui",
+    "fromSide": "r",
+    "to": "db",
+    "toSide": "l",
+    "at": 1.6,
+    "label": {
+     "text": "anchor",
+     "x": 430,
+     "y": 340,
+     "w": 120
+    }
+   },
+   {
+    "from": "db",
+    "fromSide": "r",
+    "to": "re",
+    "toSide": "t",
+    "at": 5.2,
+    "tone": "green",
+    "label": {
+     "text": "restore",
+     "x": 1040,
+     "y": 400,
+     "w": 260
+    }
+   },
+   {
+    "pts": [
+     [
+      730,
+      475
+     ],
+     [
+      730,
+      530
+     ]
+    ],
+    "dir": "d",
+    "at": 9.0,
+    "dur": 0.9,
+    "tone": "red",
+    "dashed": true,
+    "label": {
+     "text": "anchor gone: neighbor",
+     "x": 745,
+     "y": 480,
+     "w": 300
+    }
+   }
+  ],
+  "chips": [
+   {
+    "text": "tweet id + offset",
+    "x": 560,
+    "y": 580,
+    "w": 300,
+    "tone": "amber",
+    "at": 2.4
+   },
+   {
+    "text": "same tweet back",
+    "x": 1000,
+    "y": 790,
+    "w": 300,
+    "tone": "green",
+    "at": 6.4
+   }
+  ],
+  "steps": [
+   {
+    "text": "Save an anchor",
+    "at": 0.8
+   },
+   {
+    "text": "Write it early",
+    "at": 2.8
+   },
+   {
+    "text": "Restore from the DB",
+    "at": 5.0
+   },
+   {
+    "text": "Missing anchor",
+    "at": 8.8
+   }
+  ]
+ },
+ "cover": {
+  "lines": [
+   "Resume",
+   "the exact",
+   "tweet."
+  ],
+  "card": {
+   "type": "panel",
+   "label": "HOME FEED",
+   "tag": {
+    "text": "TRADEOFF",
+    "tone": "red"
+   },
+   "items": [
+    {
+     "type": "grid",
+     "cols": 4,
+     "rows": 1,
+     "tileH": 96,
+     "at0": 0,
+     "step": 0
+    },
+    {
+     "type": "meter",
+     "from": 0,
+     "to": 0.01
+    }
+   ]
+  }
+ },
+ "social": {
+  "insta_cta": "Comment MSD for the free cheatsheet.",
+  "linkedin_cta": "After a process kill, would you restore the user to an anchor tweet id or a stored position, and what bug made you choose?",
+  "hashtags_insta": "#mobilesystemdesign #systemdesign #androiddev #iosdev #mobiledev #techinterview #offlinefirst #scrollposition #twitter #interviewprep",
+  "hashtags_linkedin": "#MobileSystemDesign #SystemDesign #AndroidDev #iOSDev #SoftwareEngineering #TechInterviews #OfflineFirst #MobileDev"
+ }
+}
