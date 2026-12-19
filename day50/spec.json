@@ -1,0 +1,530 @@
+{
+ "day": 50,
+ "topic": "Ranked feed vs chronological feed offline",
+ "tag": "TWITTER",
+ "series": "Design Twitter, offline-first",
+ "part": 10,
+ "total": 25,
+ "style": "Calm, clear, confident, like a senior engineer explaining to a colleague. Steady pace.",
+ "script": {
+  "hook": "Design a timeline that stays sensible offline, ranked or chronological?",
+  "question": "Why not just keep the ranked order from the server?",
+  "trap": "The trap: trust the server order. Offline, the ranking is frozen, and new tweets slot in wrong.",
+  "steps": [
+   "Store the raw signals. Keep the timestamp and the server score on every row, so both orders rebuild locally.",
+   "Default to time order offline. Time order needs no server, so it stays correct without a network.",
+   "Keep ranked as a snapshot. Freeze the last ranked list, and label it with when it was fetched.",
+   "Let the user switch. Offer a toggle, and rerank on reconnect without moving what they are reading."
+  ],
+  "takeaway": "Ranked buys you relevance, and costs you freshness and predictability offline.",
+  "teaser": "Tomorrow: stale data and TTL, when cached tweets expire.",
+  "cta": "Which would you ship offline, ranked or chronological? Comment your pick."
+ },
+ "nodes": [
+  {
+   "title": [
+    "Offline feed,",
+    "which order"
+   ],
+   "titleSize": 92,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "HOME FEED",
+     "tag": {
+      "text": "OFFLINE",
+      "tone": "red",
+      "cue": "offline",
+      "sfx": "bell"
+     },
+     "items": [
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "clock",
+         "text": "ranked by server",
+         "tone": "amber",
+         "cue": "ranked"
+        },
+        {
+         "icon": "ok",
+         "text": "newest first",
+         "tone": "green",
+         "cue": "chronological"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "items": [
+      {
+       "text": "Pick the order",
+       "tone": "blue",
+       "size": 38,
+       "cue": "Design a timeline"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "The trap:",
+    "server order"
+   ],
+   "titleSize": 96,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "RANKED ORDER",
+     "items": [
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "x",
+         "text": "ranking is frozen",
+         "tone": "red",
+         "cue": "frozen"
+        },
+        {
+         "icon": "x",
+         "text": "new tweets slot in wrong",
+         "tone": "red",
+         "cue": "slot in wrong"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "width": 0.55,
+     "items": [
+      {
+       "text": "4 steps",
+       "tone": "blue",
+       "size": 42,
+       "cue": "four steps"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Store the",
+    "raw signals"
+   ],
+   "titleSize": 100,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "EVERY ROW",
+     "items": [
+      {
+       "type": "tokens",
+       "lead": "keep",
+       "items": [
+        {
+         "text": "timestamp",
+         "cue": "timestamp"
+        },
+        {
+         "text": "rank score",
+         "cue": "server score"
+        }
+       ]
+      },
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "ok",
+         "text": "both orders rebuild",
+         "tone": "green",
+         "cue": "both orders rebuild"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Time order",
+    "by default"
+   ],
+   "titleSize": 100,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "OFFLINE DEFAULT",
+     "items": [
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "ok",
+         "text": "sorted by time",
+         "tone": "green",
+         "cue": "Time order"
+        },
+        {
+         "icon": "ok",
+         "text": "no server needed",
+         "tone": "green",
+         "cue": "needs no server"
+        },
+        {
+         "icon": "ok",
+         "text": "no network, still right",
+         "tone": "green",
+         "cue": "without a network"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Ranked",
+    "snapshot"
+   ],
+   "titleSize": 110,
+   "blocks": [
+    {
+     "type": "tiers",
+     "items": [
+      {
+       "name": "FROZEN",
+       "main": "last ranked list",
+       "cue": "last ranked list",
+       "tag": {
+        "text": "as of 9:41",
+        "tone": "blue",
+        "cue": "when it was fetched"
+       }
+      },
+      {
+       "name": "LABEL",
+       "main": "show fetch time",
+       "cue": "label it",
+       "tag": {
+        "text": "honest",
+        "tone": "green",
+        "cue": "label it",
+        "sfx": "ding"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Let the",
+    "user switch"
+   ],
+   "titleSize": 104,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "FEED TOGGLE",
+     "items": [
+      {
+       "type": "pills",
+       "items": [
+        {
+         "text": "For you",
+         "tone": "blue",
+         "size": 36,
+         "cue": "toggle"
+        },
+        {
+         "text": "Latest",
+         "tone": "outline",
+         "size": 36,
+         "cue": "toggle",
+         "dt": 0.4
+        }
+       ]
+      },
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "ok",
+         "text": "rerank on reconnect",
+         "tone": "green",
+         "cue": "rerank on reconnect"
+        },
+        {
+         "icon": "ok",
+         "text": "no scroll jump",
+         "tone": "green",
+         "cue": "without moving"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Relevance.",
+    "Freshness cost."
+   ],
+   "titleSize": 88,
+   "blocks": [
+    {
+     "type": "pills",
+     "h": 120,
+     "items": [
+      {
+       "text": "Buys: relevance",
+       "tone": "green",
+       "size": 36,
+       "cue": "buys you",
+       "sfx": "ding"
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "h": 120,
+     "items": [
+      {
+       "text": "Costs: freshness offline",
+       "tone": "red",
+       "size": 34,
+       "cue": "costs you",
+       "sfx": "bell"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Next:",
+    "stale data"
+   ],
+   "titleSize": 100,
+   "blocks": [
+    {
+     "type": "rows",
+     "items": [
+      {
+       "text": "Stale data",
+       "cue": "stale data",
+       "dt": 0
+      },
+      {
+       "text": "Cache TTL",
+       "cue": "TTL",
+       "dt": 0
+      },
+      {
+       "text": "Tweets expire",
+       "cue": "tweets expire",
+       "dt": 0
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "text": "Ranked or time?",
+     "icon": "bubble",
+     "cue": "your pick",
+     "sfx": "sparkle"
+    },
+    {
+     "type": "pills",
+     "h": 56,
+     "items": [
+      {
+       "text": "Day 51: tomorrow",
+       "tone": "white",
+       "size": 30,
+       "cue": "your pick",
+       "dt": 0.6
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "flow": {
+  "title": "Two orders, one local table",
+  "tag": "#50 TWITTER",
+  "boxes": [
+   {
+    "id": "srv",
+    "x": 80,
+    "y": 300,
+    "w": 340,
+    "h": 170,
+    "title": "Server",
+    "titleSize": 44,
+    "sub": "ranked list + score"
+   },
+   {
+    "id": "db",
+    "x": 560,
+    "y": 300,
+    "w": 340,
+    "h": 170,
+    "title": "Local DB",
+    "titleSize": 44,
+    "sub": "time + score per row",
+    "chip": {
+     "text": "raw signals",
+     "at": 3.0
+    }
+   },
+   {
+    "id": "feed",
+    "x": 1000,
+    "y": 600,
+    "w": 340,
+    "h": 170,
+    "title": "Feed",
+    "titleSize": 44,
+    "sub": "time order default",
+    "tone": "blue"
+   }
+  ],
+  "arrows": [
+   {
+    "from": "srv",
+    "fromSide": "r",
+    "to": "db",
+    "toSide": "l",
+    "at": 1.6,
+    "label": {
+     "text": "rows",
+     "x": 430,
+     "y": 340,
+     "w": 120
+    }
+   },
+   {
+    "from": "db",
+    "fromSide": "r",
+    "to": "feed",
+    "toSide": "t",
+    "at": 5.2,
+    "tone": "green",
+    "label": {
+     "text": "sort by time",
+     "x": 1040,
+     "y": 400,
+     "w": 260
+    }
+   },
+   {
+    "pts": [
+     [
+      730,
+      475
+     ],
+     [
+      730,
+      530
+     ]
+    ],
+    "dir": "d",
+    "at": 9.0,
+    "dur": 0.9,
+    "tone": "red",
+    "dashed": true,
+    "label": {
+     "text": "ranked list is stale",
+     "x": 745,
+     "y": 480,
+     "w": 300
+    }
+   }
+  ],
+  "chips": [
+   {
+    "text": "timestamp + score",
+    "x": 560,
+    "y": 580,
+    "w": 300,
+    "tone": "amber",
+    "at": 2.4
+   },
+   {
+    "text": "works offline",
+    "x": 1000,
+    "y": 790,
+    "w": 300,
+    "tone": "green",
+    "at": 6.4
+   }
+  ],
+  "steps": [
+   {
+    "text": "Store raw signals",
+    "at": 0.8
+   },
+   {
+    "text": "Time order offline",
+    "at": 2.8
+   },
+   {
+    "text": "Ranked snapshot",
+    "at": 5.0
+   },
+   {
+    "text": "User toggle",
+    "at": 8.8
+   }
+  ]
+ },
+ "cover": {
+  "lines": [
+   "Ranked",
+   "or newest",
+   "offline?"
+  ],
+  "card": {
+   "type": "panel",
+   "label": "HOME FEED",
+   "tag": {
+    "text": "TRADEOFF",
+    "tone": "red"
+   },
+   "items": [
+    {
+     "type": "grid",
+     "cols": 4,
+     "rows": 1,
+     "tileH": 96,
+     "at0": 0,
+     "step": 0
+    },
+    {
+     "type": "meter",
+     "from": 0,
+     "to": 0.01
+    }
+   ]
+  }
+ },
+ "social": {
+  "insta_cta": "Which would you ship offline, ranked or chronological? Comment your pick.",
+  "linkedin_cta": "Offline, would you default your timeline to ranked or chronological, and what broke when you tried the other?",
+  "hashtags_insta": "#mobilesystemdesign #systemdesign #androiddev #iosdev #mobiledev #techinterview #offlinefirst #rankedfeed #twitter #interviewprep",
+  "hashtags_linkedin": "#MobileSystemDesign #SystemDesign #AndroidDev #iOSDev #SoftwareEngineering #TechInterviews #OfflineFirst #MobileDev"
+ }
+}
