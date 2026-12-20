@@ -1,0 +1,530 @@
+{
+ "day": 51,
+ "topic": "Stale data and TTL: when cached tweets expire",
+ "tag": "TWITTER",
+ "series": "Design Twitter, offline-first",
+ "part": 11,
+ "total": 25,
+ "style": "Calm, clear, confident, like a senior engineer explaining to a colleague. Steady pace.",
+ "script": {
+  "hook": "Design a cache that knows when a cached tweet is too old?",
+  "question": "Why not give every tweet the same expiry?",
+  "trap": "The trap: one timer. Likes change in seconds, tweet text barely changes.",
+  "steps": [
+   "Stamp every row. Store a fetched time, so age works offline.",
+   "Set a time to live per kind. Counts expire in minutes, text in days, and deleted tweets never wait.",
+   "Serve stale, then refresh. Show the cached row now, and revalidate when the network is back.",
+   "Mark what is old. Dim stale counts, and show their age instead of hiding them."
+  ],
+  "takeaway": "A short TTL buys you fresh data, and costs you more network calls and blank screens offline.",
+  "teaser": "Tomorrow: eager prefetch versus battery and data cost.",
+  "cta": "Show a stale like count offline? Comment your pick."
+ },
+ "nodes": [
+  {
+   "title": [
+    "Cached tweet,",
+    "too old?"
+   ],
+   "titleSize": 92,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "CACHED TWEET",
+     "tag": {
+      "text": "OFFLINE",
+      "tone": "red",
+      "cue": "too old",
+      "sfx": "bell"
+     },
+     "items": [
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "clock",
+         "text": "fetched hours ago",
+         "tone": "amber",
+         "cue": "cached tweet"
+        },
+        {
+         "icon": "ok",
+         "text": "still on screen",
+         "tone": "green",
+         "cue": "same expiry"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "items": [
+      {
+       "text": "When to expire",
+       "tone": "blue",
+       "size": 38,
+       "cue": "Design a cache"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "The trap:",
+    "one timer"
+   ],
+   "titleSize": 96,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "SAME EXPIRY",
+     "items": [
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "x",
+         "text": "likes go stale fast",
+         "tone": "red",
+         "cue": "Likes change"
+        },
+        {
+         "icon": "x",
+         "text": "text rarely changes",
+         "tone": "red",
+         "cue": "barely changes"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "width": 0.55,
+     "items": [
+      {
+       "text": "4 steps",
+       "tone": "blue",
+       "size": 42,
+       "cue": "four steps"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Stamp",
+    "every row"
+   ],
+   "titleSize": 104,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "EVERY ROW",
+     "items": [
+      {
+       "type": "tokens",
+       "lead": "keep",
+       "items": [
+        {
+         "text": "fetched at",
+         "cue": "fetched time"
+        },
+        {
+         "text": "age",
+         "cue": "age"
+        }
+       ]
+      },
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "ok",
+         "text": "age works offline",
+         "tone": "green",
+         "cue": "age works offline"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "TTL per",
+    "data kind"
+   ],
+   "titleSize": 104,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "TTL BY KIND",
+     "items": [
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "clock",
+         "text": "counts: minutes",
+         "tone": "amber",
+         "cue": "Counts expire"
+        },
+        {
+         "icon": "ok",
+         "text": "text: days",
+         "tone": "green",
+         "cue": "text in days"
+        },
+        {
+         "icon": "x",
+         "text": "deleted: never wait",
+         "tone": "red",
+         "cue": "never wait"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Serve stale,",
+    "then refresh"
+   ],
+   "titleSize": 92,
+   "blocks": [
+    {
+     "type": "tiers",
+     "items": [
+      {
+       "name": "SHOW NOW",
+       "main": "cached row",
+       "cue": "Show the cached row",
+       "tag": {
+        "text": "instant",
+        "tone": "blue",
+        "cue": "now"
+       }
+      },
+      {
+       "name": "REVALIDATE",
+       "main": "quiet refresh",
+       "cue": "revalidate",
+       "tag": {
+        "text": "fresh",
+        "tone": "green",
+        "cue": "back",
+        "sfx": "ding"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Mark what",
+    "is old"
+   ],
+   "titleSize": 104,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "STALE LABEL",
+     "items": [
+      {
+       "type": "pills",
+       "items": [
+        {
+         "text": "1.2K likes",
+         "tone": "outline",
+         "size": 36,
+         "cue": "Dim stale counts"
+        },
+        {
+         "text": "as of 2h ago",
+         "tone": "blue",
+         "size": 36,
+         "cue": "their age",
+         "dt": 0.4
+        }
+       ]
+      },
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "ok",
+         "text": "dimmed when stale",
+         "tone": "green",
+         "cue": "Dim"
+        },
+        {
+         "icon": "ok",
+         "text": "never hidden offline",
+         "tone": "green",
+         "cue": "instead of hiding"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Fresh.",
+    "More calls."
+   ],
+   "titleSize": 100,
+   "blocks": [
+    {
+     "type": "pills",
+     "h": 120,
+     "items": [
+      {
+       "text": "Buys: fresh data",
+       "tone": "green",
+       "size": 36,
+       "cue": "buys you",
+       "sfx": "ding"
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "h": 120,
+     "items": [
+      {
+       "text": "Costs: calls, blank offline",
+       "tone": "red",
+       "size": 32,
+       "cue": "costs you",
+       "sfx": "bell"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Next:",
+    "prefetch"
+   ],
+   "titleSize": 110,
+   "blocks": [
+    {
+     "type": "rows",
+     "items": [
+      {
+       "text": "Eager prefetch",
+       "cue": "prefetch",
+       "dt": 0
+      },
+      {
+       "text": "Battery cost",
+       "cue": "battery",
+       "dt": 0
+      },
+      {
+       "text": "Data cost",
+       "cue": "data cost",
+       "dt": 0
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "text": "Stale likes?",
+     "icon": "bubble",
+     "cue": "your pick",
+     "sfx": "sparkle"
+    },
+    {
+     "type": "pills",
+     "h": 56,
+     "items": [
+      {
+       "text": "Day 52: tomorrow",
+       "tone": "white",
+       "size": 30,
+       "cue": "your pick",
+       "dt": 0.6
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "flow": {
+  "title": "Age check before show",
+  "tag": "#51 TWITTER",
+  "boxes": [
+   {
+    "id": "srv",
+    "x": 80,
+    "y": 300,
+    "w": 340,
+    "h": 170,
+    "title": "Server",
+    "titleSize": 44,
+    "sub": "fresh rows"
+   },
+   {
+    "id": "db",
+    "x": 560,
+    "y": 300,
+    "w": 340,
+    "h": 170,
+    "title": "Local DB",
+    "titleSize": 44,
+    "sub": "row + fetched at",
+    "chip": {
+     "text": "age stamp",
+     "at": 3.0
+    }
+   },
+   {
+    "id": "feed",
+    "x": 1000,
+    "y": 600,
+    "w": 340,
+    "h": 170,
+    "title": "Feed",
+    "titleSize": 44,
+    "sub": "stale shown, dimmed",
+    "tone": "blue"
+   }
+  ],
+  "arrows": [
+   {
+    "from": "srv",
+    "fromSide": "r",
+    "to": "db",
+    "toSide": "l",
+    "at": 1.6,
+    "label": {
+     "text": "refresh",
+     "x": 430,
+     "y": 340,
+     "w": 120
+    }
+   },
+   {
+    "from": "db",
+    "fromSide": "r",
+    "to": "feed",
+    "toSide": "t",
+    "at": 5.2,
+    "tone": "green",
+    "label": {
+     "text": "show cached",
+     "x": 1040,
+     "y": 400,
+     "w": 260
+    }
+   },
+   {
+    "pts": [
+     [
+      730,
+      475
+     ],
+     [
+      730,
+      530
+     ]
+    ],
+    "dir": "d",
+    "at": 9.0,
+    "dur": 0.9,
+    "tone": "red",
+    "dashed": true,
+    "label": {
+     "text": "TTL passed offline",
+     "x": 745,
+     "y": 480,
+     "w": 300
+    }
+   }
+  ],
+  "chips": [
+   {
+    "text": "TTL by kind",
+    "x": 560,
+    "y": 580,
+    "w": 300,
+    "tone": "amber",
+    "at": 2.4
+   },
+   {
+    "text": "never blank",
+    "x": 1000,
+    "y": 790,
+    "w": 300,
+    "tone": "green",
+    "at": 6.4
+   }
+  ],
+  "steps": [
+   {
+    "text": "Stamp every row",
+    "at": 0.8
+   },
+   {
+    "text": "TTL per kind",
+    "at": 2.8
+   },
+   {
+    "text": "Serve stale, refresh",
+    "at": 5.0
+   },
+   {
+    "text": "Mark what is old",
+    "at": 8.8
+   }
+  ]
+ },
+ "cover": {
+  "lines": [
+   "When do",
+   "cached",
+   "tweets die?"
+  ],
+  "card": {
+   "type": "panel",
+   "label": "CACHE TTL",
+   "tag": {
+    "text": "TRADEOFF",
+    "tone": "red"
+   },
+   "items": [
+    {
+     "type": "grid",
+     "cols": 4,
+     "rows": 1,
+     "tileH": 96,
+     "at0": 0,
+     "step": 0
+    },
+    {
+     "type": "meter",
+     "from": 0,
+     "to": 0.01
+    }
+   ]
+  }
+ },
+ "social": {
+  "insta_cta": "Show a stale like count offline? Comment your pick.",
+  "linkedin_cta": "Which data in your app would you let go stale offline rather than show a blank, and where did that backfire?",
+  "hashtags_insta": "#mobilesystemdesign #systemdesign #androiddev #iosdev #mobiledev #techinterview #caching #offlinefirst #twitter #interviewprep",
+  "hashtags_linkedin": "#MobileSystemDesign #SystemDesign #AndroidDev #iOSDev #SoftwareEngineering #TechInterviews #Caching #MobileDev"
+ }
+}
