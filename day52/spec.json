@@ -1,0 +1,513 @@
+{
+ "day": 52,
+ "topic": "Eager prefetch vs battery and data cost",
+ "tag": "TWITTER",
+ "series": "Design Twitter, offline-first",
+ "part": 12,
+ "total": 25,
+ "style": "Calm, clear, confident, like a senior engineer explaining to a colleague. Steady pace.",
+ "script": {
+  "hook": "Design a feed that loads ahead without draining the phone?",
+  "question": "Why not prefetch everything?",
+  "trap": "The trap: picking a side. Fetch everything and you burn data. Fetch nothing and every tap waits.",
+  "steps": [
+   "Rank what is likely. Fetch the next page of text first. It is small and usually read.",
+   "Gate on the network. Go eager on unmetered Wi-Fi, and stay lean on cellular or data saver.",
+   "Batch the radio. Group requests together, and save heavy media for when the phone is charging.",
+   "Measure the waste. Track what was fetched but never seen, and shrink that."
+  ],
+  "takeaway": "Eager prefetch buys you instant screens, and costs you battery and wasted data.",
+  "teaser": "Tomorrow: composing offline, with drafts and an outbox.",
+  "cta": "Prefetch video on cellular: yes or no? Comment your pick."
+ },
+ "nodes": [
+  {
+   "title": [
+    "Load ahead,",
+    "or save?"
+   ],
+   "titleSize": 96,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "HOME FEED",
+     "tag": {
+      "text": "TRADEOFF",
+      "tone": "red",
+      "cue": "draining",
+      "sfx": "bell"
+     },
+     "items": [
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "ok",
+         "text": "next page ready",
+         "tone": "green",
+         "cue": "loads ahead"
+        },
+        {
+         "icon": "clock",
+         "text": "battery draining",
+         "tone": "amber",
+         "cue": "draining"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "items": [
+      {
+       "text": "What to prefetch",
+       "tone": "blue",
+       "size": 38,
+       "cue": "Design a feed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "The trap:",
+    "pick a side"
+   ],
+   "titleSize": 96,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "ALL OR NOTHING",
+     "items": [
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "x",
+         "text": "all: burns data",
+         "tone": "red",
+         "cue": "burn data"
+        },
+        {
+         "icon": "x",
+         "text": "none: every tap waits",
+         "tone": "red",
+         "cue": "tap waits"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "width": 0.55,
+     "items": [
+      {
+       "text": "4 steps",
+       "tone": "blue",
+       "size": 42,
+       "cue": "four steps"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Rank what",
+    "is likely"
+   ],
+   "titleSize": 104,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "FETCH ORDER",
+     "items": [
+      {
+       "type": "tokens",
+       "lead": "first",
+       "items": [
+        {
+         "text": "next page",
+         "cue": "next page"
+        },
+        {
+         "text": "text",
+         "cue": "text first"
+        }
+       ]
+      },
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "ok",
+         "text": "small, usually read",
+         "tone": "green",
+         "cue": "It is small"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Gate on",
+    "network"
+   ],
+   "titleSize": 104,
+   "blocks": [
+    {
+     "type": "tiers",
+     "between": "or",
+     "items": [
+      {
+       "name": "UNMETERED",
+       "main": "go eager",
+       "cue": "Go eager",
+       "tag": {
+        "text": "more",
+        "tone": "green",
+        "cue": "unmetered",
+        "sfx": "ding"
+       }
+      },
+      {
+       "name": "CELLULAR / SAVER",
+       "main": "stay lean",
+       "cue": "stay lean",
+       "tag": {
+        "text": "less",
+        "tone": "red",
+        "cue": "data saver"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Batch",
+    "the radio"
+   ],
+   "titleSize": 104,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "RADIO WAKEUPS",
+     "items": [
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "ok",
+         "text": "group requests",
+         "tone": "green",
+         "cue": "Group requests"
+        },
+        {
+         "icon": "clock",
+         "text": "heavy media waits",
+         "tone": "amber",
+         "cue": "heavy media"
+        },
+        {
+         "icon": "ok",
+         "text": "run while charging",
+         "tone": "green",
+         "cue": "charging"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Measure",
+    "the waste"
+   ],
+   "titleSize": 104,
+   "blocks": [
+    {
+     "type": "bars",
+     "h": 340,
+     "items": [
+      {
+       "label": "fetched",
+       "v": 1.0,
+       "tone": "blue",
+       "cue": "was fetched"
+      },
+      {
+       "label": "seen",
+       "v": 0.55,
+       "tone": "red",
+       "cue": "never seen",
+       "badge": {
+        "text": "waste",
+        "tone": "red",
+        "cue": "shrink"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Instant.",
+    "Not free."
+   ],
+   "titleSize": 100,
+   "blocks": [
+    {
+     "type": "pills",
+     "h": 120,
+     "items": [
+      {
+       "text": "Buys: instant screens",
+       "tone": "green",
+       "size": 36,
+       "cue": "buys you",
+       "sfx": "ding"
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "h": 120,
+     "items": [
+      {
+       "text": "Costs: battery, wasted data",
+       "tone": "red",
+       "size": 32,
+       "cue": "costs you",
+       "sfx": "bell"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Next:",
+    "outbox"
+   ],
+   "titleSize": 110,
+   "blocks": [
+    {
+     "type": "rows",
+     "items": [
+      {
+       "text": "Compose offline",
+       "cue": "composing",
+       "dt": 0
+      },
+      {
+       "text": "Drafts",
+       "cue": "drafts",
+       "dt": 0
+      },
+      {
+       "text": "Outbox queue",
+       "cue": "outbox",
+       "dt": 0
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "text": "Video on cellular?",
+     "icon": "bubble",
+     "cue": "your pick",
+     "sfx": "sparkle"
+    },
+    {
+     "type": "pills",
+     "h": 56,
+     "items": [
+      {
+       "text": "Day 53: tomorrow",
+       "tone": "white",
+       "size": 30,
+       "cue": "your pick",
+       "dt": 0.6
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "flow": {
+  "title": "Prefetch on a budget",
+  "tag": "#52 TWITTER",
+  "boxes": [
+   {
+    "id": "srv",
+    "x": 80,
+    "y": 300,
+    "w": 340,
+    "h": 170,
+    "title": "Server",
+    "titleSize": 44,
+    "sub": "next page"
+   },
+   {
+    "id": "gate",
+    "x": 560,
+    "y": 300,
+    "w": 340,
+    "h": 170,
+    "title": "Prefetcher",
+    "titleSize": 44,
+    "sub": "network + battery",
+    "chip": {
+     "text": "budget",
+     "at": 3.0
+    }
+   },
+   {
+    "id": "db",
+    "x": 1000,
+    "y": 600,
+    "w": 340,
+    "h": 170,
+    "title": "Local DB",
+    "titleSize": 44,
+    "sub": "ready to scroll",
+    "tone": "blue"
+   }
+  ],
+  "arrows": [
+   {
+    "from": "srv",
+    "fromSide": "r",
+    "to": "gate",
+    "toSide": "l",
+    "at": 1.6,
+    "label": {
+     "text": "text",
+     "x": 440,
+     "y": 340,
+     "w": 100
+    }
+   },
+   {
+    "from": "gate",
+    "fromSide": "r",
+    "to": "db",
+    "toSide": "t",
+    "at": 5.2,
+    "tone": "green",
+    "label": {
+     "text": "store ahead",
+     "x": 1040,
+     "y": 400,
+     "w": 260
+    }
+   },
+   {
+    "pts": [
+     [
+      730,
+      475
+     ],
+     [
+      730,
+      530
+     ]
+    ],
+    "dir": "d",
+    "at": 9.0,
+    "dur": 0.9,
+    "tone": "red",
+    "dashed": true,
+    "label": {
+     "text": "data saver: skip",
+     "x": 745,
+     "y": 480,
+     "w": 300
+    }
+   }
+  ],
+  "chips": [
+   {
+    "text": "eager on Wi-Fi",
+    "x": 560,
+    "y": 580,
+    "w": 300,
+    "tone": "amber",
+    "at": 3.6
+   },
+   {
+    "text": "instant scroll",
+    "x": 1000,
+    "y": 790,
+    "w": 300,
+    "tone": "green",
+    "at": 6.4
+   }
+  ],
+  "steps": [
+   {
+    "text": "Rank what is likely",
+    "at": 0.8
+   },
+   {
+    "text": "Gate on network",
+    "at": 2.8
+   },
+   {
+    "text": "Batch the radio",
+    "at": 5.0
+   },
+   {
+    "text": "Measure the waste",
+    "at": 8.8
+   }
+  ]
+ },
+ "cover": {
+  "lines": [
+   "Prefetch",
+   "or save",
+   "battery?"
+  ],
+  "card": {
+   "type": "panel",
+   "label": "PREFETCH BUDGET",
+   "tag": {
+    "text": "TRADEOFF",
+    "tone": "red"
+   },
+   "items": [
+    {
+     "type": "grid",
+     "cols": 4,
+     "rows": 1,
+     "tileH": 96,
+     "at0": 0,
+     "step": 0
+    },
+    {
+     "type": "meter",
+     "from": 0,
+     "to": 0.01
+    }
+   ]
+  }
+ },
+ "social": {
+  "insta_cta": "Prefetch video on cellular: yes or no? Comment your pick.",
+  "linkedin_cta": "Would you prefetch timeline images on cellular, or wait for the scroll, and which signal would change your mind?",
+  "hashtags_insta": "#mobilesystemdesign #systemdesign #androiddev #iosdev #mobiledev #techinterview #prefetching #offlinefirst #mobileperformance #twitter",
+  "hashtags_linkedin": "#MobileSystemDesign #SystemDesign #AndroidDev #iOSDev #SoftwareEngineering #TechInterviews #Prefetching #MobilePerformance #OfflineFirst"
+ }
+}
