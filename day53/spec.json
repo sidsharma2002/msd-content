@@ -1,0 +1,543 @@
+{
+ "day": 53,
+ "topic": "Compose tweet offline: drafts and the outbox queue",
+ "tag": "TWITTER",
+ "series": "Design Twitter, offline-first",
+ "part": 13,
+ "total": 25,
+ "style": "Calm, clear, confident, like a senior engineer explaining to a colleague. Steady pace.",
+ "captionFixes": {
+  "M S D": "MSD"
+ },
+ "script": {
+  "hook": "Design a tweet button that works with no signal?",
+  "question": "Why not just retry the request?",
+  "trap": "The trap: one network call behind a spinner. The app gets killed, and the words are gone.",
+  "steps": [
+   "Save the draft while they type. Write it to the local database, because memory dies with the app.",
+   "On tap, move it into an outbox. Give it a client made id, and show it as sending.",
+   "Drain it with a background worker, oldest first. Retry with backoff, and reuse that id.",
+   "Split the failures. Network errors wait and retry. A rejected tweet returns to drafts."
+  ],
+  "takeaway": "An outbox buys you tweets that survive, and costs you extra states to manage.",
+  "teaser": "Tomorrow: optimistic likes and retweets, with rollback.",
+  "cta": "Comment MSD for the free cheatsheet."
+ },
+ "nodes": [
+  {
+   "title": [
+    "Tweet with",
+    "no signal?"
+   ],
+   "titleSize": 96,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "COMPOSE",
+     "tag": {
+      "text": "OFFLINE",
+      "tone": "red",
+      "cue": "no signal",
+      "sfx": "bell"
+     },
+     "items": [
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "ok",
+         "text": "tweet written",
+         "tone": "green",
+         "cue": "tweet button"
+        },
+        {
+         "icon": "x",
+         "text": "no network",
+         "tone": "red",
+         "cue": "no signal"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "items": [
+      {
+       "text": "Just retry?",
+       "tone": "blue",
+       "size": 38,
+       "cue": "just retry"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "The trap:",
+    "one call"
+   ],
+   "titleSize": 96,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "SPINNER AND PRAY",
+     "items": [
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "clock",
+         "text": "spinner waits",
+         "tone": "amber",
+         "cue": "spinner"
+        },
+        {
+         "icon": "x",
+         "text": "app killed",
+         "tone": "red",
+         "cue": "gets killed"
+        },
+        {
+         "icon": "x",
+         "text": "words gone",
+         "tone": "red",
+         "cue": "are gone"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "width": 0.55,
+     "items": [
+      {
+       "text": "4 steps",
+       "tone": "blue",
+       "size": 42,
+       "cue": "four steps"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Save the",
+    "draft"
+   ],
+   "titleSize": 104,
+   "blocks": [
+    {
+     "type": "tiers",
+     "items": [
+      {
+       "name": "LOCAL DB",
+       "main": "draft row",
+       "cue": "local database",
+       "tag": {
+        "text": "kept",
+        "tone": "green",
+        "cue": "local database",
+        "sfx": "ding"
+       }
+      },
+      {
+       "name": "MEMORY",
+       "main": "dies with app",
+       "dashed": true,
+       "cue": "memory dies",
+       "tag": {
+        "text": "lost",
+        "tone": "red",
+        "cue": "memory dies",
+        "sfx": "bell"
+       }
+      }
+     ],
+     "between": "not"
+    }
+   ]
+  },
+  {
+   "title": [
+    "Move to",
+    "outbox"
+   ],
+   "titleSize": 104,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "ON TAP",
+     "items": [
+      {
+       "type": "tokens",
+       "items": [
+        {
+         "text": "draft",
+         "cue": "On tap"
+        },
+        {
+         "text": "outbox",
+         "cue": "an outbox"
+        }
+       ]
+      },
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "ok",
+         "text": "client made id",
+         "tone": "blue",
+         "cue": "client made"
+        },
+        {
+         "icon": "clock",
+         "text": "shows sending",
+         "tone": "amber",
+         "cue": "as sending"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Drain in",
+    "order"
+   ],
+   "titleSize": 104,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "BACKGROUND WORKER",
+     "items": [
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "ok",
+         "text": "oldest first",
+         "tone": "green",
+         "cue": "oldest first"
+        },
+        {
+         "icon": "clock",
+         "text": "retry, backoff",
+         "tone": "amber",
+         "cue": "with backoff"
+        },
+        {
+         "icon": "ok",
+         "text": "same id, no copies",
+         "tone": "green",
+         "cue": "reuse that"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Split the",
+    "failures"
+   ],
+   "titleSize": 104,
+   "blocks": [
+    {
+     "type": "tiers",
+     "between": "or",
+     "items": [
+      {
+       "name": "NETWORK ERROR",
+       "main": "wait, retry",
+       "cue": "Network errors",
+       "tag": {
+        "text": "queued",
+        "tone": "amber",
+        "cue": "wait and"
+       }
+      },
+      {
+       "name": "REJECTED",
+       "main": "back to drafts",
+       "cue": "rejected tweet",
+       "tag": {
+        "text": "tell user",
+        "tone": "red",
+        "cue": "to drafts",
+        "sfx": "bell"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Survives.",
+    "Not free."
+   ],
+   "titleSize": 100,
+   "blocks": [
+    {
+     "type": "pills",
+     "h": 120,
+     "items": [
+      {
+       "text": "Buys: tweets survive",
+       "tone": "green",
+       "size": 36,
+       "cue": "buys you",
+       "sfx": "ding"
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "h": 120,
+     "items": [
+      {
+       "text": "Costs: extra states",
+       "tone": "red",
+       "size": 36,
+       "cue": "costs you",
+       "sfx": "bell"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Next:",
+    "rollback"
+   ],
+   "titleSize": 110,
+   "blocks": [
+    {
+     "type": "rows",
+     "items": [
+      {
+       "text": "Optimistic like",
+       "cue": "optimistic",
+       "dt": 0
+      },
+      {
+       "text": "Retweet",
+       "cue": "retweets",
+       "dt": 0
+      },
+      {
+       "text": "Rollback",
+       "cue": "rollback",
+       "dt": 0
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "text": "Comment MSD",
+     "icon": "bubble",
+     "cue": "Comment MSD",
+     "sfx": "sparkle"
+    },
+    {
+     "type": "pills",
+     "h": 56,
+     "items": [
+      {
+       "text": "Day 54: tomorrow",
+       "tone": "white",
+       "size": 30,
+       "cue": "cheatsheet"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "flow": {
+  "title": "The outbox path",
+  "tag": "#53 TWITTER",
+  "boxes": [
+   {
+    "id": "ui",
+    "x": 80,
+    "y": 300,
+    "w": 340,
+    "h": 170,
+    "title": "Composer",
+    "titleSize": 44,
+    "sub": "saves drafts"
+   },
+   {
+    "id": "box",
+    "x": 560,
+    "y": 300,
+    "w": 340,
+    "h": 170,
+    "title": "Outbox",
+    "titleSize": 44,
+    "sub": "in local DB",
+    "tone": "blue",
+    "chip": {
+     "text": "client id",
+     "at": 3.0
+    }
+   },
+   {
+    "id": "srv",
+    "x": 1040,
+    "y": 300,
+    "w": 320,
+    "h": 170,
+    "title": "Server",
+    "titleSize": 44,
+    "sub": "drops duplicates"
+   },
+   {
+    "id": "back",
+    "x": 560,
+    "y": 640,
+    "w": 340,
+    "h": 170,
+    "title": "Drafts",
+    "titleSize": 44,
+    "sub": "fix and resend",
+    "dashed": true
+   }
+  ],
+  "arrows": [
+   {
+    "from": "ui",
+    "fromSide": "r",
+    "to": "box",
+    "toSide": "l",
+    "at": 1.6,
+    "label": {
+     "text": "tap",
+     "x": 440,
+     "y": 340,
+     "w": 100
+    }
+   },
+   {
+    "from": "box",
+    "fromSide": "r",
+    "to": "srv",
+    "toSide": "l",
+    "at": 5.0,
+    "tone": "green",
+    "label": {
+     "text": "send",
+     "x": 920,
+     "y": 340,
+     "w": 100
+    }
+   },
+   {
+    "pts": [
+     [
+      730,
+      475
+     ],
+     [
+      730,
+      635
+     ]
+    ],
+    "dir": "d",
+    "at": 8.6,
+    "dur": 0.9,
+    "tone": "red",
+    "dashed": true,
+    "label": {
+     "text": "rejected",
+     "x": 745,
+     "y": 540,
+     "w": 200
+    }
+   }
+  ],
+  "chips": [
+   {
+    "text": "retry with backoff",
+    "x": 940,
+    "y": 520,
+    "w": 360,
+    "tone": "amber",
+    "at": 6.0
+   },
+   {
+    "text": "nothing lost",
+    "x": 100,
+    "y": 520,
+    "w": 300,
+    "tone": "green",
+    "at": 3.8
+   }
+  ],
+  "steps": [
+   {
+    "text": "Save the draft",
+    "at": 0.8
+   },
+   {
+    "text": "Move to outbox",
+    "at": 2.8
+   },
+   {
+    "text": "Drain in order",
+    "at": 5.0
+   },
+   {
+    "text": "Split the failures",
+    "at": 8.6
+   }
+  ]
+ },
+ "cover": {
+  "lines": [
+   "Tweet",
+   "with no",
+   "signal?"
+  ],
+  "card": {
+   "type": "panel",
+   "label": "OUTBOX",
+   "tag": {
+    "text": "SENDING",
+    "tone": "red"
+   },
+   "items": [
+    {
+     "type": "grid",
+     "cols": 4,
+     "rows": 1,
+     "tileH": 96,
+     "at0": 0,
+     "step": 0
+    },
+    {
+     "type": "meter",
+     "from": 0,
+     "to": 0.01
+    }
+   ]
+  }
+ },
+ "social": {
+  "insta_cta": "Comment MSD for the free cheatsheet.",
+  "linkedin_cta": "When the server rejects a queued tweet hours later, would you return it to drafts, or keep it in the timeline with a retry button?",
+  "hashtags_insta": "#mobilesystemdesign #systemdesign #androiddev #iosdev #mobiledev #techinterview #offlinefirst #outboxpattern #workmanager #twitter",
+  "hashtags_linkedin": "#MobileSystemDesign #SystemDesign #AndroidDev #iOSDev #SoftwareEngineering #TechInterviews #OfflineFirst #OutboxPattern #DistributedSystems"
+ }
+}
