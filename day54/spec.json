@@ -1,0 +1,564 @@
+{
+ "day": 54,
+ "topic": "Optimistic like and retweet with rollback",
+ "tag": "TWITTER",
+ "series": "Design Twitter, offline-first",
+ "part": 14,
+ "total": 25,
+ "style": "Calm, clear, confident, like a senior engineer explaining to a colleague. Steady pace.",
+ "captionFixes": {
+  "M S D": "MSD"
+ },
+ "script": {
+  "hook": "Design like and retweet buttons that feel instant on a bad network?",
+  "question": "Why not wait for the server?",
+  "trap": "The trap: flip the heart, send a request, and flip it back on error. Fast taps scramble the count.",
+  "steps": [
+   "Save intent, not a flip. Write liked or not liked to the local database, marked pending.",
+   "Draw from that row. Show the server count plus your pending change, so every screen agrees.",
+   "Send only the latest state. Rapid taps collapse into one call that is safe to repeat.",
+   "Roll back with care. Retry network errors. If the server rejects it, drop only your pending change."
+  ],
+  "takeaway": "Optimism buys you instant taps, and costs you screens that can be briefly wrong.",
+  "teaser": "Tomorrow: client made ids versus server ids.",
+  "cta": "Comment MSD for the free cheatsheet."
+ },
+ "nodes": [
+  {
+   "title": [
+    "Instant",
+    "like?"
+   ],
+   "titleSize": 96,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "TWEET",
+     "items": [
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "ok",
+         "text": "heart tapped",
+         "tone": "green",
+         "cue": "buttons"
+        },
+        {
+         "icon": "x",
+         "text": "slow network",
+         "tone": "red",
+         "cue": "bad network"
+        }
+       ]
+      }
+     ],
+     "tag": {
+      "text": "BAD NETWORK",
+      "tone": "red",
+      "cue": "bad network",
+      "sfx": "bell"
+     }
+    },
+    {
+     "type": "pills",
+     "items": [
+      {
+       "text": "Wait for server?",
+       "tone": "blue",
+       "size": 38,
+       "cue": "Why not"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "The trap:",
+    "just flip"
+   ],
+   "titleSize": 96,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "FLIP AND HOPE",
+     "items": [
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "ok",
+         "text": "flip the heart",
+         "tone": "blue",
+         "cue": "flip the heart"
+        },
+        {
+         "icon": "clock",
+         "text": "send request",
+         "tone": "amber",
+         "cue": "send a request"
+        },
+        {
+         "icon": "x",
+         "text": "count scrambled",
+         "tone": "red",
+         "cue": "scramble"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "items": [
+      {
+       "text": "4 steps",
+       "tone": "blue",
+       "size": 42,
+       "cue": "four steps"
+      }
+     ],
+     "width": 0.55
+    }
+   ]
+  },
+  {
+   "title": [
+    "Save the",
+    "intent"
+   ],
+   "titleSize": 104,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "LOCAL DB",
+     "items": [
+      {
+       "type": "tokens",
+       "items": [
+        {
+         "text": "liked",
+         "cue": "liked or"
+        },
+        {
+         "text": "not liked",
+         "cue": "not liked"
+        }
+       ]
+      },
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "clock",
+         "text": "marked pending",
+         "tone": "amber",
+         "cue": "marked pending"
+        },
+        {
+         "icon": "ok",
+         "text": "survives restart",
+         "tone": "green",
+         "cue": "local database"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Draw from",
+    "one row"
+   ],
+   "titleSize": 104,
+   "blocks": [
+    {
+     "type": "tiers",
+     "between": "plus",
+     "items": [
+      {
+       "name": "SERVER COUNT",
+       "main": "last synced",
+       "cue": "server count",
+       "tag": {
+        "text": "truth",
+        "tone": "blue",
+        "cue": "server count"
+       }
+      },
+      {
+       "name": "PENDING",
+       "main": "your change",
+       "dashed": true,
+       "cue": "pending change",
+       "tag": {
+        "text": "local",
+        "tone": "amber",
+        "cue": "pending change"
+       }
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "items": [
+      {
+       "text": "Every screen agrees",
+       "tone": "green",
+       "size": 36,
+       "cue": "every screen"
+      }
+     ],
+     "sfx": "ding"
+    }
+   ]
+  },
+  {
+   "title": [
+    "Send the",
+    "latest"
+   ],
+   "titleSize": 104,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "RAPID TAPS",
+     "items": [
+      {
+       "type": "tokens",
+       "items": [
+        {
+         "text": "on",
+         "cue": "latest state"
+        },
+        {
+         "text": "off",
+         "cue": "Rapid"
+        },
+        {
+         "text": "on",
+         "cue": "taps collapse"
+        }
+       ]
+      },
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "ok",
+         "text": "one call",
+         "tone": "green",
+         "cue": "one call"
+        },
+        {
+         "icon": "ok",
+         "text": "safe to repeat",
+         "tone": "green",
+         "cue": "safe to repeat"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Roll back",
+    "with care"
+   ],
+   "titleSize": 104,
+   "blocks": [
+    {
+     "type": "tiers",
+     "between": "or",
+     "items": [
+      {
+       "name": "NETWORK ERROR",
+       "main": "keep, retry",
+       "cue": "Retry network",
+       "tag": {
+        "text": "pending",
+        "tone": "amber",
+        "cue": "network errors"
+       }
+      },
+      {
+       "name": "REJECTED",
+       "main": "drop pending",
+       "cue": "server rejects",
+       "tag": {
+        "text": "revert",
+        "tone": "red",
+        "cue": "drop only",
+        "sfx": "bell"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Instant.",
+    "Not free."
+   ],
+   "titleSize": 100,
+   "blocks": [
+    {
+     "type": "pills",
+     "items": [
+      {
+       "text": "Buys: instant taps",
+       "tone": "green",
+       "size": 36,
+       "cue": "buys you"
+      }
+     ],
+     "h": 120,
+     "sfx": "ding"
+    },
+    {
+     "type": "pills",
+     "items": [
+      {
+       "text": "Costs: brief lies",
+       "tone": "red",
+       "size": 36,
+       "cue": "costs you"
+      }
+     ],
+     "h": 120,
+     "sfx": "bell"
+    }
+   ]
+  },
+  {
+   "title": [
+    "Next:",
+    "ids"
+   ],
+   "titleSize": 110,
+   "blocks": [
+    {
+     "type": "rows",
+     "items": [
+      {
+       "text": "Client made ids",
+       "cue": "client made",
+       "dt": 0
+      },
+      {
+       "text": "Server ids",
+       "cue": "server ids",
+       "dt": 0
+      },
+      {
+       "text": "Safe writes",
+       "cue": "server ids",
+       "dt": 0.4
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "text": "Comment MSD",
+     "icon": "bubble",
+     "cue": "Comment MSD",
+     "sfx": "sparkle"
+    },
+    {
+     "type": "pills",
+     "items": [
+      {
+       "text": "Day 55: tomorrow",
+       "tone": "white",
+       "size": 30,
+       "cue": "cheatsheet"
+      }
+     ],
+     "h": 56
+    }
+   ]
+  }
+ ],
+ "flow": {
+  "title": "The optimistic like",
+  "tag": "#54 TWITTER",
+  "boxes": [
+   {
+    "id": "ui",
+    "x": 80,
+    "y": 300,
+    "w": 340,
+    "h": 170,
+    "title": "Heart",
+    "titleSize": 44,
+    "sub": "reads local row"
+   },
+   {
+    "id": "db",
+    "x": 560,
+    "y": 300,
+    "w": 340,
+    "h": 170,
+    "title": "Local DB",
+    "titleSize": 44,
+    "sub": "pending intent",
+    "tone": "blue",
+    "chip": {
+     "text": "pending",
+     "at": 3.0
+    }
+   },
+   {
+    "id": "srv",
+    "x": 1040,
+    "y": 300,
+    "w": 320,
+    "h": 170,
+    "title": "Server",
+    "titleSize": 44,
+    "sub": "safe to repeat"
+   },
+   {
+    "id": "back",
+    "x": 560,
+    "y": 640,
+    "w": 340,
+    "h": 170,
+    "title": "Revert",
+    "titleSize": 44,
+    "sub": "drop pending only",
+    "dashed": true
+   }
+  ],
+  "arrows": [
+   {
+    "from": "ui",
+    "fromSide": "r",
+    "to": "db",
+    "toSide": "l",
+    "at": 1.6,
+    "label": {
+     "text": "tap",
+     "x": 440,
+     "y": 340,
+     "w": 100
+    }
+   },
+   {
+    "from": "db",
+    "fromSide": "r",
+    "to": "srv",
+    "toSide": "l",
+    "at": 5.0,
+    "tone": "green",
+    "label": {
+     "text": "sync",
+     "x": 920,
+     "y": 340,
+     "w": 100
+    }
+   },
+   {
+    "pts": [
+     [
+      730,
+      475
+     ],
+     [
+      730,
+      635
+     ]
+    ],
+    "dir": "d",
+    "at": 8.6,
+    "dur": 0.9,
+    "tone": "red",
+    "dashed": true,
+    "label": {
+     "text": "rejected",
+     "x": 745,
+     "y": 540,
+     "w": 200
+    }
+   }
+  ],
+  "chips": [
+   {
+    "text": "latest state wins",
+    "x": 940,
+    "y": 520,
+    "w": 360,
+    "tone": "amber",
+    "at": 6.0
+   },
+   {
+    "text": "instant redraw",
+    "x": 100,
+    "y": 520,
+    "w": 300,
+    "tone": "green",
+    "at": 3.8
+   }
+  ],
+  "steps": [
+   {
+    "text": "Save the intent",
+    "at": 0.8
+   },
+   {
+    "text": "Draw from one row",
+    "at": 2.8
+   },
+   {
+    "text": "Send the latest",
+    "at": 5.0
+   },
+   {
+    "text": "Roll back with care",
+    "at": 8.6
+   }
+  ]
+ },
+ "cover": {
+  "lines": [
+   "Instant",
+   "likes, bad",
+   "network?"
+  ],
+  "card": {
+   "type": "panel",
+   "label": "LIKE",
+   "items": [
+    {
+     "type": "grid",
+     "cols": 4,
+     "rows": 1,
+     "tileH": 96,
+     "at0": 0,
+     "step": 0
+    },
+    {
+     "type": "meter",
+     "from": 0,
+     "to": 0.01
+    }
+   ],
+   "tag": {
+    "text": "PENDING",
+    "tone": "red"
+   }
+  }
+ },
+ "social": {
+  "insta_cta": "Comment MSD for the free cheatsheet.",
+  "linkedin_cta": "If the server rejects a like, would you revert it silently or tell the user, and does your answer change for a retweet?",
+  "hashtags_insta": "#mobilesystemdesign #systemdesign #androiddev #iosdev #mobiledev #techinterview #optimisticui #offlinefirst #idempotency #twitter",
+  "hashtags_linkedin": "#MobileSystemDesign #SystemDesign #AndroidDev #iOSDev #SoftwareEngineering #TechInterviews #OptimisticUI #OfflineFirst #Idempotency"
+ }
+}
