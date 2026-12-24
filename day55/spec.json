@@ -1,0 +1,577 @@
+{
+ "day": 55,
+ "topic": "Client-generated ids vs server ids for idempotent writes",
+ "tag": "TWITTER",
+ "series": "Design Twitter, offline-first",
+ "part": 15,
+ "total": 25,
+ "style": "Calm, clear, confident, like a senior engineer explaining to a colleague. Steady pace.",
+ "captionFixes": {
+  "M S D": "MSD"
+ },
+ "script": {
+  "hook": "Design a post button that survives a retry without tweeting twice?",
+  "question": "Why not let the server pick the ID?",
+  "trap": "The trap: wait for a server ID. The reply gets lost, you retry, and the tweet posts twice.",
+  "steps": [
+   "Create a client ID on the phone. Save it with the draft before the first request.",
+   "Reuse it on every retry. The server keeps it unique and returns the first result.",
+   "Keep server IDs for order. Let the server assign the public ID that sorts the feed.",
+   "Map one to the other. Store both, and keep your client ID as the stable row key."
+  ],
+  "takeaway": "Client IDs buy you safe retries, and cost you extra checks on the server.",
+  "teaser": "Tomorrow: reply threads offline.",
+  "cta": "Comment MSD for the free cheatsheet."
+ },
+ "nodes": [
+  {
+   "title": [
+    "Posted",
+    "twice?"
+   ],
+   "titleSize": 96,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "COMPOSE",
+     "items": [
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "ok",
+         "text": "tap post",
+         "tone": "green",
+         "cue": "post button"
+        },
+        {
+         "icon": "x",
+         "text": "retry, two tweets",
+         "tone": "red",
+         "cue": "tweeting twice"
+        }
+       ]
+      }
+     ],
+     "tag": {
+      "text": "DUPLICATE",
+      "tone": "red",
+      "cue": "tweeting twice",
+      "sfx": "bell"
+     }
+    },
+    {
+     "type": "pills",
+     "items": [
+      {
+       "text": "Who picks the ID?",
+       "tone": "blue",
+       "size": 38,
+       "cue": "Why not"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "The trap:",
+    "just wait"
+   ],
+   "titleSize": 96,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "SERVER ID ONLY",
+     "items": [
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "clock",
+         "text": "wait for ID",
+         "tone": "amber",
+         "cue": "server ID"
+        },
+        {
+         "icon": "x",
+         "text": "reply lost",
+         "tone": "red",
+         "cue": "reply gets lost"
+        },
+        {
+         "icon": "x",
+         "text": "posted twice",
+         "tone": "red",
+         "cue": "posts twice",
+         "sfx": "bell"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "items": [
+      {
+       "text": "4 steps",
+       "tone": "blue",
+       "size": 42,
+       "cue": "Four steps"
+      }
+     ],
+     "width": 0.55
+    }
+   ]
+  },
+  {
+   "title": [
+    "Make it on",
+    "the phone"
+   ],
+   "titleSize": 104,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "DRAFT",
+     "items": [
+      {
+       "type": "code",
+       "parts": [
+        [
+         "clientId: ",
+         ""
+        ],
+        [
+         "7f3a-91c2",
+         "hl"
+        ]
+       ],
+       "cue": "client ID"
+      },
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "ok",
+         "text": "saved with draft",
+         "tone": "green",
+         "cue": "Save it"
+        },
+        {
+         "icon": "clock",
+         "text": "before any request",
+         "tone": "amber",
+         "cue": "first request"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Reuse on",
+    "retry"
+   ],
+   "titleSize": 104,
+   "blocks": [
+    {
+     "type": "tiers",
+     "between": "same ID",
+     "items": [
+      {
+       "name": "FIRST TRY",
+       "main": "create tweet",
+       "cue": "every retry",
+       "tag": {
+        "text": "stored",
+        "tone": "blue",
+        "cue": "every retry"
+       }
+      },
+      {
+       "name": "RETRY",
+       "main": "first result",
+       "dashed": true,
+       "cue": "returns the first",
+       "tag": {
+        "text": "no copy",
+        "tone": "green",
+        "cue": "returns the first",
+        "sfx": "ding"
+       }
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "items": [
+      {
+       "text": "unique on server",
+       "tone": "green",
+       "size": 36,
+       "cue": "keeps it unique"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Server IDs",
+    "for order"
+   ],
+   "titleSize": 104,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "PUBLIC ID",
+     "items": [
+      {
+       "type": "tokens",
+       "items": [
+        {
+         "text": "1001",
+         "cue": "server IDs"
+        },
+        {
+         "text": "1002",
+         "cue": "assign"
+        },
+        {
+         "text": "1003",
+         "cue": "public ID"
+        }
+       ]
+      },
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "ok",
+         "text": "trusted order",
+         "tone": "green",
+         "cue": "sorts the feed"
+        },
+        {
+         "icon": "x",
+         "text": "not device clocks",
+         "tone": "red",
+         "cue": "sorts the feed",
+         "dt": 0.5
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Map one",
+    "to the other"
+   ],
+   "titleSize": 96,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "TWEET ROW",
+     "items": [
+      {
+       "type": "cells",
+       "items": [
+        {
+         "text": "client ID",
+         "cue": "Map one"
+        },
+        {
+         "text": "server ID",
+         "cue": "Store both"
+        }
+       ]
+      },
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "ok",
+         "text": "row key stays",
+         "tone": "green",
+         "cue": "stable row key",
+         "sfx": "ding"
+        },
+        {
+         "icon": "ok",
+         "text": "no list flicker",
+         "tone": "green",
+         "cue": "stable row key",
+         "dt": 0.6
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Safe retry.",
+    "Not free."
+   ],
+   "titleSize": 100,
+   "blocks": [
+    {
+     "type": "pills",
+     "items": [
+      {
+       "text": "Buys: safe retries",
+       "tone": "green",
+       "size": 36,
+       "cue": "buy you"
+      }
+     ],
+     "h": 120,
+     "sfx": "ding"
+    },
+    {
+     "type": "pills",
+     "items": [
+      {
+       "text": "Costs: more checks",
+       "tone": "red",
+       "size": 36,
+       "cue": "cost you"
+      }
+     ],
+     "h": 120,
+     "sfx": "bell"
+    }
+   ]
+  },
+  {
+   "title": [
+    "Next:",
+    "replies"
+   ],
+   "titleSize": 110,
+   "blocks": [
+    {
+     "type": "rows",
+     "items": [
+      {
+       "text": "Reply threads",
+       "cue": "reply threads",
+       "dt": 0
+      },
+      {
+       "text": "Conversation view",
+       "cue": "reply threads",
+       "dt": 0.4
+      },
+      {
+       "text": "Offline reads",
+       "cue": "offline"
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "text": "Comment MSD",
+     "icon": "bubble",
+     "cue": "Comment MSD",
+     "sfx": "sparkle"
+    },
+    {
+     "type": "pills",
+     "items": [
+      {
+       "text": "Day 56: tomorrow",
+       "tone": "white",
+       "size": 30,
+       "cue": "cheatsheet"
+      }
+     ],
+     "h": 56
+    }
+   ]
+  }
+ ],
+ "flow": {
+  "title": "One tweet, one ID",
+  "tag": "#55 TWITTER",
+  "boxes": [
+   {
+    "id": "ph",
+    "x": 80,
+    "y": 300,
+    "w": 340,
+    "h": 170,
+    "title": "Phone",
+    "titleSize": 44,
+    "sub": "makes client ID"
+   },
+   {
+    "id": "db",
+    "x": 560,
+    "y": 300,
+    "w": 340,
+    "h": 170,
+    "title": "Outbox",
+    "titleSize": 44,
+    "sub": "ID saved",
+    "tone": "blue",
+    "chip": {
+     "text": "pending",
+     "at": 2.6
+    }
+   },
+   {
+    "id": "srv",
+    "x": 1040,
+    "y": 300,
+    "w": 320,
+    "h": 170,
+    "title": "Server",
+    "titleSize": 44,
+    "sub": "unique ID rule"
+   },
+   {
+    "id": "back",
+    "x": 1040,
+    "y": 640,
+    "w": 320,
+    "h": 170,
+    "title": "First result",
+    "titleSize": 38,
+    "sub": "no second tweet",
+    "dashed": true
+   }
+  ],
+  "arrows": [
+   {
+    "from": "ph",
+    "fromSide": "r",
+    "to": "db",
+    "toSide": "l",
+    "at": 1.4,
+    "label": {
+     "text": "save",
+     "x": 440,
+     "y": 340,
+     "w": 100
+    }
+   },
+   {
+    "from": "db",
+    "fromSide": "r",
+    "to": "srv",
+    "toSide": "l",
+    "at": 4.0,
+    "tone": "green",
+    "label": {
+     "text": "send",
+     "x": 920,
+     "y": 340,
+     "w": 100
+    }
+   },
+   {
+    "pts": [
+     [
+      1200,
+      475
+     ],
+     [
+      1200,
+      635
+     ]
+    ],
+    "dir": "d",
+    "at": 6.6,
+    "dur": 0.9,
+    "tone": "red",
+    "dashed": true,
+    "label": {
+     "text": "retry",
+     "x": 1215,
+     "y": 540,
+     "w": 140
+    }
+   }
+  ],
+  "chips": [
+   {
+    "text": "reply lost",
+    "x": 790,
+    "y": 520,
+    "w": 260,
+    "tone": "redsoft",
+    "at": 5.6
+   },
+   {
+    "text": "same client ID",
+    "x": 100,
+    "y": 520,
+    "w": 300,
+    "tone": "green",
+    "at": 3.0
+   }
+  ],
+  "steps": [
+   {
+    "text": "Create a client ID",
+    "at": 0.8
+   },
+   {
+    "text": "Reuse it on retry",
+    "at": 4.0
+   },
+   {
+    "text": "Server IDs order",
+    "at": 7.6
+   },
+   {
+    "text": "Map both IDs",
+    "at": 9.0
+   }
+  ]
+ },
+ "cover": {
+  "lines": [
+   "Retry, but",
+   "tweet only",
+   "once?"
+  ],
+  "card": {
+   "type": "panel",
+   "label": "POST",
+   "items": [
+    {
+     "type": "grid",
+     "cols": 4,
+     "rows": 1,
+     "tileH": 96,
+     "at0": 0,
+     "step": 0
+    },
+    {
+     "type": "meter",
+     "from": 0,
+     "to": 0.01
+    }
+   ],
+   "tag": {
+    "text": "DUPLICATE",
+    "tone": "red"
+   }
+  }
+ },
+ "social": {
+  "insta_cta": "Comment MSD for the free cheatsheet.",
+  "linkedin_cta": "Would you let the phone choose a new tweet's ID, or keep that on the server, and what would make you switch sides?",
+  "hashtags_insta": "#mobilesystemdesign #systemdesign #androiddev #iosdev #mobiledev #techinterview #idempotency #offlinefirst #apidesign #twitter",
+  "hashtags_linkedin": "#MobileSystemDesign #SystemDesign #AndroidDev #iOSDev #SoftwareEngineering #TechInterviews #Idempotency #OfflineFirst #APIDesign"
+ }
+}
