@@ -1,0 +1,544 @@
+{
+ "day": 57,
+ "topic": "Delete and edit tweets: tombstones and conflicts",
+ "tag": "TWITTER",
+ "series": "Design Twitter, offline-first",
+ "part": 17,
+ "total": 25,
+ "style": "Calm, clear, confident, like a senior engineer explaining to a colleague. Steady pace.",
+ "captionFixes": {
+  "M S D": "MSD"
+ },
+ "script": {
+  "hook": "Design tweet delete and edit that stay correct on offline phones.",
+  "question": "Why not just remove the row?",
+  "trap": "The trap: delete it from the local database. A late sync brings it back, because nothing remembers it died.",
+  "steps": [
+   "Keep a tombstone. Mark the row deleted, hide it, and sync that marker to every device.",
+   "Give every tweet a version number. Apply an incoming change only if it is newer.",
+   "Send each edit with its base version. If the server has moved on, it rejects the write.",
+   "On conflict, delete wins. For two edits, keep the server copy and save yours as a draft."
+  ],
+  "takeaway": "Tombstones buy you deletes that stick, and cost you storage until you purge them.",
+  "teaser": "Tomorrow: follow and unfollow.",
+  "cta": "Comment MSD for the free cheatsheet."
+ },
+ "nodes": [
+  {
+   "title": [
+    "Deleted.",
+    "Still there?"
+   ],
+   "titleSize": 96,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "PHONE B",
+     "items": [
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "ok",
+         "text": "old tweet",
+         "tone": "green",
+         "cue": "tweet delete"
+        },
+        {
+         "icon": "x",
+         "text": "deleted on phone A",
+         "tone": "red",
+         "cue": "offline phones"
+        }
+       ]
+      }
+     ],
+     "tag": {
+      "text": "OFFLINE",
+      "tone": "red",
+      "cue": "offline phones",
+      "sfx": "bell"
+     }
+    },
+    {
+     "type": "pills",
+     "items": [
+      {
+       "text": "Just remove the row?",
+       "tone": "blue",
+       "size": 38,
+       "cue": "Why not"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "The trap:",
+    "hard delete"
+   ],
+   "titleSize": 96,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "LOCAL DB",
+     "items": [
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "x",
+         "text": "row removed",
+         "tone": "red",
+         "cue": "delete it"
+        },
+        {
+         "icon": "clock",
+         "text": "late sync",
+         "tone": "amber",
+         "cue": "late sync"
+        },
+        {
+         "icon": "x",
+         "text": "tweet is back",
+         "tone": "red",
+         "cue": "brings it back",
+         "sfx": "bell"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "items": [
+      {
+       "text": "4 steps",
+       "tone": "blue",
+       "size": 42,
+       "cue": "Four steps"
+      }
+     ],
+     "width": 0.55
+    }
+   ]
+  },
+  {
+   "title": [
+    "Keep a",
+    "tombstone"
+   ],
+   "titleSize": 104,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "TWEETS TABLE",
+     "items": [
+      {
+       "type": "code",
+       "parts": [
+        [
+         "id: ",
+         ""
+        ],
+        [
+         "t41",
+         "hl"
+        ]
+       ],
+       "cue": "tombstone"
+      },
+      {
+       "type": "code",
+       "parts": [
+        [
+         "deleted: ",
+         ""
+        ],
+        [
+         "true",
+         "bad"
+        ]
+       ],
+       "cue": "Mark the row"
+      },
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "ok",
+         "text": "hidden, then synced",
+         "tone": "green",
+         "cue": "sync that marker"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Version",
+    "every tweet"
+   ],
+   "titleSize": 96,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "APPLY IF NEWER",
+     "items": [
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "ok",
+         "text": "have v3, got v4",
+         "tone": "green",
+         "cue": "version number",
+         "sfx": "ding"
+        },
+        {
+         "icon": "x",
+         "text": "have v4, got v3",
+         "tone": "red",
+         "cue": "only if"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Send the",
+    "base version"
+   ],
+   "titleSize": 96,
+   "blocks": [
+    {
+     "type": "tiers",
+     "between": "check",
+     "items": [
+      {
+       "name": "PHONE",
+       "main": "edit on v3",
+       "cue": "base version",
+       "tag": {
+        "text": "queued",
+        "tone": "amber",
+        "cue": "base version"
+       }
+      },
+      {
+       "name": "SERVER",
+       "main": "already v4",
+       "cue": "moved on",
+       "tag": {
+        "text": "rejected",
+        "tone": "red",
+        "cue": "rejects",
+        "sfx": "bell"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Resolve the",
+    "conflict"
+   ],
+   "titleSize": 96,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "CONFLICT",
+     "items": [
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "x",
+         "text": "delete beats edit",
+         "tone": "red",
+         "cue": "delete wins"
+        },
+        {
+         "icon": "ok",
+         "text": "server copy stays",
+         "tone": "green",
+         "cue": "server copy"
+        },
+        {
+         "icon": "clock",
+         "text": "yours: a draft",
+         "tone": "amber",
+         "cue": "as a draft"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Tombstones.",
+    "Not free."
+   ],
+   "titleSize": 96,
+   "blocks": [
+    {
+     "type": "pills",
+     "items": [
+      {
+       "text": "Buys: deletes stick",
+       "tone": "green",
+       "size": 36,
+       "cue": "buy you"
+      }
+     ],
+     "h": 120,
+     "sfx": "ding"
+    },
+    {
+     "type": "pills",
+     "items": [
+      {
+       "text": "Costs: storage",
+       "tone": "red",
+       "size": 36,
+       "cue": "cost you"
+      }
+     ],
+     "h": 120,
+     "sfx": "bell"
+    }
+   ]
+  },
+  {
+   "title": [
+    "Next:",
+    "follows"
+   ],
+   "titleSize": 110,
+   "blocks": [
+    {
+     "type": "rows",
+     "items": [
+      {
+       "text": "Follow",
+       "cue": "follow and"
+      },
+      {
+       "text": "Unfollow",
+       "cue": "unfollow"
+      },
+      {
+       "text": "Eventual consistency",
+       "cue": "unfollow",
+       "dt": 0.4
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "text": "Comment MSD",
+     "icon": "bubble",
+     "cue": "Comment MSD",
+     "sfx": "sparkle"
+    },
+    {
+     "type": "pills",
+     "items": [
+      {
+       "text": "Day 58: tomorrow",
+       "tone": "white",
+       "size": 30,
+       "cue": "cheatsheet"
+      }
+     ],
+     "h": 56
+    }
+   ]
+  }
+ ],
+ "flow": {
+  "title": "A delete that sticks",
+  "tag": "#57 TWITTER",
+  "boxes": [
+   {
+    "id": "a",
+    "x": 80,
+    "y": 300,
+    "w": 340,
+    "h": 170,
+    "title": "Phone A",
+    "titleSize": 44,
+    "sub": "deletes tweet"
+   },
+   {
+    "id": "srv",
+    "x": 560,
+    "y": 300,
+    "w": 340,
+    "h": 170,
+    "title": "Server",
+    "titleSize": 44,
+    "sub": "tombstone, v4",
+    "tone": "blue"
+   },
+   {
+    "id": "b",
+    "x": 1040,
+    "y": 300,
+    "w": 320,
+    "h": 170,
+    "title": "Phone B",
+    "titleSize": 44,
+    "sub": "hides tweet"
+   },
+   {
+    "id": "c",
+    "x": 560,
+    "y": 640,
+    "w": 340,
+    "h": 170,
+    "title": "Stale edit",
+    "titleSize": 38,
+    "sub": "based on v3",
+    "dashed": true
+   }
+  ],
+  "arrows": [
+   {
+    "from": "a",
+    "fromSide": "r",
+    "to": "srv",
+    "toSide": "l",
+    "at": 1.4,
+    "label": {
+     "text": "delete",
+     "x": 440,
+     "y": 340,
+     "w": 100
+    }
+   },
+   {
+    "from": "srv",
+    "fromSide": "r",
+    "to": "b",
+    "toSide": "l",
+    "at": 4.0,
+    "tone": "green",
+    "label": {
+     "text": "sync",
+     "x": 920,
+     "y": 340,
+     "w": 100
+    }
+   },
+   {
+    "pts": [
+     [
+      730,
+      635
+     ],
+     [
+      730,
+      475
+     ]
+    ],
+    "dir": "u",
+    "at": 6.6,
+    "dur": 0.9,
+    "tone": "red",
+    "dashed": true,
+    "label": {
+     "text": "v3",
+     "x": 745,
+     "y": 540,
+     "w": 100
+    }
+   }
+  ],
+  "chips": [
+   {
+    "text": "edit rejected",
+    "x": 940,
+    "y": 700,
+    "w": 300,
+    "tone": "redsoft",
+    "at": 7.4
+   },
+   {
+    "text": "saved as draft",
+    "x": 940,
+    "y": 790,
+    "w": 300,
+    "tone": "amber",
+    "at": 9.0
+   }
+  ],
+  "steps": [
+   {
+    "text": "Write a tombstone",
+    "at": 0.8
+   },
+   {
+    "text": "Apply newer only",
+    "at": 4.0
+   },
+   {
+    "text": "Check base version",
+    "at": 6.6
+   },
+   {
+    "text": "Delete wins",
+    "at": 9.0
+   }
+  ]
+ },
+ "cover": {
+  "lines": [
+   "Deleted,",
+   "but it",
+   "came back?"
+  ],
+  "card": {
+   "type": "panel",
+   "label": "TIMELINE",
+   "items": [
+    {
+     "type": "rows",
+     "items": [
+      {
+       "icon": "ok",
+       "text": "deleted",
+       "tone": "green"
+      },
+      {
+       "icon": "x",
+       "text": "back again",
+       "tone": "red"
+      }
+     ]
+    }
+   ],
+   "tag": {
+    "text": "SYNC",
+    "tone": "red"
+   }
+  }
+ },
+ "social": {
+  "insta_cta": "Comment MSD for the free cheatsheet.",
+  "linkedin_cta": "If you had an edit queued offline and another device deleted that tweet, would you drop the edit silently or surface it, and why?",
+  "hashtags_insta": "#mobilesystemdesign #systemdesign #androiddev #iosdev #mobiledev #techinterview #offlinefirst #datasync #conflictresolution #twitter",
+  "hashtags_linkedin": "#MobileSystemDesign #SystemDesign #AndroidDev #iOSDev #SoftwareEngineering #TechInterviews #OfflineFirst #DataSync #ConflictResolution"
+ }
+}
