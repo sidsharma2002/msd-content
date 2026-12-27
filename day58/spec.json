@@ -1,0 +1,565 @@
+{
+ "day": 58,
+ "topic": "Follow and unfollow: eventual consistency of the graph",
+ "tag": "TWITTER",
+ "series": "Design Twitter, offline-first",
+ "part": 18,
+ "total": 25,
+ "style": "Calm, clear, confident, like a senior engineer explaining to a colleague. Steady pace.",
+ "captionFixes": {
+  "M S D": "MSD"
+ },
+ "script": {
+  "hook": "Design follow and unfollow that feel instant while servers catch up.",
+  "question": "Why not just wait for the server?",
+  "trap": "The trap: flip the button and trust the next fetch. A stale replica answers, and your follow disappears.",
+  "steps": [
+   "Save the intent locally. Flip the button at once, and queue the change in an outbox.",
+   "Send the wanted state, not a toggle. Follow, or not follow, so retries are harmless.",
+   "Keep your change on top of server reads, until a read carries its version.",
+   "Let counts lag. Hide unfollowed authors now, and backfill new follows quietly."
+  ],
+  "takeaway": "Eventual consistency buys you an instant button, and costs you counts that lag.",
+  "teaser": "Tomorrow: media uploads in tweets.",
+  "cta": "Comment MSD for the free cheatsheet."
+ },
+ "nodes": [
+  {
+   "title": [
+    "Followed.",
+    "Then gone?"
+   ],
+   "titleSize": 96,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "PROFILE",
+     "items": [
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "ok",
+         "text": "Following",
+         "tone": "green",
+         "cue": "feel instant"
+        },
+        {
+         "icon": "x",
+         "text": "Follow again?",
+         "tone": "red",
+         "cue": "catch up"
+        }
+       ]
+      }
+     ],
+     "tag": {
+      "text": "SERVER LAG",
+      "tone": "red",
+      "cue": "catch up",
+      "sfx": "bell"
+     }
+    },
+    {
+     "type": "pills",
+     "items": [
+      {
+       "text": "Just wait for it?",
+       "tone": "blue",
+       "size": 38,
+       "cue": "Why not"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "The trap:",
+    "trust reads"
+   ],
+   "titleSize": 96,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "STALE READ",
+     "items": [
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "ok",
+         "text": "you tap Follow",
+         "tone": "green",
+         "cue": "flip the button"
+        },
+        {
+         "icon": "clock",
+         "text": "replica is behind",
+         "tone": "amber",
+         "cue": "stale replica"
+        },
+        {
+         "icon": "x",
+         "text": "follow vanishes",
+         "tone": "red",
+         "cue": "disappears",
+         "sfx": "bell"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "items": [
+      {
+       "text": "4 steps",
+       "tone": "blue",
+       "size": 42,
+       "cue": "Four steps"
+      }
+     ],
+     "width": 0.55
+    }
+   ]
+  },
+  {
+   "title": [
+    "Save the",
+    "intent"
+   ],
+   "titleSize": 104,
+   "blocks": [
+    {
+     "type": "tiers",
+     "between": "later",
+     "items": [
+      {
+       "name": "UI",
+       "main": "Following",
+       "cue": "Flip the button",
+       "tag": {
+        "text": "instant",
+        "tone": "green",
+        "cue": "at once",
+        "sfx": "ding"
+       }
+      },
+      {
+       "name": "OUTBOX",
+       "main": "follow u7",
+       "cue": "queue the change",
+       "tag": {
+        "text": "pending",
+        "tone": "amber",
+        "cue": "outbox"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "State, not",
+    "toggle"
+   ],
+   "titleSize": 96,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "REQUEST",
+     "items": [
+      {
+       "type": "code",
+       "parts": [
+        [
+         "POST ",
+         ""
+        ],
+        [
+         "/toggle",
+         "bad"
+        ]
+       ],
+       "cue": "not a toggle"
+      },
+      {
+       "type": "code",
+       "parts": [
+        [
+         "follow u7 = ",
+         ""
+        ],
+        [
+         "true",
+         "hl"
+        ]
+       ],
+       "cue": "not follow"
+      },
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "ok",
+         "text": "retry is safe",
+         "tone": "green",
+         "cue": "retries",
+         "sfx": "ding"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Overlay the",
+    "pending"
+   ],
+   "titleSize": 96,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "WHAT YOU SEE",
+     "items": [
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "clock",
+         "text": "server read: v4",
+         "tone": "amber",
+         "cue": "server reads"
+        },
+        {
+         "icon": "ok",
+         "text": "your change: v5",
+         "tone": "green",
+         "cue": "Keep your change"
+        },
+        {
+         "icon": "x",
+         "text": "drop it once read is v5",
+         "tone": "blue",
+         "cue": "its version"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Let counts",
+    "lag"
+   ],
+   "titleSize": 96,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "THE REST",
+     "items": [
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "clock",
+         "text": "follower count",
+         "tone": "amber",
+         "cue": "counts lag"
+        },
+        {
+         "icon": "x",
+         "text": "hide unfollowed",
+         "tone": "red",
+         "cue": "Hide unfollowed"
+        },
+        {
+         "icon": "ok",
+         "text": "backfill follows",
+         "tone": "green",
+         "cue": "backfill",
+         "sfx": "ding"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Instant.",
+    "Not exact."
+   ],
+   "titleSize": 96,
+   "blocks": [
+    {
+     "type": "pills",
+     "items": [
+      {
+       "text": "Buys: instant button",
+       "tone": "green",
+       "size": 36,
+       "cue": "buys you"
+      }
+     ],
+     "h": 120,
+     "sfx": "ding"
+    },
+    {
+     "type": "pills",
+     "items": [
+      {
+       "text": "Costs: lagging counts",
+       "tone": "red",
+       "size": 36,
+       "cue": "costs you"
+      }
+     ],
+     "h": 120,
+     "sfx": "bell"
+    }
+   ]
+  },
+  {
+   "title": [
+    "Next:",
+    "media"
+   ],
+   "titleSize": 110,
+   "blocks": [
+    {
+     "type": "rows",
+     "items": [
+      {
+       "text": "Upload queue",
+       "cue": "media uploads"
+      },
+      {
+       "text": "Resumable chunks",
+       "cue": "uploads in"
+      },
+      {
+       "text": "Images and video",
+       "cue": "tweets"
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "text": "Comment MSD",
+     "icon": "bubble",
+     "cue": "Comment MSD",
+     "sfx": "sparkle"
+    },
+    {
+     "type": "pills",
+     "items": [
+      {
+       "text": "Day 59: tomorrow",
+       "tone": "white",
+       "size": 30,
+       "cue": "cheatsheet"
+      }
+     ],
+     "h": 56
+    }
+   ]
+  }
+ ],
+ "flow": {
+  "title": "A follow that stays",
+  "tag": "#58 TWITTER",
+  "boxes": [
+   {
+    "id": "a",
+    "x": 80,
+    "y": 300,
+    "w": 340,
+    "h": 170,
+    "title": "Phone",
+    "titleSize": 40,
+    "sub": "outbox + overlay"
+   },
+   {
+    "id": "srv",
+    "x": 560,
+    "y": 300,
+    "w": 340,
+    "h": 170,
+    "title": "Server",
+    "titleSize": 40,
+    "sub": "graph write, v5",
+    "tone": "blue"
+   },
+   {
+    "id": "r",
+    "x": 1040,
+    "y": 300,
+    "w": 320,
+    "h": 170,
+    "title": "Replica",
+    "titleSize": 40,
+    "sub": "still at v4",
+    "dashed": true
+   },
+   {
+    "id": "c",
+    "x": 560,
+    "y": 640,
+    "w": 340,
+    "h": 170,
+    "title": "Counts",
+    "titleSize": 40,
+    "sub": "catch up later"
+   }
+  ],
+  "arrows": [
+   {
+    "from": "a",
+    "fromSide": "r",
+    "to": "srv",
+    "toSide": "l",
+    "at": 1.4,
+    "label": {
+     "text": "follow",
+     "x": 430,
+     "y": 340,
+     "w": 120
+    }
+   },
+   {
+    "from": "srv",
+    "fromSide": "r",
+    "to": "r",
+    "toSide": "l",
+    "at": 4.0,
+    "label": {
+     "text": "lags",
+     "x": 910,
+     "y": 340,
+     "w": 120
+    }
+   },
+   {
+    "pts": [
+     [
+      1200,
+      295
+     ],
+     [
+      1200,
+      262
+     ],
+     [
+      250,
+      262
+     ],
+     [
+      250,
+      295
+     ]
+    ],
+    "dir": "d",
+    "at": 6.6,
+    "dur": 1.2,
+    "tone": "red",
+    "dashed": true,
+    "label": {
+     "text": "stale read",
+     "x": 660,
+     "y": 268,
+     "w": 160
+    }
+   },
+   {
+    "from": "srv",
+    "fromSide": "b",
+    "to": "c",
+    "toSide": "t",
+    "at": 9.0,
+    "tone": "green"
+   }
+  ],
+  "chips": [
+   {
+    "text": "stale read covered",
+    "x": 80,
+    "y": 560,
+    "w": 340,
+    "tone": "redsoft",
+    "at": 7.6
+   },
+   {
+    "text": "eventually right",
+    "x": 960,
+    "y": 700,
+    "w": 320,
+    "tone": "amber",
+    "at": 9.6
+   }
+  ],
+  "steps": [
+   {
+    "text": "Queue the intent",
+    "at": 0.8
+   },
+   {
+    "text": "Send wanted state",
+    "at": 4.0
+   },
+   {
+    "text": "Overlay stale reads",
+    "at": 6.6
+   },
+   {
+    "text": "Counts catch up",
+    "at": 9.0
+   }
+  ]
+ },
+ "cover": {
+  "lines": [
+   "Followed,",
+   "then it",
+   "vanished?"
+  ],
+  "card": {
+   "type": "panel",
+   "label": "PROFILE",
+   "items": [
+    {
+     "type": "rows",
+     "items": [
+      {
+       "icon": "ok",
+       "text": "followed",
+       "tone": "green"
+      },
+      {
+       "icon": "x",
+       "text": "gone on refresh",
+       "tone": "red"
+      }
+     ]
+    }
+   ],
+   "tag": {
+    "text": "SYNC",
+    "tone": "red"
+   }
+  }
+ },
+ "social": {
+  "insta_cta": "Comment MSD for the free cheatsheet.",
+  "linkedin_cta": "After an unfollow, would you purge that author's cached tweets right away or only hide them, and which side would you pick?",
+  "hashtags_insta": "#mobilesystemdesign #systemdesign #androiddev #iosdev #mobiledev #techinterview #offlinefirst #eventualconsistency #datasync #twitter",
+  "hashtags_linkedin": "#MobileSystemDesign #SystemDesign #AndroidDev #iOSDev #SoftwareEngineering #TechInterviews #OfflineFirst #EventualConsistency #DataSync"
+ }
+}
