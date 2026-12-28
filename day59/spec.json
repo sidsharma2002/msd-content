@@ -1,0 +1,598 @@
+{
+ "day": 59,
+ "topic": "Image and video in tweets: upload queue and resumable media",
+ "tag": "TWITTER",
+ "series": "Design Twitter, offline-first",
+ "part": 19,
+ "total": 25,
+ "style": "Calm, clear, confident, like a senior engineer explaining to a colleague. Steady pace.",
+ "captionFixes": {
+  "M S D": "MSD"
+ },
+ "script": {
+  "hook": "Design tweet video uploads that survive a dead network and a killed app.",
+  "question": "Why not send it all in one request?",
+  "trap": "The trap: attach the video to the tweet call. The network drops, and you start again from zero.",
+  "steps": [
+   "Copy the media into app storage first, then save a draft with one outbox row per file.",
+   "Compress once. Resize images, transcode video, and keep that output for every retry.",
+   "Upload in chunks, in the background. After a drop, ask the server what it has, and resume.",
+   "Post the tweet last, when every media id is ready, with one client key, so retries never post twice."
+  ],
+  "takeaway": "Uploading media first buys you safe retries, and costs you disk space and a later post.",
+  "teaser": "Tomorrow: media cache versus disk budget.",
+  "cta": "Comment MSD for the free cheatsheet."
+ },
+ "nodes": [
+  {
+   "title": [
+    "Video at",
+    "92 percent"
+   ],
+   "titleSize": 96,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "COMPOSE",
+     "items": [
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "clock",
+         "text": "uploading 92%",
+         "tone": "amber",
+         "cue": "survive"
+        },
+        {
+         "icon": "x",
+         "text": "network lost",
+         "tone": "red",
+         "cue": "dead network"
+        },
+        {
+         "icon": "x",
+         "text": "app killed",
+         "tone": "red",
+         "cue": "killed app"
+        }
+       ]
+      }
+     ],
+     "tag": {
+      "text": "LOST?",
+      "tone": "red",
+      "cue": "killed app",
+      "sfx": "bell"
+     }
+    },
+    {
+     "type": "pills",
+     "items": [
+      {
+       "text": "One request?",
+       "tone": "blue",
+       "size": 38,
+       "cue": "Why not"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "The trap:",
+    "one call"
+   ],
+   "titleSize": 96,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "POST /tweet",
+     "items": [
+      {
+       "type": "code",
+       "parts": [
+        [
+         "text + ",
+         ""
+        ],
+        [
+         "80 MB video",
+         "bad"
+        ]
+       ],
+       "cue": "attach the video"
+      },
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "x",
+         "text": "network drops",
+         "tone": "red",
+         "cue": "network drops"
+        },
+        {
+         "icon": "x",
+         "text": "restart at 0%",
+         "tone": "red",
+         "cue": "from zero"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "items": [
+      {
+       "text": "4 steps",
+       "tone": "blue",
+       "size": 42,
+       "cue": "Four steps"
+      }
+     ],
+     "width": 0.55
+    }
+   ]
+  },
+  {
+   "title": [
+    "Save it",
+    "first"
+   ],
+   "titleSize": 104,
+   "blocks": [
+    {
+     "type": "tiers",
+     "between": "then",
+     "items": [
+      {
+       "name": "APP STORAGE",
+       "main": "own copy",
+       "cue": "Copy the media",
+       "tag": {
+        "text": "safe",
+        "tone": "green",
+        "cue": "app storage",
+        "sfx": "ding"
+       }
+      },
+      {
+       "name": "OUTBOX",
+       "main": "row per file",
+       "cue": "save a draft",
+       "tag": {
+        "text": "pending",
+        "tone": "amber",
+        "cue": "outbox row"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Compress",
+    "once"
+   ],
+   "titleSize": 104,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "PREPARE",
+     "items": [
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "ok",
+         "text": "resize images",
+         "tone": "green",
+         "cue": "Resize images"
+        },
+        {
+         "icon": "ok",
+         "text": "transcode video",
+         "tone": "green",
+         "cue": "transcode video"
+        },
+        {
+         "icon": "clock",
+         "text": "reuse on retry",
+         "tone": "blue",
+         "cue": "keep that output"
+        }
+       ]
+      }
+     ],
+     "tag": {
+      "text": "SMALLER",
+      "tone": "green",
+      "cue": "Compress once",
+      "sfx": "ding"
+     }
+    }
+   ]
+  },
+  {
+   "title": [
+    "Chunk and",
+    "resume"
+   ],
+   "titleSize": 96,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "UPLOAD SESSION",
+     "items": [
+      {
+       "type": "cells",
+       "items": [
+        {
+         "text": "1 ok",
+         "cue": "Upload in chunks"
+        },
+        {
+         "text": "2 ok",
+         "cue": "background"
+        },
+        {
+         "text": "3 next",
+         "cue": "After a drop"
+        }
+       ]
+      },
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "clock",
+         "text": "ask: what do you have?",
+         "tone": "amber",
+         "cue": "ask the server"
+        },
+        {
+         "icon": "ok",
+         "text": "resume at chunk 3",
+         "tone": "green",
+         "cue": "and resume"
+        }
+       ]
+      }
+     ],
+     "tag": {
+      "text": "RESUME",
+      "tone": "green",
+      "cue": "and resume",
+      "sfx": "ding"
+     }
+    }
+   ]
+  },
+  {
+   "title": [
+    "Tweet",
+    "goes last"
+   ],
+   "titleSize": 96,
+   "blocks": [
+    {
+     "type": "panel",
+     "label": "THEN POST",
+     "items": [
+      {
+       "type": "code",
+       "parts": [
+        [
+         "media_ids: ",
+         ""
+        ],
+        [
+         "m1, m2",
+         "hl"
+        ]
+       ],
+       "cue": "every media id"
+      },
+      {
+       "type": "code",
+       "parts": [
+        [
+         "client_key: ",
+         ""
+        ],
+        [
+         "d41",
+         "hl"
+        ]
+       ],
+       "cue": "one client key"
+      },
+      {
+       "type": "rows",
+       "items": [
+        {
+         "icon": "ok",
+         "text": "retry = one tweet",
+         "tone": "green",
+         "cue": "never post twice"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": [
+    "Safe.",
+    "Not free."
+   ],
+   "titleSize": 104,
+   "blocks": [
+    {
+     "type": "pills",
+     "items": [
+      {
+       "text": "Buys: safe retries",
+       "tone": "green",
+       "size": 36,
+       "cue": "buys you"
+      }
+     ],
+     "h": 120,
+     "sfx": "ding"
+    },
+    {
+     "type": "pills",
+     "items": [
+      {
+       "text": "Costs: disk and delay",
+       "tone": "red",
+       "size": 36,
+       "cue": "costs you"
+      }
+     ],
+     "h": 120,
+     "sfx": "bell"
+    }
+   ]
+  },
+  {
+   "title": [
+    "Next:",
+    "cache"
+   ],
+   "titleSize": 110,
+   "blocks": [
+    {
+     "type": "rows",
+     "items": [
+      {
+       "text": "Large media",
+       "cue": "media cache"
+      },
+      {
+       "text": "Disk budget",
+       "cue": "disk budget"
+      },
+      {
+       "text": "What to evict",
+       "cue": "budget"
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "text": "Comment MSD",
+     "icon": "bubble",
+     "cue": "Comment MSD",
+     "sfx": "sparkle"
+    },
+    {
+     "type": "pills",
+     "items": [
+      {
+       "text": "Day 60: tomorrow",
+       "tone": "white",
+       "size": 30,
+       "cue": "cheatsheet"
+      }
+     ],
+     "h": 56
+    }
+   ]
+  }
+ ],
+ "flow": {
+  "title": "A tweet with video",
+  "tag": "#59 TWITTER",
+  "boxes": [
+   {
+    "id": "a",
+    "x": 80,
+    "y": 300,
+    "w": 340,
+    "h": 170,
+    "title": "Phone",
+    "titleSize": 40,
+    "sub": "draft + outbox"
+   },
+   {
+    "id": "p",
+    "x": 560,
+    "y": 300,
+    "w": 340,
+    "h": 170,
+    "title": "Compress",
+    "titleSize": 40,
+    "sub": "once, keep it"
+   },
+   {
+    "id": "m",
+    "x": 1040,
+    "y": 300,
+    "w": 320,
+    "h": 170,
+    "title": "Media API",
+    "titleSize": 40,
+    "sub": "chunk session",
+    "tone": "blue"
+   },
+   {
+    "id": "t",
+    "x": 1040,
+    "y": 640,
+    "w": 320,
+    "h": 170,
+    "title": "Tweet API",
+    "titleSize": 40,
+    "sub": "ids + client key"
+   }
+  ],
+  "arrows": [
+   {
+    "from": "a",
+    "fromSide": "r",
+    "to": "p",
+    "toSide": "l",
+    "at": 1.4,
+    "label": {
+     "text": "copy",
+     "x": 430,
+     "y": 340,
+     "w": 120
+    }
+   },
+   {
+    "from": "p",
+    "fromSide": "r",
+    "to": "m",
+    "toSide": "l",
+    "at": 4.0,
+    "label": {
+     "text": "chunks",
+     "x": 910,
+     "y": 340,
+     "w": 120
+    }
+   },
+   {
+    "pts": [
+     [
+      1200,
+      295
+     ],
+     [
+      1200,
+      262
+     ],
+     [
+      730,
+      262
+     ],
+     [
+      730,
+      295
+     ]
+    ],
+    "dir": "d",
+    "at": 6.6,
+    "dur": 1.2,
+    "tone": "red",
+    "dashed": true,
+    "label": {
+     "text": "resume offset",
+     "x": 860,
+     "y": 268,
+     "w": 210
+    }
+   },
+   {
+    "from": "m",
+    "fromSide": "b",
+    "to": "t",
+    "toSide": "t",
+    "at": 9.0,
+    "tone": "green"
+   }
+  ],
+  "chips": [
+   {
+    "text": "drop: no restart",
+    "x": 560,
+    "y": 520,
+    "w": 340,
+    "tone": "redsoft",
+    "at": 7.6
+   },
+   {
+    "text": "one tweet only",
+    "x": 640,
+    "y": 700,
+    "w": 320,
+    "tone": "green",
+    "at": 9.6
+   }
+  ],
+  "steps": [
+   {
+    "text": "Save draft",
+    "at": 0.8
+   },
+   {
+    "text": "Compress once",
+    "at": 2.6
+   },
+   {
+    "text": "Upload in chunks",
+    "at": 4.0
+   },
+   {
+    "text": "Post tweet last",
+    "at": 9.0
+   }
+  ]
+ },
+ "cover": {
+  "lines": [
+   "Video",
+   "stuck at",
+   "92%?"
+  ],
+  "card": {
+   "type": "panel",
+   "label": "COMPOSE",
+   "items": [
+    {
+     "type": "rows",
+     "items": [
+      {
+       "icon": "clock",
+       "text": "uploading 92%",
+       "tone": "amber"
+      },
+      {
+       "icon": "x",
+       "text": "app killed",
+       "tone": "red"
+      }
+     ]
+    }
+   ],
+   "tag": {
+    "text": "LOST",
+    "tone": "red"
+   }
+  }
+ },
+ "social": {
+  "insta_cta": "Comment MSD for the free cheatsheet.",
+  "linkedin_cta": "If one of four photos keeps failing, would you hold the whole tweet or post the three that made it, and which side would you pick?",
+  "hashtags_insta": "#mobilesystemdesign #systemdesign #androiddev #iosdev #mobiledev #techinterview #offlinefirst #mediaupload #resumableupload #twitter",
+  "hashtags_linkedin": "#MobileSystemDesign #SystemDesign #AndroidDev #iOSDev #SoftwareEngineering #TechInterviews #OfflineFirst #MediaUpload #ResumableUploads"
+ }
+}
