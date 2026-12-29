@@ -1,0 +1,106 @@
+{
+ "day": 60,
+ "topic": "Large media cache vs disk budget",
+ "tag": "TWITTER",
+ "series": "Design Twitter, offline-first",
+ "part": 20,
+ "total": 25,
+ "style": "Calm, clear, confident, like a senior engineer explaining to a colleague. Steady pace.",
+ "captionFixes": {"M S D": "MSD"},
+ "script": {
+  "hook": "Design a media cache that keeps the feed fast without eating the phone's storage.",
+  "question": "How much disk should it get?",
+  "trap": "The trap: cache every photo and video forever. The app grows to gigabytes, and gets deleted.",
+  "steps": [
+   "Set a budget: a share of free space, with a hard cap. Go big when there is room, shrink when disk runs low.",
+   "Split the pool. Avatars, photos and video get their own limits, so one long video cannot push out avatars.",
+   "Evict by last use. Track size and last access, and trim well below the cap, so cleanup runs rarely.",
+   "Protect what you cannot download again. Drafts and pending uploads live outside the cache, never evicted."
+  ],
+  "takeaway": "A bigger cache buys you instant media offline, and costs you the user's disk space.",
+  "teaser": "Tomorrow: push versus polling versus websocket.",
+  "cta": "Comment MSD for the free cheatsheet."
+ },
+ "nodes": [
+  {"title": ["Fast feed,", "full phone"], "titleSize": 96, "blocks": [
+   {"type": "panel", "label": "APP STORAGE", "tag": {"text": "DISK FULL", "tone": "red", "cue": "storage", "sfx": "bell"}, "items": [
+    {"type": "grid", "cols": 3, "rows": 2, "tileH": 130, "at0": 0.1, "step": 0.2},
+    {"type": "meter", "from": 0.4, "to": 3.6}]},
+   {"type": "pills", "items": [{"text": "How much disk?", "tone": "blue", "size": 38, "cue": "How much disk"}]}]},
+  {"title": ["The trap:", "keep it all"], "titleSize": 96, "blocks": [
+   {"type": "panel", "label": "MEDIA CACHE", "items": [
+    {"type": "code", "parts": [["max_size: ", ""], ["none", "bad"]], "cue": "forever"},
+    {"type": "rows", "items": [
+     {"icon": "x", "text": "grows to gigabytes", "tone": "red", "cue": "grows to gigabytes"},
+     {"icon": "x", "text": "app deleted", "tone": "red", "cue": "gets deleted", "sfx": "bell"}]}]},
+   {"type": "pills", "width": 0.55, "items": [{"text": "4 steps", "tone": "blue", "size": 42, "cue": "Four steps"}]}]},
+  {"title": ["Set a", "budget"], "titleSize": 104, "blocks": [
+   {"type": "panel", "label": "CACHE LIMIT", "tag": {"text": "HARD CAP", "tone": "amber", "cue": "hard cap"}, "items": [
+    {"type": "bars", "h": 270, "items": [
+     {"label": "lots of room", "v": 0.9, "tone": "blue", "cue": "Go big"},
+     {"label": "disk low", "v": 0.25, "tone": "red", "cue": "shrink"}]}]},
+   {"type": "pills", "items": [{"text": "a share of free space", "tone": "green", "size": 38, "cue": "share of free space", "sfx": "ding"}]}]},
+  {"title": ["Split", "the pool"], "titleSize": 104, "blocks": [
+   {"type": "panel", "label": "THREE LIMITS", "items": [
+    {"type": "rows", "items": [
+     {"icon": "ok", "text": "avatars", "tone": "green", "cue": "Avatars", "tag": {"text": "small", "tone": "green", "cue": "own limits"}},
+     {"icon": "ok", "text": "photos", "tone": "blue", "cue": "photos", "tag": {"text": "medium", "tone": "blue", "cue": "own limits", "dt": 0.2}},
+     {"icon": "ok", "text": "video", "tone": "amber", "cue": "video", "tag": {"text": "large", "tone": "amber", "cue": "own limits", "dt": 0.4}}]}]},
+   {"type": "pills", "items": [{"text": "video can't evict avatars", "tone": "green", "size": 38, "cue": "cannot push out", "sfx": "ding"}]}]},
+  {"title": ["Evict by", "last use"], "titleSize": 104, "blocks": [
+   {"type": "panel", "label": "CACHE INDEX", "items": [
+    {"type": "tokens", "lead": "file:", "items": [{"text": "size", "cue": "size"}, {"text": "last access", "cue": "last access"}]},
+    {"type": "rows", "items": [
+     {"icon": "x", "text": "oldest use goes first", "tone": "red", "cue": "last access", "dt": 0.5},
+     {"icon": "ok", "text": "trim well below cap", "tone": "green", "cue": "trim well below"}]}]},
+   {"type": "pills", "items": [{"text": "cleanup runs rarely", "tone": "green", "size": 38, "cue": "cleanup runs rarely", "sfx": "ding"}]}]},
+  {"title": ["Protect", "user files"], "titleSize": 104, "blocks": [
+   {"type": "tiers", "between": "keep apart", "items": [
+    {"name": "APP FILES", "main": "drafts, uploads", "cue": "Drafts", "tag": {"text": "keep", "tone": "green", "cue": "live outside", "sfx": "ding"}},
+    {"name": "CACHE", "main": "can re-download", "dashed": true, "cue": "the cache", "tag": {"text": "evictable", "tone": "amber", "cue": "the cache", "dt": 0.4}}]}]},
+  {"title": ["Instant.", "Not free."], "titleSize": 104, "blocks": [
+   {"type": "pills", "h": 120, "sfx": "ding", "items": [{"text": "Buys: instant media offline", "tone": "green", "size": 36, "cue": "buys you"}]},
+   {"type": "pills", "h": 120, "sfx": "bell", "items": [{"text": "Costs: the user's disk", "tone": "red", "size": 36, "cue": "costs you"}]}]},
+  {"title": ["Next: live", "updates"], "titleSize": 104, "blocks": [
+   {"type": "rows", "items": [
+    {"text": "Push", "cue": "push"},
+    {"text": "Polling", "cue": "polling"},
+    {"text": "WebSocket", "cue": "websocket"}]},
+   {"type": "cta", "text": "Comment MSD", "icon": "bubble", "cue": "Comment MSD", "sfx": "sparkle"},
+   {"type": "pills", "h": 56, "items": [{"text": "Day 61: tomorrow", "tone": "white", "size": 30, "cue": "cheatsheet"}]}]}
+ ],
+ "flow": {
+  "title": "Media cache on a budget", "tag": "#60 TWITTER",
+  "boxes": [
+   {"id": "f", "x": 80, "y": 300, "w": 320, "h": 170, "title": "Feed", "titleSize": 40, "sub": "needs media"},
+   {"id": "c", "x": 560, "y": 300, "w": 340, "h": 170, "title": "Media cache", "titleSize": 40, "sub": "avatar, photo, video", "tone": "blue"},
+   {"id": "n", "x": 1040, "y": 300, "w": 320, "h": 170, "title": "CDN", "titleSize": 40, "sub": "only on a miss", "dashed": true},
+   {"id": "e", "x": 560, "y": 640, "w": 340, "h": 170, "title": "Evictor", "titleSize": 40, "sub": "oldest use first"},
+   {"id": "u", "x": 1040, "y": 640, "w": 320, "h": 170, "title": "App files", "titleSize": 40, "sub": "drafts, uploads"}
+  ],
+  "arrows": [
+   {"from": "f", "fromSide": "r", "to": "c", "toSide": "l", "at": 1.4, "label": {"text": "read", "x": 420, "y": 340, "w": 120}},
+   {"from": "c", "fromSide": "r", "to": "n", "toSide": "l", "at": 3.6, "label": {"text": "miss", "x": 910, "y": 340, "w": 120}},
+   {"from": "c", "fromSide": "b", "to": "e", "toSide": "t", "at": 6.2, "tone": "green", "label": {"text": "over cap", "x": 745, "y": 540, "w": 150}},
+   {"from": "e", "fromSide": "r", "to": "u", "toSide": "l", "at": 9.0, "tone": "red", "label": {"text": "blocked", "x": 905, "y": 680, "w": 120}}
+  ],
+  "chips": [
+   {"text": "share of free space", "x": 560, "y": 236, "w": 340, "tone": "amber", "at": 0.8},
+   {"text": "never evict these", "x": 1040, "y": 580, "w": 320, "tone": "redsoft", "at": 9.6}
+  ],
+  "steps": [
+   {"text": "Set a budget", "at": 0.8}, {"text": "Split the pool", "at": 3.0}, {"text": "Evict by last use", "at": 6.2}, {"text": "Protect drafts", "at": 9.0}
+  ]
+ },
+ "cover": {
+  "lines": ["Your cache", "ate the", "phone."],
+  "card": {"type": "panel", "label": "APP STORAGE", "tag": {"text": "DISK FULL", "tone": "red"}, "items": [
+   {"type": "grid", "cols": 4, "rows": 1, "tileH": 96, "at0": 0, "step": 0}, {"type": "meter", "from": 0, "to": 0.01}]}
+ },
+ "social": {
+  "insta_cta": "Comment MSD for the free cheatsheet.",
+  "linkedin_cta": "Your media cache is full: do you evict one big video watched an hour ago, or two hundred photos from last week? Which side do you pick?",
+  "hashtags_insta": "#mobilesystemdesign #systemdesign #androiddev #iosdev #mobiledev #techinterview #offlinefirst #mediacache #diskcache #twitter",
+  "hashtags_linkedin": "#MobileSystemDesign #SystemDesign #AndroidDev #iOSDev #SoftwareEngineering #TechInterviews #OfflineFirst #Caching #MediaCache"
+ }
+}
