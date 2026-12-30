@@ -1,0 +1,111 @@
+{
+ "day": 61,
+ "topic": "Push vs polling vs websocket for live updates",
+ "tag": "TWITTER",
+ "series": "Design Twitter, offline-first",
+ "part": 21,
+ "total": 25,
+ "style": "Calm, clear, confident, like a senior engineer explaining to a colleague. Steady pace.",
+ "captionFixes": {"M S D": "MSD"},
+ "script": {
+  "hook": "Design live replies and like counts that update while you watch, without draining the battery.",
+  "question": "Push, polling, or a websocket?",
+  "trap": "The trap: open a websocket for everything. It dies in the background, and quiet screens pay for an idle connection.",
+  "steps": [
+   "Poll when slow is fine. Refresh like counts every thirty seconds, only for tweets on screen, and back off when nothing changes.",
+   "Open a websocket when seconds matter, like a live thread. Subscribe on enter, close on leave.",
+   "Use push when the app is closed. Delivery is best effort, so treat it as a hint, then fetch.",
+   "Send all three into the local database. After any reconnect, fetch from the last cursor, so missed events get filled."
+  ],
+  "takeaway": "A websocket buys you instant updates, and costs you battery and reconnect logic.",
+  "teaser": "Tomorrow: local search and recent searches, offline.",
+  "cta": "Comment MSD for the free cheatsheet."
+ },
+ "nodes": [
+  {"title": ["Live, but", "at what cost"], "titleSize": 96, "blocks": [
+   {"type": "panel", "label": "LIVE THREAD", "tag": {"text": "BATTERY", "tone": "red", "cue": "draining the battery", "sfx": "bell"}, "items": [
+    {"type": "rows", "items": [
+     {"icon": "clock", "text": "new replies", "tone": "blue", "cue": "live replies"},
+     {"icon": "clock", "text": "like counts", "tone": "blue", "cue": "like counts"}]}]},
+   {"type": "pills", "items": [
+    {"text": "push", "tone": "blue", "size": 34, "cue": "Push"},
+    {"text": "polling", "tone": "blue", "size": 34, "cue": "polling"},
+    {"text": "websocket", "tone": "blue", "size": 34, "cue": "websocket"}]}]},
+  {"title": ["The trap:", "one socket"], "titleSize": 96, "blocks": [
+   {"type": "panel", "label": "WEBSOCKET FOR ALL", "items": [
+    {"type": "code", "parts": [["socket: ", ""], ["always open", "bad"]], "cue": "for everything"},
+    {"type": "rows", "items": [
+     {"icon": "x", "text": "dies in background", "tone": "red", "cue": "dies in the background", "sfx": "bell"},
+     {"icon": "x", "text": "idle, still paying", "tone": "red", "cue": "quiet screens"}]}]},
+   {"type": "pills", "width": 0.55, "items": [{"text": "4 steps", "tone": "blue", "size": 42, "cue": "Four steps"}]}]},
+  {"title": ["Poll when", "slow is ok"], "titleSize": 96, "blocks": [
+   {"type": "panel", "label": "LIKE COUNTS", "tag": {"text": "EVERY 30 S", "tone": "blue", "cue": "every thirty seconds"}, "items": [
+    {"type": "rows", "items": [
+     {"icon": "ok", "text": "tweets on screen", "tone": "green", "cue": "only for tweets"},
+     {"icon": "clock", "text": "no change: back off", "tone": "amber", "cue": "back off"}]}]},
+   {"type": "pills", "items": [{"text": "simple and stateless", "tone": "green", "size": 38, "cue": "nothing changes", "sfx": "ding"}]}]},
+  {"title": ["Socket when", "it's live"], "titleSize": 96, "blocks": [
+   {"type": "panel", "label": "OPEN THREAD", "tag": {"text": "LIVE", "tone": "green", "cue": "seconds matter", "sfx": "ding"}, "items": [
+    {"type": "rows", "items": [
+     {"icon": "ok", "text": "enter: subscribe", "tone": "green", "cue": "Subscribe on enter"},
+     {"icon": "x", "text": "leave: close", "tone": "red", "cue": "close on leave"}]}]}]},
+  {"title": ["Push when", "it's closed"], "titleSize": 96, "blocks": [
+   {"type": "tiers", "between": "then", "items": [
+    {"name": "PUSH", "main": "just a hint", "cue": "Use push", "tag": {"text": "may drop", "tone": "amber", "cue": "best effort"}},
+    {"name": "APP", "main": "fetch the data", "cue": "then fetch", "tag": {"text": "truth", "tone": "green", "cue": "then fetch", "dt": 0.3, "sfx": "ding"}}]}]},
+  {"title": ["All roads", "to the DB"], "titleSize": 96, "blocks": [
+   {"type": "panel", "label": "LOCAL DATABASE", "tag": {"text": "ONE TRUTH", "tone": "blue", "cue": "local database"}, "items": [
+    {"type": "cells", "items": [{"text": "poll", "cue": "all three"}, {"text": "socket", "cue": "all three", "dt": 0.2}, {"text": "push", "cue": "all three", "dt": 0.4}]},
+    {"type": "code", "parts": [["since: ", ""], ["last_cursor", "hl"]], "cue": "last cursor"},
+    {"type": "rows", "items": [
+     {"icon": "ok", "text": "missed events filled", "tone": "green", "cue": "missed events", "sfx": "ding"}]}]}]},
+  {"title": ["Instant.", "Not free."], "titleSize": 104, "blocks": [
+   {"type": "pills", "h": 120, "sfx": "ding", "items": [{"text": "Buys: instant updates", "tone": "green", "size": 36, "cue": "buys you"}]},
+   {"type": "pills", "h": 120, "sfx": "bell", "items": [{"text": "Costs: battery, reconnects", "tone": "red", "size": 36, "cue": "costs you"}]}]},
+  {"title": ["Next: local", "search"], "titleSize": 104, "blocks": [
+   {"type": "rows", "items": [
+    {"text": "Local search", "cue": "local search"},
+    {"text": "Recent searches", "cue": "recent searches"},
+    {"text": "Works offline", "cue": "offline"}]},
+   {"type": "cta", "text": "Comment MSD", "icon": "bubble", "cue": "Comment MSD", "sfx": "sparkle"},
+   {"type": "pills", "h": 56, "items": [{"text": "Day 62: tomorrow", "tone": "white", "size": 30, "cue": "cheatsheet"}]}]}
+ ],
+ "flow": {
+  "title": "Three ways to stay live", "tag": "#61 TWITTER", "legend": {"x": 80, "y": 660, "w": 340},
+  "boxes": [
+   {"id": "s", "x": 80, "y": 440, "w": 300, "h": 170, "title": "Server", "titleSize": 40, "sub": "new events"},
+   {"id": "p", "x": 560, "y": 250, "w": 340, "h": 150, "title": "Polling", "titleSize": 40, "sub": "slow is fine"},
+   {"id": "w", "x": 560, "y": 450, "w": 340, "h": 150, "title": "WebSocket", "titleSize": 40, "sub": "thread open"},
+   {"id": "n", "x": 560, "y": 650, "w": 340, "h": 150, "title": "Push", "titleSize": 40, "sub": "app closed", "dashed": true},
+   {"id": "d", "x": 1060, "y": 440, "w": 300, "h": 170, "title": "Local DB", "titleSize": 40, "sub": "UI reads here", "tone": "blue"}
+  ],
+  "arrows": [
+   {"from": "s", "fromSide": "r", "to": "p", "toSide": "l", "at": 1.2},
+   {"from": "s", "fromSide": "r", "to": "w", "toSide": "l", "at": 3.6},
+   {"from": "s", "fromSide": "r", "to": "n", "toSide": "l", "at": 6.0, "tone": "red", "dashed": true},
+   {"from": "p", "fromSide": "r", "to": "d", "toSide": "l", "at": 8.4, "tone": "green"},
+   {"from": "w", "fromSide": "r", "to": "d", "toSide": "l", "at": 8.6, "tone": "green"},
+   {"from": "n", "fromSide": "r", "to": "d", "toSide": "l", "at": 8.8, "tone": "green"}
+  ],
+  "chips": [
+   {"text": "may never arrive", "x": 575, "y": 820, "w": 310, "tone": "redsoft", "at": 6.6},
+   {"text": "fetch from cursor", "x": 1040, "y": 650, "w": 330, "tone": "green", "at": 9.4}
+  ],
+  "steps": [
+   {"text": "Poll if slow is ok", "at": 1.2}, {"text": "Socket when live", "at": 3.6}, {"text": "Push when closed", "at": 6.0}, {"text": "All into the DB", "at": 8.4}
+  ]
+ },
+ "cover": {
+  "lines": ["Push, poll", "or", "websocket?"],
+  "card": {"type": "panel", "label": "LIVE THREAD", "tag": {"text": "PICK ONE?", "tone": "red"}, "items": [
+   {"type": "rows", "items": [
+    {"icon": "clock", "text": "polling every 30 s", "tone": "amber"},
+    {"icon": "x", "text": "socket dropped", "tone": "red"}]}]}
+ },
+ "social": {
+  "insta_cta": "Comment MSD for the free cheatsheet.",
+  "linkedin_cta": "For like counts on an open tweet, would you poll every thirty seconds or stream them over the websocket you already have? Which side do you pick?",
+  "hashtags_insta": "#mobilesystemdesign #systemdesign #androiddev #iosdev #mobiledev #techinterview #websocket #pushnotifications #realtime #twitter",
+  "hashtags_linkedin": "#MobileSystemDesign #SystemDesign #AndroidDev #iOSDev #SoftwareEngineering #TechInterviews #WebSocket #PushNotifications #RealTime"
+ }
+}
