@@ -1,0 +1,107 @@
+{
+ "day": 63,
+ "topic": "Notifications: push, in-app inbox and badge sync",
+ "tag": "TWITTER",
+ "series": "Design Twitter, offline-first",
+ "part": 23,
+ "total": 25,
+ "style": "Calm, clear, confident, like a senior engineer explaining to a colleague. Steady pace.",
+ "captionFixes": {"M S D": "MSD"},
+ "script": {
+  "hook": "Design notifications where the push, the inbox, and the badge always agree.",
+  "question": "Why does the badge say three when the inbox is empty?",
+  "trap": "The trap: add one to the badge on every push. Pushes get dropped, and the count drifts.",
+  "steps": [
+   "Save each notification as a row on the server, with its own id. The inbox is the truth, push is only a copy.",
+   "Treat a push as a hint. Show it, then sync from the last cursor into the local database.",
+   "Let the server count unread, and send the total. The app sets the badge, never adds.",
+   "Read on one device, and a read marker moves on the server. Other devices clear on next sync."
+  ],
+  "takeaway": "A server count buys you one badge everywhere, and costs you a sync on every read.",
+  "teaser": "Tomorrow: last write wins versus merge, across devices.",
+  "cta": "Comment MSD for the free cheatsheet."
+ },
+ "nodes": [
+  {"title": ["Badge says 3.", "Inbox: empty"], "titleSize": 96, "blocks": [
+   {"type": "panel", "label": "NOTIFICATIONS", "tag": {"text": "MISMATCH", "tone": "red", "cue": "badge say three", "sfx": "bell"}, "items": [
+    {"type": "rows", "items": [
+     {"icon": "clock", "text": "push", "tone": "blue", "cue": "the push"},
+     {"icon": "ok", "text": "inbox: 0 new", "tone": "default", "cue": "the inbox"},
+     {"icon": "x", "text": "badge: 3", "tone": "red", "cue": "the badge"}]}]}]},
+  {"title": ["The trap:", "badge + 1"], "titleSize": 96, "blocks": [
+   {"type": "panel", "label": "ON EVERY PUSH", "items": [
+    {"type": "code", "parts": [["badge ", ""], ["+= 1", "bad"]], "cue": "add one"},
+    {"type": "rows", "items": [
+     {"icon": "x", "text": "push dropped", "tone": "red", "cue": "dropped"},
+     {"icon": "x", "text": "count drifts", "tone": "red", "cue": "count drifts", "sfx": "bell"}]}]},
+   {"type": "pills", "width": 0.55, "items": [{"text": "4 steps", "tone": "blue", "size": 42, "cue": "Four steps"}]}]},
+  {"title": ["Inbox is", "the truth"], "titleSize": 96, "blocks": [
+   {"type": "panel", "label": "SERVER INBOX", "tag": {"text": "TRUTH", "tone": "green", "cue": "the truth", "sfx": "ding"}, "items": [
+    {"type": "rows", "items": [
+     {"icon": "ok", "text": "id 901  new reply", "tone": "green", "cue": "a row on"},
+     {"icon": "ok", "text": "id 902  new like", "tone": "green", "cue": "its own id"}]}]},
+   {"type": "pills", "items": [{"text": "push = only a copy", "tone": "amber", "size": 38, "cue": "only a copy"}]}]},
+  {"title": ["Push is", "a hint"], "titleSize": 96, "blocks": [
+   {"type": "tiers", "between": "then", "items": [
+    {"name": "PUSH", "main": "show it", "dashed": true, "cue": "a hint", "tag": {"text": "hint", "tone": "amber", "cue": "a hint", "dt": 0.3}},
+    {"name": "SYNC", "main": "since last cursor", "cue": "then sync", "tag": {"text": "local DB", "tone": "green", "cue": "local database", "sfx": "ding"}}]}]},
+  {"title": ["Server counts,", "app sets"], "titleSize": 96, "blocks": [
+   {"type": "panel", "label": "PUSH PAYLOAD", "tag": {"text": "TOTAL", "tone": "blue", "cue": "the total"}, "items": [
+    {"type": "code", "parts": [["unread: ", ""], ["2", "hl"]], "cue": "count unread"},
+    {"type": "rows", "items": [
+     {"icon": "ok", "text": "badge = 2", "tone": "green", "cue": "sets the badge", "sfx": "ding"},
+     {"icon": "x", "text": "badge + 1", "tone": "red", "cue": "never adds"}]}]}]},
+  {"title": ["Read once,", "clear all"], "titleSize": 96, "blocks": [
+   {"type": "panel", "label": "READ MARKER", "tag": {"text": "SERVER", "tone": "blue", "cue": "on the server"}, "items": [
+    {"type": "rows", "items": [
+     {"icon": "ok", "text": "phone: read", "tone": "green", "cue": "one device"},
+     {"icon": "clock", "text": "marker: id 902", "tone": "blue", "cue": "read marker"},
+     {"icon": "ok", "text": "tablet: cleared", "tone": "green", "cue": "Other devices clear", "sfx": "ding"}]}]}]},
+  {"title": ["One badge.", "Not free."], "titleSize": 104, "blocks": [
+   {"type": "pills", "h": 120, "sfx": "ding", "items": [{"text": "Buys: one badge everywhere", "tone": "green", "size": 36, "cue": "buys you"}]},
+   {"type": "pills", "h": 120, "sfx": "bell", "items": [{"text": "Costs: a sync on every read", "tone": "red", "size": 36, "cue": "costs you"}]}]},
+  {"title": ["Next: who", "wins?"], "titleSize": 104, "blocks": [
+   {"type": "rows", "items": [
+    {"text": "Last write wins", "cue": "last write wins"},
+    {"text": "Merge", "cue": "merge"},
+    {"text": "Multi-device conflicts", "cue": "across devices"}]},
+   {"type": "cta", "text": "Comment MSD", "icon": "bubble", "cue": "Comment MSD", "sfx": "sparkle"},
+   {"type": "pills", "h": 56, "items": [{"text": "Day 64: tomorrow", "tone": "white", "size": 30, "cue": "cheatsheet"}]}]}
+ ],
+ "flow": {
+  "title": "Push, inbox and badge in sync", "tag": "#63 TWITTER", "legend": {"x": 80, "y": 660, "w": 340},
+  "boxes": [
+   {"id": "s", "x": 80, "y": 350, "w": 300, "h": 170, "title": "Server", "titleSize": 40, "sub": "inbox + unread", "tone": "blue"},
+   {"id": "p", "x": 560, "y": 250, "w": 340, "h": 150, "title": "Push", "titleSize": 40, "sub": "just a hint", "dashed": true},
+   {"id": "i", "x": 560, "y": 450, "w": 340, "h": 150, "title": "Local inbox", "titleSize": 40, "sub": "since cursor"},
+   {"id": "o", "x": 560, "y": 650, "w": 340, "h": 150, "title": "Other device", "titleSize": 40, "sub": "clears on sync"},
+   {"id": "b", "x": 1060, "y": 450, "w": 300, "h": 150, "title": "Badge", "titleSize": 40, "sub": "set, never +1"}
+  ],
+  "arrows": [
+   {"from": "s", "fromSide": "r", "to": "p", "toSide": "l", "at": 1.2, "tone": "red", "dashed": true},
+   {"from": "s", "fromSide": "r", "to": "i", "toSide": "l", "at": 3.6},
+   {"from": "i", "fromSide": "r", "to": "b", "toSide": "l", "at": 6.0, "tone": "green"},
+   {"from": "s", "fromSide": "r", "to": "o", "toSide": "l", "at": 8.8}
+  ],
+  "chips": [
+   {"text": "may be dropped", "x": 1050, "y": 295, "w": 320, "tone": "redsoft", "at": 1.8},
+   {"text": "read marker synced", "x": 550, "y": 820, "w": 360, "tone": "green", "at": 9.4}
+  ],
+  "steps": [
+   {"text": "Push is a copy", "at": 1.2}, {"text": "Sync the inbox", "at": 3.6}, {"text": "Set the badge", "at": 6.0}, {"text": "Share the read", "at": 8.8}
+  ]
+ },
+ "cover": {
+  "lines": ["Badge: 3", "Inbox:", "empty?"],
+  "card": {"type": "panel", "label": "NOTIFICATIONS", "tag": {"text": "MISMATCH", "tone": "red"}, "items": [
+   {"type": "rows", "items": [
+    {"icon": "x", "text": "badge: 3", "tone": "red"},
+    {"icon": "ok", "text": "inbox: 0 new", "tone": "green"}]}]}
+ },
+ "social": {
+  "insta_cta": "Comment MSD for the free cheatsheet.",
+  "linkedin_cta": "Should opening the app clear the whole badge at once, or should it drop only as each notification is read? Which one would you defend in an interview?",
+  "hashtags_insta": "#mobilesystemdesign #systemdesign #androiddev #iosdev #mobiledev #techinterview #offlinefirst #pushnotifications #badgecount #twitter",
+  "hashtags_linkedin": "#MobileSystemDesign #SystemDesign #AndroidDev #iOSDev #SoftwareEngineering #TechInterviews #OfflineFirst #PushNotifications #Notifications"
+ }
+}
